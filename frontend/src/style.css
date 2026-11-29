@@ -144,14 +144,17 @@ button { cursor: pointer; }
 .surface-card { border: 1px solid #e2e7ed; border-radius: 10px; background: #fff; box-shadow: 0 4px 13px rgba(31,50,74,.08); }
 .search-card { margin-bottom: 18px; padding: 20px 22px 18px; }
 .search-card h2 { margin: 0 0 14px; color: #34435a; font-size: 16px; font-weight: 600; }
-.search-fields { display: grid; grid-template-columns: minmax(220px, .72fr) minmax(300px, 1.68fr); gap: 18px; }
+.search-fields { display: grid; grid-template-columns: minmax(220px, 300px) minmax(280px, 300px) 160px; gap: 18px; }
 .field-group { display: grid; min-width: 0; grid-template-columns: 58px minmax(0, 1fr); align-items: center; gap: 10px; }
 .number-field { position: relative; grid-template-columns: 90px minmax(0, 1fr); column-gap: 4px; }
 .number-field::before { position: absolute; top: 50%; left: 0; width: 1px; height: 18px; transform: translateY(-50%); background: #cbd2db; content: ''; }
-.number-field label { padding-left: 12px; }
+.number-field label, .branch-number-field label { padding-left: 12px; }
+.branch-number-field { position: relative; grid-template-columns: 65px minmax(0, 1fr); column-gap: 4px; }
+.branch-number-field::before { position: absolute; top: 50%; left: 0; width: 1px; height: 18px; transform: translateY(-50%); background: #cbd2db; content: ''; }
 .field-group label { color: #34435a; font-size: 14px; font-weight: 600; }
 .field-group select, .field-group input { width: 100%; height: 34.4px; padding: 0 12px; border: 1px solid #cbd2db; border-radius: 7px; outline: none; color: #34435a; background: #fff; font-size: 13px; }
-.number-field input { width: 66.666%; }
+.number-field input { width: 100%; max-width: 210px; }
+.branch-number-field input { width: 84px; max-width: 100%; }
 .field-group select:focus, .field-group input:focus { border-color: #66889e; box-shadow: 0 0 0 3px rgba(42,75,113,.09); }
 .field-group input::placeholder { color: #9aa4b1; }
 .field-error { grid-column: 2; color: #a44848; font-size: 11px; }
@@ -169,8 +172,13 @@ button { cursor: pointer; }
 .results-heading p { margin: 4px 0 0; color: #68778a; font-size: 12px; }
 .create-notice { margin: 0 0 12px; padding: 10px 12px; border: 1px solid #d8e5eb; border-radius: 6px; color: #325c70; background: #f1f7f9; font-size: 12px; }
 .search-error { margin: 0 0 12px; padding: 10px 12px; border: 1px solid #e7cccc; border-radius: 6px; color: #974545; background: #fff7f7; font-size: 12px; }
-.no-results { display: flex; min-height: 92px; align-items: center; justify-content: flex-start; gap: 16px; color: #68778a; font-size: 13px; }
+.no-results { display: grid; min-height: 92px; justify-items: start; align-content: center; gap: 12px; padding: 8px 0 10px; color: #68778a; font-size: 13px; }
 .no-results p { margin: 0; }
+.no-results-message { color: #006bff; font-weight: 700; }
+.no-results-create-options { display: flex; width: 100%; flex-wrap: wrap; align-items: center; gap: 16px; }
+.no-results-create-options select { width: min(310px, 100%); height: 34px; padding: 0 10px; border: 1px solid #cbd2db; border-radius: 7px; color: #34435a; background: #fff; font: inherit; }
+.create-search-criteria { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.create-search-criteria strong { color: #34435a; font-weight: 600; }
 .new-create-button { width: 68px; min-width: 68px; padding-right: 4px; padding-left: 4px; }
 .table-scroll { overflow-x: auto; }
 .security-table { width: 100%; min-width: 910px; border-collapse: collapse; color: #28364a; font-size: 13px; text-align: left; }
@@ -181,6 +189,10 @@ button { cursor: pointer; }
 .security-period { font-variant-numeric: tabular-nums; }
 .create-button { min-height: 27.2px; min-width: 68px; border: 1px solid #1e6882; color: #fff; background: #237d9f; }
 
+@media (max-width: 900px) {
+  .search-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .branch-number-field { grid-column: 2; }
+}
 @media (max-width: 680px) {
   .workspace-layout { grid-template-columns: 210px minmax(0, 1fr); }
   .workspace-sidebar { padding-right: 11px; padding-left: 11px; }
@@ -207,6 +219,7 @@ button { cursor: pointer; }
   .sidebar-collapsed .page-heading { padding-left: 60px; }
   .search-card { padding: 17px 15px 15px; }
   .search-fields { grid-template-columns: 1fr; gap: 13px; }
+  .branch-number-field { grid-column: 1; }
   .results-card { padding: 16px 13px 10px; }
   .results-heading h2 { font-size: 18px; }
 }

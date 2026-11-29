@@ -13,7 +13,7 @@ public class SecuritySearchService {
 		this.securityRepository = securityRepository;
 	}
 
-	public List<Map<String, Object>> search(String securityNumber, String typeCode) {
-		return securityRepository.search(securityNumber, typeCode);
+	public List<Map<String, Object>> search(String securityNumber, String typeCode, String branchNumber) {
+		return securityRepository.search(securityNumber, typeCode, branchNumber);
 	}
 }

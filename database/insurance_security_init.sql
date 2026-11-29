@@ -62,7 +62,7 @@ CREATE TABLE securities (
     WS01_KEIZYO_SIN_AG_CODE_3     VARCHAR(3)   NOT NULL DEFAULT '' COMMENT '計上新代理店コード(3桁)',
     WS02_FILLER_01                VARCHAR(3)   NOT NULL DEFAULT '' COMMENT '予備',
     WS02_GROUP_ID                 VARCHAR(3)   NOT NULL DEFAULT '' COMMENT 'グループID',
-    WS02_PN_SYOBAN1               VARCHAR(12)  NOT NULL DEFAULT '' COMMENT '証券番号 (SortKey-1)',
+    WS02_PN_SYOBAN1               VARCHAR(15)  NOT NULL DEFAULT '' COMMENT '証券番号 (SortKey-1)',
     WS02_PN_EDABAN                VARCHAR(3)   NOT NULL DEFAULT '' COMMENT '証券番号枝番 (SortKey-2)',
     WS02_AG_SEI_NO                BIGINT       NOT NULL DEFAULT 0  COMMENT '代理店整理番号',
     WS02_KEIYAKU_YY_R             INT          NOT NULL DEFAULT 0  COMMENT '契約日（年）',

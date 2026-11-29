@@ -20,7 +20,8 @@ public class SecuritySearchController {
 	@GetMapping("/search")
 	public List<Map<String, Object>> search(
 			@RequestParam(required = false) String securityNumber,
-			@RequestParam(required = false) String typeCode) {
-		return securitySearchService.search(securityNumber, typeCode);
+			@RequestParam(required = false) String typeCode,
+			@RequestParam(required = false) String branchNumber) {
+		return securitySearchService.search(securityNumber, typeCode, branchNumber);
 	}
 }

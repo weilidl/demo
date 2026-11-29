@@ -12,8 +12,11 @@ const isSecurityCreationOpen = ref(false)
 const selectedSecurity = ref(null)
 const selectedType = ref('')
 const securityNumberInput = ref('')
+const branchNumberInput = ref('')
+const selectedCreationDocumentType = ref('')
 const createMessage = ref('')
 const securityTypes = ref([])
+const securityDisplayLabels = ref({})
 const isLoadingSecurityTypes = ref(true)
 const securityTypesError = ref('')
 const securityResults = ref([])
@@ -45,24 +48,28 @@ function returnToSecuritySearch() {
   isSidebarOpen.value = true
 }
 
-function getSecurityTypeLabel(code) {
-  return securityTypes.value.find((type) => type.code === code)?.label ?? code
-}
 
 onMounted(async () => {
   try {
-    const response = await fetch('/data/security-types.json')
+    const response = await fetch('/data/security-display-labels.json')
     if (!response.ok) throw new Error('種目一覧を取得できませんでした。')
 
     const data = await response.json()
-    if (!Array.isArray(data)) throw new Error('種目一覧の形式が正しくありません。')
+    if (!data || typeof data !== 'object' || !Array.isArray(data.securityTypes)) {
+      throw new Error('種目一覧の形式が正しくありません。')
+    }
 
-    securityTypes.value = data.filter((type) => (
+    securityTypes.value = data.securityTypes.filter((type) => (
       typeof type.code === 'string'
       && typeof type.label === 'string'
       && type.code.trim()
       && type.label.trim()
     ))
+    securityDisplayLabels.value = {
+      sinkiIdoKubun: data.sinkiIdoKubun || {},
+      hokenType: data.hokenType || {},
+      contractType: data.contractType || {},
+    }
   } catch {
     securityTypesError.value = '種目一覧を読み込めませんでした。'
   } finally {
@@ -72,6 +79,7 @@ onMounted(async () => {
 
 async function searchSecurities() {
   const securityNumber = securityNumberInput.value.trim()
+  const branchNumber = branchNumberInput.value.trim()
   const missingInputs = []
   if (!selectedType.value) missingInputs.push('種目')
   if (!securityNumber) missingInputs.push('証券番号')
@@ -91,6 +99,7 @@ async function searchSecurities() {
   params.set('securityNumber', securityNumber)
   if (selectedType.value) params.set('typeCode', selectedType.value)
 
+  if (branchNumber) params.set('branchNumber', branchNumber)
   try {
     const response = await fetch(`/api/securities/search?${params.toString()}`)
     if (!response.ok) throw new Error('証券情報を検索できませんでした。')
@@ -108,13 +117,30 @@ async function searchSecurities() {
 function clearSearch() {
   selectedType.value = ''
   securityNumberInput.value = ''
+  branchNumberInput.value = ''
+  selectedCreationDocumentType.value = ''
   securityResults.value = []
   hasSearched.value = false
   searchError.value = ''
   createMessage.value = ''
 }
 
+function displayCodeLabel(field, code) {
+  if (code === null || code === undefined || code === '') return code ?? ''
+  return securityDisplayLabels.value[field]?.[String(code)] ?? code
+}
+
+function displaySecurityTypeLabel(code) {
+  if (code === null || code === undefined || code === '') return code ?? ''
+  return securityTypes.value.find((type) => type.code === String(code))?.label ?? code
+}
+
 function showCreateNotice(security) {
+  if (!security && !selectedCreationDocumentType.value) {
+    validationMessage.value = '証券・承認書の種類をご選択ください。'
+    return
+  }
+
   createMessage.value = security
     ? `証券番号 ${security.securityNumber} の作成機能は準備中です。`
     : '新規証券の作成機能は準備中です。'
@@ -301,7 +327,19 @@ function logout() {
                 id="security-number"
                 v-model="securityNumberInput"
                 type="search"
+                maxlength="15"
                 placeholder="例：AB123456789"
+              />
+            </div>
+            <div class="field-group branch-number-field">
+              <label for="branch-number">枝番：</label>
+              <input
+                id="branch-number"
+                v-model="branchNumberInput"
+                type="text"
+                maxlength="3"
+                inputmode="numeric"
+                placeholder="任意"
               />
             </div>
           </div>
@@ -330,27 +368,43 @@ function logout() {
           <p v-if="createMessage" class="create-notice" role="status">{{ createMessage }}</p>
 
           <div v-if="hasSearched && !searchError && securityResults.length === 0" class="no-results">
+            <p class="no-results-message">該当するレコードはありません。作成する場合は証券・承認書の種類を選択して新規作成ボタンをクリックしてください。</p>
+            <div class="no-results-create-options">
+              <select v-model="selectedCreationDocumentType" aria-label="証券・承認書の選択">
+                <option value="">--証券・承認書を選択してください--</option>
+                <option value="証券">証券</option>
+                <option value="承認書">承認書</option>
+              </select>
+              <p class="create-search-criteria">
+                <span>種目： <strong>{{ displaySecurityTypeLabel(selectedType) }}</strong></span>
+                <span>証券番号： <strong>{{ securityNumberInput.trim() }}</strong></span>
+                <span>枝番： <strong>{{ branchNumberInput.trim() }}</strong></span>
+              </p>
+            </div>
             <button class="create-button new-create-button" type="button" @click="showCreateNotice()">新規作成</button>
-            <p>該当するレコードはありません。</p>
           </div>
 
           <div v-if="securityResults.length > 0 && !searchError" class="table-scroll">
             <table class="security-table">
               <thead>
                 <tr>
-                  <th>証券番号</th>
+                  <th>区分</th>
                   <th>種目</th>
-                  <th>契約者名</th>
-                  <th>保険期間</th>
+                  <th>証券番号</th>
+                  <th>枝番</th>
+                  <th>保険種類</th>
+                  <th>契約種類</th>
                   <th>操作</th>
                 </tr>
               </thead>
               <tbody>
                 <tr v-for="security in securityResults" :key="security.id">
+                  <td>{{ displayCodeLabel('sinkiIdoKubun', security.sinkiIdoKubun) }}</td>
+                  <td>{{ displaySecurityTypeLabel(security.typeCode) }}</td>
                   <td class="security-number">{{ security.securityNumber }}</td>
-                  <td>{{ getSecurityTypeLabel(security.typeCode) }}</td>
-                  <td>{{ security.contractHolder }}</td>
-                  <td class="security-period">{{ security.period }}</td>
+                  <td>{{ security.branchNumber }}</td>
+                  <td>{{ displayCodeLabel('hokenType', security.hokenType) }}</td>
+                  <td>{{ displayCodeLabel('contractType', security.contractType) }}</td>
                   <td><button class="create-button" type="button" @click="openSecurityCreation(security)">作成</button></td>
                 </tr>
               </tbody>

@@ -16,25 +16,27 @@ public class JdbcSecurityRepository implements SecurityRepository {
 	}
 
 	@Override
-	public List<Map<String, Object>> search(String securityNumber, String typeCode) {
-		StringBuilder sql = new StringBuilder(
-				"SELECT id, security_number AS securityNumber, type_code AS typeCode, "
-						+ "contract_holder AS contractHolder, period FROM securities WHERE 1 = 1");
+	public List<Map<String, Object>> search(String securityNumber, String typeCode, String branchNumber) {
+		String sql = "SELECT id, "
+				+ "WS00_SINKI_IDO_KUBUN AS sinkiIdoKubun, "
+				+ "WS00_SYUMOKU_CODE AS typeCode, "
+				+ "WS02_PN_SYOBAN1 AS securityNumber, "
+				+ "WS02_PN_EDABAN AS branchNumber, "
+				+ "WS00_HOKEN_SYURUI AS hokenType, "
+				+ "WS00_KEIYAKU_SYURUI AS contractType "
+				+ "FROM securities "
+				+ "WHERE WS00_SYUMOKU_CODE = ? AND WS02_PN_SYOBAN1 = ?";
 		List<Object> parameters = new ArrayList<>();
+		parameters.add(normalize(typeCode));
+		parameters.add(normalize(securityNumber));
 
-		String numberQuery = normalize(securityNumber);
-		if (!numberQuery.isEmpty()) {
-			sql.append(" AND security_number LIKE ?");
-			parameters.add("%" + numberQuery + "%");
+		String branchQuery = normalize(branchNumber);
+		if (!branchQuery.isEmpty()) {
+			sql += " AND WS02_PN_EDABAN = ?";
+			parameters.add(branchQuery);
 		}
 
-		String codeQuery = normalize(typeCode);
-		if (!codeQuery.isEmpty()) {
-			sql.append(" AND type_code = ?");
-			parameters.add(codeQuery);
-		}
-
-		return jdbcTemplate.queryForList(sql.toString(), parameters.toArray());
+		return jdbcTemplate.queryForList(sql, parameters.toArray());
 	}
 
 	private String normalize(String value) {
