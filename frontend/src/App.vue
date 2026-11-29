@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { onMounted, ref } from 'vue'
 
 const username = ref('')
 const password = ref('')
@@ -8,12 +8,19 @@ const isSubmitting = ref(false)
 const isLoggedIn = ref(false)
 const activeMenu = ref('create')
 const isSidebarOpen = ref(true)
+const isSecurityCreationOpen = ref(false)
+const selectedSecurity = ref(null)
 const selectedType = ref('')
-const policyNumberInput = ref('')
-const appliedType = ref('')
-const appliedPolicyNumber = ref('')
-const selectedPolicyIds = ref([])
+const securityNumberInput = ref('')
 const createMessage = ref('')
+const securityTypes = ref([])
+const isLoadingSecurityTypes = ref(true)
+const securityTypesError = ref('')
+const securityResults = ref([])
+const hasSearched = ref(false)
+const isSearching = ref(false)
+const searchError = ref('')
+const validationMessage = ref('')
 
 const menuItems = [
   { key: 'create', label: '証券作成', icon: '＋' },
@@ -22,36 +29,95 @@ const menuItems = [
   { key: 'users', label: 'ユーザー管理', icon: '♙' },
 ]
 
-const policies = [
-  { id: 1, policyNumber: 'AP-987654321', type: '自動車保険', contractHolder: '山田 太郎', period: '2026/04/01 ～ 2027/03/31', status: 'データ連携あり' },
-  { id: 2, policyNumber: 'FIR-11223344', type: '火災保険', contractHolder: '株式会社タナカ', period: '2026/05/15 ～ 2027/05/14', status: 'データ連携あり' },
-]
+function closeValidationDialog() {
+  validationMessage.value = ''
+}
 
-const filteredPolicies = computed(() => policies.filter((policy) => {
-  const matchesType = !appliedType.value || policy.type === appliedType.value
-  const matchesNumber = !appliedPolicyNumber.value
-    || policy.policyNumber.toLowerCase().includes(appliedPolicyNumber.value.toLowerCase())
-  return matchesType && matchesNumber
-}))
-
-function searchPolicies() {
-  appliedType.value = selectedType.value
-  appliedPolicyNumber.value = policyNumberInput.value.trim()
-  selectedPolicyIds.value = []
+function openSecurityCreation(security) {
+  selectedSecurity.value = security
+  isSecurityCreationOpen.value = true
+  isSidebarOpen.value = false
   createMessage.value = ''
+}
+
+function returnToSecuritySearch() {
+  isSecurityCreationOpen.value = false
+  isSidebarOpen.value = true
+}
+
+function getSecurityTypeLabel(code) {
+  return securityTypes.value.find((type) => type.code === code)?.label ?? code
+}
+
+onMounted(async () => {
+  try {
+    const response = await fetch('/data/security-types.json')
+    if (!response.ok) throw new Error('種目一覧を取得できませんでした。')
+
+    const data = await response.json()
+    if (!Array.isArray(data)) throw new Error('種目一覧の形式が正しくありません。')
+
+    securityTypes.value = data.filter((type) => (
+      typeof type.code === 'string'
+      && typeof type.label === 'string'
+      && type.code.trim()
+      && type.label.trim()
+    ))
+  } catch {
+    securityTypesError.value = '種目一覧を読み込めませんでした。'
+  } finally {
+    isLoadingSecurityTypes.value = false
+  }
+})
+
+async function searchSecurities() {
+  const securityNumber = securityNumberInput.value.trim()
+  const missingInputs = []
+  if (!selectedType.value) missingInputs.push('種目')
+  if (!securityNumber) missingInputs.push('証券番号')
+
+  if (missingInputs.length > 0) {
+    validationMessage.value = `${missingInputs.join('と')}を入力してください。`
+    return
+  }
+
+  isSearching.value = true
+  hasSearched.value = true
+  searchError.value = ''
+  securityResults.value = []
+  createMessage.value = ''
+
+  const params = new URLSearchParams()
+  params.set('securityNumber', securityNumber)
+  if (selectedType.value) params.set('typeCode', selectedType.value)
+
+  try {
+    const response = await fetch(`/api/securities/search?${params.toString()}`)
+    if (!response.ok) throw new Error('証券情報を検索できませんでした。')
+
+    const data = await response.json()
+    if (!Array.isArray(data)) throw new Error('検索結果の形式が正しくありません。')
+    securityResults.value = data
+  } catch {
+    searchError.value = '検索に失敗しました。サーバーの状態をご確認ください。'
+  } finally {
+    isSearching.value = false
+  }
 }
 
 function clearSearch() {
   selectedType.value = ''
-  policyNumberInput.value = ''
-  appliedType.value = ''
-  appliedPolicyNumber.value = ''
-  selectedPolicyIds.value = []
+  securityNumberInput.value = ''
+  securityResults.value = []
+  hasSearched.value = false
+  searchError.value = ''
   createMessage.value = ''
 }
 
-function showCreateNotice(policy) {
-  createMessage.value = `証券番号 ${policy.policyNumber} の作成機能は準備中です。`
+function showCreateNotice(security) {
+  createMessage.value = security
+    ? `証券番号 ${security.securityNumber} の作成機能は準備中です。`
+    : '新規証券の作成機能は準備中です。'
 }
 
 async function login() {
@@ -149,14 +215,14 @@ function logout() {
 
       <div class="demo-note">
         <span class="demo-dot" aria-hidden="true"></span>
-        <p>デモアカウント <strong>admin</strong><span class="note-divider">/</span>パスワード <strong>123456</strong></p>
+        <p>デモアカウント <strong>admin</strong><span class="note-divider">/</span>パスワード <strong>1</strong></p>
       </div>
 
       <p class="form-footnote">学習用デモ画面です。実際の業務アカウントは使用しないでください。</p>
     </section>
   </main>
 
-  <main v-else class="workspace-layout" :class="{ 'sidebar-collapsed': !isSidebarOpen }">
+  <main v-else class="workspace-layout" :class="{ 'sidebar-collapsed': !isSidebarOpen, 'security-creation-active': isSecurityCreationOpen }">
     <aside id="main-sidebar" class="workspace-sidebar" aria-label="メインメニュー">
       <div class="sidebar-heading">
         <div class="sidebar-brand brand-lockup">
@@ -202,7 +268,7 @@ function logout() {
 
     <div class="workspace-main">
       <button
-        v-if="!isSidebarOpen"
+        v-if="!isSidebarOpen && !isSecurityCreationOpen"
         class="menu-toggle floating-menu-toggle"
         type="button"
         aria-label="メニューを開く"
@@ -213,38 +279,38 @@ function logout() {
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
       </button>
 
-      <section v-if="activeMenu === 'create'" class="policy-page" aria-labelledby="page-title">
+      <section v-if="activeMenu === 'create' && !isSecurityCreationOpen" class="security-page" aria-labelledby="page-title">
         <div class="page-heading">
           <h1 id="page-title"><span>証券</span>作成</h1>
         </div>
 
-        <form class="search-card surface-card" @submit.prevent="searchPolicies">
+        <form class="search-card surface-card" @submit.prevent="searchSecurities">
           <h2>検索条件</h2>
           <div class="search-fields">
             <div class="field-group">
-              <label for="policy-type">種目：</label>
-              <select id="policy-type" v-model="selectedType">
-                <option value="">ーー種目ーー</option>
-                <option value="自動車保険">自動車保険</option>
-                <option value="火災保険">火災保険</option>
+              <label for="security-type">種目：</label>
+              <select id="security-type" v-model="selectedType">
+                <option value="">{{ isLoadingSecurityTypes ? '読み込み中…' : 'ーー種目ーー' }}</option>
+                <option v-for="type in securityTypes" :key="type.code" :value="type.code">{{ type.label }}</option>
               </select>
+              <span v-if="securityTypesError" class="field-error" role="alert">{{ securityTypesError }}</span>
             </div>
             <div class="field-group number-field">
-              <label for="policy-number">証券番号：</label>
+              <label for="security-number">証券番号：</label>
               <input
-                id="policy-number"
-                v-model="policyNumberInput"
+                id="security-number"
+                v-model="securityNumberInput"
                 type="search"
                 placeholder="例：AB123456789"
               />
             </div>
           </div>
           <div class="search-actions">
-            <button class="search-button" type="submit">
+            <button class="search-button" type="submit" :disabled="isSearching">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3" /><path d="m15.5 15.5 4.2 4.2" /></svg>
-              検索
+              {{ isSearching ? '検索中…' : '検索' }}
             </button>
-            <button class="clear-button" type="button" @click="clearSearch">
+            <button class="clear-button" type="button" :disabled="isSearching" @click="clearSearch">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-.8 13H6.8L6 7m4 4v5m4-5v5" /></svg>
               クリア
             </button>
@@ -255,43 +321,63 @@ function logout() {
           <div class="results-heading">
             <div>
               <h2 id="results-title">検索結果一覧</h2>
-              <p>該当件数: {{ filteredPolicies.length }}件</p>
+              <p v-if="hasSearched && !searchError">該当件数: {{ securityResults.length }}件</p>
+              <p v-else-if="!hasSearched">条件を指定して検索してください。</p>
             </div>
-            <p v-if="selectedPolicyIds.length" class="selection-count">{{ selectedPolicyIds.length }}件選択中</p>
           </div>
 
+          <p v-if="searchError" class="search-error" role="alert">{{ searchError }}</p>
           <p v-if="createMessage" class="create-notice" role="status">{{ createMessage }}</p>
 
-          <div class="table-scroll">
-            <table class="policy-table">
+          <div v-if="hasSearched && !searchError && securityResults.length === 0" class="no-results">
+            <button class="create-button new-create-button" type="button" @click="showCreateNotice()">新規作成</button>
+            <p>該当するレコードはありません。</p>
+          </div>
+
+          <div v-if="securityResults.length > 0 && !searchError" class="table-scroll">
+            <table class="security-table">
               <thead>
                 <tr>
-                  <th class="checkbox-column">選択</th>
                   <th>証券番号</th>
                   <th>種目</th>
                   <th>契約者名</th>
                   <th>保険期間</th>
-                  <th>ステータス</th>
                   <th>操作</th>
                 </tr>
               </thead>
               <tbody>
-                <tr v-for="policy in filteredPolicies" :key="policy.id">
-                  <td class="checkbox-column"><input v-model="selectedPolicyIds" :value="policy.id" type="checkbox" :aria-label="`${policy.policyNumber}を選択`" /></td>
-                  <td class="policy-number">{{ policy.policyNumber }}</td>
-                  <td>{{ policy.type }}</td>
-                  <td>{{ policy.contractHolder }}</td>
-                  <td class="policy-period">{{ policy.period }}</td>
-                  <td><span class="status-badge">{{ policy.status }}</span></td>
-                  <td><button class="create-button" type="button" @click="showCreateNotice(policy)">作成</button></td>
-                </tr>
-                <tr v-if="filteredPolicies.length === 0">
-                  <td class="empty-results" colspan="7">該当する証券はありません。</td>
+                <tr v-for="security in securityResults" :key="security.id">
+                  <td class="security-number">{{ security.securityNumber }}</td>
+                  <td>{{ getSecurityTypeLabel(security.typeCode) }}</td>
+                  <td>{{ security.contractHolder }}</td>
+                  <td class="security-period">{{ security.period }}</td>
+                  <td><button class="create-button" type="button" @click="openSecurityCreation(security)">作成</button></td>
                 </tr>
               </tbody>
             </table>
           </div>
         </section>
+      </section>
+
+      <section v-else-if="isSecurityCreationOpen" class="security-page security-create-page">
+        <div class="page-heading">
+          <button class="back-button" type="button" @click="returnToSecuritySearch">← 検索結果へ戻る</button>
+        </div>
+      </section>
+    </div>
+
+    <div v-if="validationMessage" class="dialog-backdrop" tabindex="-1" @click.self="closeValidationDialog" @keydown.esc="closeValidationDialog">
+      <section
+        class="validation-dialog"
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="validation-dialog-title"
+        aria-describedby="validation-dialog-message"
+      >
+        <div class="validation-dialog-icon" aria-hidden="true">!</div>
+        <h2 id="validation-dialog-title">入力内容をご確認ください</h2>
+        <p id="validation-dialog-message">{{ validationMessage }}</p>
+        <button class="validation-dialog-button" type="button" autofocus @click="closeValidationDialog">確認</button>
       </section>
     </div>
   </main>

@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class LoginController {
 
 	private static final String DEMO_USERNAME = "admin";
-	private static final String DEMO_PASSWORD = "123456";
+	private static final String DEMO_PASSWORD = "1";
 
 	@PostMapping("/api/login")
 	public ResponseEntity<LoginResponse> login(@RequestBody LoginRequest request) {
