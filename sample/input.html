@@ -1,0 +1,1264 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>費用・利益証券</title>
+<!-- Vue 3 CDN -->
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+<!-- PDF.js CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+margin: 0; padding: 0;
+height: 100%; width: 100vw;
+overflow: hidden;
+font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+background-color: #525659;
+font-size: 16px; /* 全体の基準フォントサイズ拡大 */
+}
+.app-container { display: flex; height: 100vh; width: 100vw; }
+.input-panel {
+width: 100vw; height: 100vh; background-color: #ffffff;
+border-right: 2px solid #333; display: flex; flex-direction: column;
+transition: width 0.2s ease-out; z-index: 10;
+box-shadow: 2px 0 10px rgba(0,0,0,0.15);
+}
+.app-container.show-preview .input-panel { width: 45vw; min-width: 360px; }
+.form-content { flex: 1; padding: 20px; overflow-y: auto; scroll-behavior: smooth; } /* パディング調整・スムーズスクロール対応 */
+.preview-panel {
+flex: 1; height: 100vh; background-color: #525659; overflow: auto;
+display: flex; flex-direction: column; align-items: center; position: relative;
+}
+/* タブ用のスタイル */
+.nav-tabs { display: flex; border-bottom: 2px solid #cbd5e1; margin-bottom: 20px; gap: 4px; overflow-x: auto; }
+.nav-tab {
+padding: 10px 18px; cursor: pointer; font-size: 17px; font-weight: bold;
+color: #64748b; background: #f1f5f9; border: 1px solid #cbd5e1; border-bottom: none;
+border-radius: 6px 6px 0 0; margin-bottom: -2px; transition: background 0.2s; white-space: nowrap;
+}
+.nav-tab:hover { background: #e2e8f0; }
+.nav-tab.active {
+color: #1e40af; background: #ffffff; border-color: #3b82f6;
+border-bottom: 2px solid #ffffff; z-index: 1; position: relative;
+}
+/* タブ間遷移（前へ・次へ）ボタン用のスタイル */
+.step-nav-bar {
+display: flex;
+justify-content: space-between;
+margin-top: 16px;
+padding-top: 12px;
+border-top: 1px dashed #cbd5e1;
+}
+.btn-step {
+background-color: #475569;
+color: white;
+padding: 8px 18px;
+border-radius: 6px;
+font-size: 15px;
+font-weight: bold;
+border: none;
+cursor: pointer;
+transition: background-color 0.15s ease;
+}
+.btn-step:hover {
+background-color: #334155;
+}
+.zoom-toolbar {
+position: sticky; top: 12px; z-index: 20; display: flex; align-items: center;
+gap: 8px; background: rgba(30, 41, 59, 0.85); backdrop-filter: blur(4px);
+color: #fff; padding: 8px 16px; border-radius: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+font-size: 15px; margin-bottom: 12px;
+}
+.zoom-btn {
+background: #334155; color: #fff; border: 1px solid #475569; border-radius: 4px;
+width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center;
+cursor: pointer; font-weight: bold; padding: 0; font-size: 16px;
+}
+.zoom-btn:hover { background: #475569; }
+.zoom-text-btn {
+background: #334155; color: #fff; border: 1px solid #475569; border-radius: 4px;
+padding: 4px 10px; height: 30px; cursor: pointer; font-size: 14px;
+}
+.zoom-text-btn:hover { background: #475569; }
+.zoom-val { min-width: 52px; text-align: center; font-weight: bold; }
+.preview-stage { padding: 20px; display: flex; justify-content: center; align-items: flex-start; width: 100%; }
+.paper-wrapper { transform-origin: top center; transition: transform 0.1s ease-out; position: relative; }
+.sheet-paper { background-color: #ffffff; box-shadow: 0 0 15px rgba(0,0,0,0.5); color: #000000; position: relative; overflow: hidden; }
+.field { position: absolute; display: flex; align-items: flex-start; pointer-events: none; word-break: break-all; }
+.is-changed-input { border-color: #ef4444 !important; background-color: rgba(239, 68, 68, 0.15) !important; color: #dc2626 !important; font-weight: bold; }
+.is-changed-text { color: #dc2626 !important; font-weight: bold; background-color: #fee2e2; padding: 0 2px; border-radius: 2px; }
+.section-block { background-color: #ffffff; border: 1.5px solid #3b82f6; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+.section-title {
+font-size: 18px; font-weight: bold; background-color: #dbeafe; color: #1e40af;
+margin: -16px -16px 14px -16px; padding: 10px 16px; border-radius: 6px 6px 0 0; border-bottom: 1.5px solid #3b82f6;
+display: flex; justify-content: space-between; align-items: center; /* タイトル両端揃え対応 */
+}
+.section-links {
+font-size: 14px;
+font-weight: normal;
+display: flex;
+gap: 10px;
+}
+.section-links a {
+color: #2563eb;
+text-decoration: none;
+cursor: pointer;
+}
+.section-links a:hover {
+text-decoration: underline;
+}
+.form-group { margin-bottom: 12px; }
+.form-group:last-child { margin-bottom: 0; }
+.form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 16px; background-color: #ffffff; transition: all 0.15s ease-in-out; }
+/* 選択中（フォーカス時）の入力欄スタイル */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+outline: none;
+border-color: #2563eb !important;
+background-color: #ffff96 !important;
+box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+}
+/* 非活性（disabled）状態の入力欄スタイル */
+.form-group input:disabled,
+.form-group select:disabled,
+.form-group textarea:disabled {
+background-color: #f1f5f9 !important;
+color: #94a3b8 !important;
+cursor: not-allowed;
+border-color: #e2e8f0;
+}
+.form-group-card { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; }
+.field-title { display: block; font-size: 15px; font-weight: bold; color: #1e293b; margin-bottom: 6px; }
+.circle-mark { position: absolute; width: 17px; height: 17px; border: 2px solid #000; border-radius: 50%; pointer-events: none; }
+.circle-mark.is-changed-input { border-color: #dc2626 !important; }
+.btn-container { padding: 16px; border-top: 1px solid #e5e7eb; background: #f9fafb; }
+.btn-group { display: flex; gap: 10px; margin-bottom: 10px; }
+.btn-group:last-child { margin-bottom: 0; }
+button { padding: 12px 16px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 15px; transition: background-color 0.15s ease; }
+.btn-group button { flex: 1; }
+.btn-preview { background-color: #4f46e5; color: white; }
+.btn-preview:hover { background-color: #4338ca; }
+.btn-print { background-color: #2563eb; color: white; }
+.btn-print:hover { background-color: #1d4ed8; }
+.btn-reset { background-color: #4b5563; color: white; }
+.btn-reset:hover { background-color: #374151; }
+.btn-copy { background-color: #0284c7; color: white; }
+.btn-copy:hover { background-color: #0369a1; }
+.btn-save { background-color: #10b981; color: white; }
+.btn-save:hover { background-color: #059669; }
+.btn-back { background-color: #94a3b8; color: white; }
+.btn-back:hover { background-color: #64748b; }
+/* 印刷専用スタイル */
+@media print {
+@page { size: 216mm 203mm; margin: 0 !important; }
+html, body { width: 216mm !important; height: 203mm !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; background: transparent !important; }
+.app-container { display: block !important; width: 216mm !important; height: 203mm !important; }
+.input-panel, .zoom-toolbar { display: none !important; }
+.preview-panel { display: block !important; width: 216mm !important; height: 203mm !important; padding: 0 !important; margin: 0 !important; background: transparent !important; overflow: visible !important; }
+.preview-stage { padding: 0 !important; margin: 0 !important; width: 216mm !important; height: 203mm !important; }
+.paper-wrapper { transform: none !important; margin: 0 !important; padding: 0 !important; width: 216mm !important; height: 203mm !important; }
+.sheet-paper { box-shadow: none !important; margin: 0 !important; position: absolute !important; top: 0 !important; left: 0 !important; width: 216mm !important; height: 203mm !important; overflow: hidden !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+.base-layer { display: none !important; }
+.is-changed-text { color: #000000 !important; background: transparent !important; font-weight: bold !important; }
+.circle-mark.is-changed-input { border-color: #000000 !important; background: transparent !important; }
+}
+</style>
+</head>
+<body>
+<div id="app">
+<div class="app-container" :class="{ 'show-preview': isPreviewOpen }">
+<div class="input-panel" ref="inputPanelRef">
+<div class="form-content" ref="formContentRef">
+<!-- タイトルエリア -->
+<h3 id="page-top" style="margin: 0 0 20px 0; color: #1e3a8a; display:flex; align-items:center; gap:10px; font-size: 36px; font-weight: 800; letter-spacing: -0.5px;">
+<span style="font-size: 32px;">📄</span> {{ formTitle }}
+</h3>
+<!-- フォーム -->
+<div>
+<!-- ヘッダー情報 -->
+<div class="section-block">
+<div class="section-title">
+<span>ヘッダー情報</span>
+</div>
+<!-- Flexコンテナ -->
+<div style="display: flex; gap: 14px;">
+<div class="form-group-card" style="flex: 1; margin-bottom: 0; display: flex; align-items: center; gap: 10px;">
+<label class="field-title" style="margin-bottom: 0; white-space: nowrap;">証券番号 (ID: policyNo)：</label>
+<div class="form-group" style="margin-bottom: 0; font-size: 16px; font-weight: bold; color: #1e293b;">
+<span>{{ formData['policyNo'] }}</span>
+</div>
+</div>
+<div class="form-group-card" style="flex: 1; margin-bottom: 0; display: flex; align-items: center; gap: 10px;">
+<label class="field-title" style="margin-bottom: 0; white-space: nowrap;">契約者氏名 (ID: contractorName)：</label>
+<div class="form-group" style="margin-bottom: 0; font-size: 16px; font-weight: bold; color: #1e293b;">
+<span>{{ formData['contractorName'] }}</span>
+</div>
+</div>
+</div>
+</div>
+<!-- リセットボタン（右寄せ） -->
+<div style="display: flex; justify-content: flex-end; margin-bottom: 16px;">
+<button class="btn-reset" @click="resetForm">↺ リセット</button>
+</div>
+<div class="nav-tabs">
+<div class="nav-tab" :class="{ active: activeTab === 0 }" @click="activeTab = 0">基本情報</div>
+<div class="nav-tab" :class="{ active: activeTab === 1 }" @click="activeTab = 1">保険情報</div>
+</div>
+<div class="tab-content" v-show="activeTab === 0">
+<div class="section-block">
+<div class="section-title">
+<span>基本情報 入力フォーム</span>
+</div>
+<div class="section-block" style="border-color: #94a3b8; margin-top: 14px; background-color: #ffffff;">
+<div class="section-title" style="background-color: #FCE4D6; color: #334155; border-bottom-color: #94a3b8;">
+<span>証券番号・基本キー</span>
+<div class="section-links">
+<a @click="scrollToTop">【先頭へ】</a>
+<a @click="scrollToBottom">【最後へ】</a>
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">証券番号 (ID: policyNo)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="text" v-model="formData['policyNo']" placeholder="証券番号を入力" :class="{ 'is-changed-input': isChanged('policyNo') }">
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">整理番号 (ID: seriNo)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="text" v-model="formData['seriNo']" placeholder="整理番号を入力" :class="{ 'is-changed-input': isChanged('seriNo') }">
+</div>
+</div>
+</div>
+<div class="section-block" style="border-color: #94a3b8; margin-top: 14px; background-color: #ffffff;">
+<div class="section-title" style="background-color: #FCE4D6; color: #334155; border-bottom-color: #94a3b8;">
+<span>申込み日・契約日</span>
+<div class="section-links">
+<a @click="scrollToTop">【先頭へ】</a>
+<a @click="scrollToBottom">【最後へ】</a>
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">契約日 (ID: contractDateEra)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="date" v-model="formData['contractDateEra']" placeholder="契約日を入力" :class="{ 'is-changed-input': isChanged('contractDateEra') }">
+</div>
+</div>
+</div>
+<div class="section-block" style="border-color: #94a3b8; margin-top: 14px; background-color: #ffffff;">
+<div class="section-title" style="background-color: #FCE4D6; color: #334155; border-bottom-color: #94a3b8;">
+<span>契約者情報</span>
+<div class="section-links">
+<a @click="scrollToTop">【先頭へ】</a>
+<a @click="scrollToBottom">【最後へ】</a>
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">郵便番号 (ID: zipCode)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="text" v-model="formData['zipCode']" placeholder="郵便番号を入力" :class="{ 'is-changed-input': isChanged('zipCode') }">
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">住所 (ID: contractorAddress)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<textarea v-model="formData['contractorAddress']" placeholder="住所を入力" :class="{ 'is-changed-input': isChanged('contractorAddress') }" rows="2"></textarea>
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">氏名 (ID: contractorName)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<textarea v-model="formData['contractorName']" placeholder="氏名を入力" :class="{ 'is-changed-input': isChanged('contractorName') }" rows="2"></textarea>
+</div>
+</div>
+</div>
+<div class="section-block" style="border-color: #94a3b8; margin-top: 14px; background-color: #ffffff;">
+<div class="section-title" style="background-color: #FCE4D6; color: #334155; border-bottom-color: #94a3b8;">
+<span>被保険者情報</span>
+<div class="section-links">
+<a @click="scrollToTop">【先頭へ】</a>
+<a @click="scrollToBottom">【最後へ】</a>
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">被保険者氏名 (ID: insuredPersonName)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<textarea v-model="formData['insuredPersonName']" placeholder="被保険者氏名を入力" :class="{ 'is-changed-input': isChanged('insuredPersonName') }" rows="2"></textarea>
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">被保険者付属別紙 (ID: insuredPersonAttachmentFlg)</label>
+<div class="form-group">
+<label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-weight: normal; font-size: 15px;">
+<input type="checkbox" v-model="formData['insuredPersonAttachmentFlg']" :class="{ 'is-changed-input': isChanged('insuredPersonAttachmentFlg') }" style="width: 18px; height: 18px; cursor: pointer;">
+<span>被保険者付属別紙</span>
+</label>
+</div>
+</div>
+</div>
+<div class="section-block" style="border-color: #94a3b8; margin-top: 14px; background-color: #ffffff;">
+<div class="section-title" style="background-color: #FCE4D6; color: #334155; border-bottom-color: #94a3b8;">
+<span>契約種類</span>
+<div class="section-links">
+<a @click="scrollToTop">【先頭へ】</a>
+<a @click="scrollToBottom">【最後へ】</a>
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">契約種類 (ID: insurancesyurui)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<select v-model="formData['insurancesyurui']" :class="{ 'is-changed-input': isChanged('insurancesyurui') }">
+<option value="" disabled>-- 契約種類 を選択 --</option>
+<option value="興行中止保険">興行中止保険</option>
+<option value="違約金保険">違約金保険</option>
+<option value="天候保険">天候保険</option>
+<option value="ユーザーサービス費用保険">ユーザーサービス費用保険</option>
+<option value="医療事故調査費用保険">医療事故調査費用保険</option>
+</select>
+</div>
+</div>
+</div>
+<div class="section-block" style="border-color: #94a3b8; margin-top: 14px; background-color: #ffffff;">
+<div class="section-title" style="background-color: #FCE4D6; color: #334155; border-bottom-color: #94a3b8;">
+<span>連絡先・窓口情報</span>
+<div class="section-links">
+<a @click="scrollToTop">【先頭へ】</a>
+<a @click="scrollToBottom">【最後へ】</a>
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">営業店コード (ID: branchCode)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="text" v-model="formData['branchCode']" placeholder="営業店コードを入力" :class="{ 'is-changed-input': isChanged('branchCode') }">
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">営業店名 (ID: branchName)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="text" v-model="formData['branchName']" placeholder="営業店名を入力" :class="{ 'is-changed-input': isChanged('branchName') }">
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">営業店TEL (ID: branchTel)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="text" v-model="formData['branchTel']" placeholder="営業店TELを入力" :class="{ 'is-changed-input': isChanged('branchTel') }">
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">旧営業店 (ID: branchOldFlg)</label>
+<div class="form-group">
+<label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-weight: normal; font-size: 15px;">
+<input type="checkbox" v-model="formData['branchOldFlg']" :class="{ 'is-changed-input': isChanged('branchOldFlg') }" style="width: 18px; height: 18px; cursor: pointer;">
+<span>旧営業店</span>
+</label>
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">代理店コード (ID: agencyCode)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="text" v-model="formData['agencyCode']" placeholder="代理店コードを入力" :class="{ 'is-changed-input': isChanged('agencyCode') }">
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">代理店サブコード (ID: agencySubCode)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="text" v-model="formData['agencySubCode']" placeholder="代理店サブコードを入力" :class="{ 'is-changed-input': isChanged('agencySubCode') }">
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">代理店名 (ID: agencyName)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="text" v-model="formData['agencyName']" placeholder="代理店名を入力" :class="{ 'is-changed-input': isChanged('agencyName') }">
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">代理店ＴＥＬ (ID: agencyTel)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="text" v-model="formData['agencyTel']" placeholder="代理店ＴＥＬを入力" :class="{ 'is-changed-input': isChanged('agencyTel') }">
+</div>
+</div>
+</div>
+<div class="section-block" style="border-color: #94a3b8; margin-top: 14px; background-color: #ffffff;">
+<div class="section-title" style="background-color: #FCE4D6; color: #334155; border-bottom-color: #94a3b8;">
+<span>保険期間</span>
+<div class="section-links">
+<a @click="scrollToTop">【先頭へ】</a>
+<a @click="scrollToBottom">【最後へ】</a>
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">始期日 (ID: insurancePeriodStartYear)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="date" v-model="formData['insurancePeriodStartYear']" placeholder="始期日を入力" :class="{ 'is-changed-input': isChanged('insurancePeriodStartYear') }">
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">始期・午前午後 (ID: insurancePeriodStartAmPm)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<select v-model="formData['insurancePeriodStartAmPm']" :class="{ 'is-changed-input': isChanged('insurancePeriodStartAmPm') }">
+<option value="" disabled>-- 始期・午前午後 を選択 --</option>
+<option value="午後">午後</option>
+<option value="午前">午前</option>
+</select>
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">始期・時間 (ID: insurancePeriodStartTime)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="text" v-model="formData['insurancePeriodStartTime']" placeholder="始期・時間を入力" :class="{ 'is-changed-input': isChanged('insurancePeriodStartTime') }">
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">終期日 (ID: insurancePeriodEndYear)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="date" v-model="formData['insurancePeriodEndYear']" placeholder="終期日を入力" :class="{ 'is-changed-input': isChanged('insurancePeriodEndYear') }">
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">終期・午前午後 (ID: insurancePeriodEndAmPm)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<select v-model="formData['insurancePeriodEndAmPm']" :class="{ 'is-changed-input': isChanged('insurancePeriodEndAmPm') }">
+<option value="" disabled>-- 終期・午前午後 を選択 --</option>
+<option value="午後">午後</option>
+<option value="午前">午前</option>
+</select>
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">終期・時間 (ID: insurancePeriodEndTime)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="text" v-model="formData['insurancePeriodEndTime']" placeholder="終期・時間を入力" :class="{ 'is-changed-input': isChanged('insurancePeriodEndTime') }">
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">保険期間 (ID: insurancePeriodYears)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="text" v-model="formData['insurancePeriodYears']" placeholder="保険期間を入力" :class="{ 'is-changed-input': isChanged('insurancePeriodYears') }">
+</div>
+</div>
+</div>
+<div class="section-block" style="border-color: #94a3b8; margin-top: 14px; background-color: #ffffff;">
+<div class="section-title" style="background-color: #FCE4D6; color: #334155; border-bottom-color: #94a3b8;">
+<span>払込方法・期日</span>
+<div class="section-links">
+<a @click="scrollToTop">【先頭へ】</a>
+<a @click="scrollToBottom">【最後へ】</a>
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">払込方法 (ID: paymentMethodWs)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="text" v-model="formData['paymentMethodWs']" placeholder="払込方法を入力" :class="{ 'is-changed-input': isChanged('paymentMethodWs') }">
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">2回目以降払込期日 (ID: paymentDueDateSubsequent)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="text" v-model="formData['paymentDueDateSubsequent']" placeholder="2回目以降払込期日を入力" :class="{ 'is-changed-input': isChanged('paymentDueDateSubsequent') }">
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">団体分割第1回期日 (ID: groupInst1Year)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="date" v-model="formData['groupInst1Year']" placeholder="団体分割第1回期日を入力" :class="{ 'is-changed-input': isChanged('groupInst1Year') }">
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">団体分割第2回期日 (ID: groupInst2Year)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="date" v-model="formData['groupInst2Year']" placeholder="団体分割第2回期日を入力" :class="{ 'is-changed-input': isChanged('groupInst2Year') }">
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">一時払猶予期日 (ID: lumpSumGraceYear)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="date" v-model="formData['lumpSumGraceYear']" placeholder="一時払猶予期日を入力" :class="{ 'is-changed-input': isChanged('lumpSumGraceYear') }">
+</div>
+</div>
+</div>
+<div class="section-block" style="border-color: #94a3b8; margin-top: 14px; background-color: #ffffff;">
+<div class="section-title" style="background-color: #FCE4D6; color: #334155; border-bottom-color: #94a3b8;">
+<span>保険の目的</span>
+<div class="section-links">
+<a @click="scrollToTop">【先頭へ】</a>
+<a @click="scrollToBottom">【最後へ】</a>
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">目的・付属別紙あり (ID: purposeAttachmentYesFlg)</label>
+<div class="form-group">
+<label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-weight: normal; font-size: 15px;">
+<input type="checkbox" v-model="formData['purposeAttachmentYesFlg']" :class="{ 'is-changed-input': isChanged('purposeAttachmentYesFlg') }" style="width: 18px; height: 18px; cursor: pointer;">
+<span>目的・付属別紙あり</span>
+</label>
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">保険の目的 (ID: insurancePurpose)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<textarea v-model="formData['insurancePurpose']" placeholder="保険の目的を入力" :class="{ 'is-changed-input': isChanged('insurancePurpose') }" rows="2"></textarea>
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">1事故保険金額 (ID: insuredAmountPerAccident)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="text" v-model="formData['insuredAmountPerAccident']" placeholder="1事故保険金額を入力" :class="{ 'is-changed-input': isChanged('insuredAmountPerAccident') }" :disabled="!formData.purposeAttachmentYesFlg">
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">期間中保険金額 (ID: insuredAmountInPeriod)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="text" v-model="formData['insuredAmountInPeriod']" placeholder="期間中保険金額を入力" :class="{ 'is-changed-input': isChanged('insuredAmountInPeriod') }" :disabled="!formData.purposeAttachmentYesFlg">
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">1事故免責金額 (ID: deductiblePerAccident)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="text" v-model="formData['deductiblePerAccident']" placeholder="1事故免責金額を入力" :class="{ 'is-changed-input': isChanged('deductiblePerAccident') }" :disabled="!formData.purposeAttachmentYesFlg">
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">担保する危険・事故 (ID: coveredRisks)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="text" v-model="formData['coveredRisks']" placeholder="担保する危険・事故を入力" :class="{ 'is-changed-input': isChanged('coveredRisks') }" :disabled="!formData.purposeAttachmentYesFlg">
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">担保する損害 (ID: coveredDamages)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="text" v-model="formData['coveredDamages']" placeholder="担保する損害を入力" :class="{ 'is-changed-input': isChanged('coveredDamages') }" :disabled="!formData.purposeAttachmentYesFlg">
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">担保項目１ (ID: coveredItem1)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<select v-model="formData['coveredItem1']" :class="{ 'is-changed-input': isChanged('coveredItem1') }" :disabled="!!formData.purposeAttachmentYesFlg">
+<option value="" disabled>-- 担保項目１ を選択 --</option>
+<option value="死亡・後遺傷害">死亡・後遺傷害</option>
+</select>
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">担保1・保険金額 (ID: coveredItem1Amount)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="text" v-model="formData['coveredItem1Amount']" placeholder="担保1・保険金額を入力" :class="{ 'is-changed-input': isChanged('coveredItem1Amount') }" :disabled="!!formData.purposeAttachmentYesFlg">
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">担保1・免責金額 (ID: coveredItem1Deductible)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="text" v-model="formData['coveredItem1Deductible']" placeholder="担保1・免責金額を入力" :class="{ 'is-changed-input': isChanged('coveredItem1Deductible') }" :disabled="!!formData.purposeAttachmentYesFlg">
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">担保項目２ (ID: coveredItem2)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<select v-model="formData['coveredItem2']" :class="{ 'is-changed-input': isChanged('coveredItem2') }" :disabled="!!formData.purposeAttachmentYesFlg">
+<option value="" disabled>-- 担保項目２ を選択 --</option>
+<option value="死亡・後遺傷害">死亡・後遺傷害</option>
+</select>
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">担保2・保険金額 (ID: coveredItem2Amount)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="text" v-model="formData['coveredItem2Amount']" placeholder="担保2・保険金額を入力" :class="{ 'is-changed-input': isChanged('coveredItem2Amount') }" :disabled="!!formData.purposeAttachmentYesFlg">
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">担保2・免責金額 (ID: coveredItem2Deductible)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="text" v-model="formData['coveredItem2Deductible']" placeholder="担保2・免責金額を入力" :class="{ 'is-changed-input': isChanged('coveredItem2Deductible') }" :disabled="!!formData.purposeAttachmentYesFlg">
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">保険金額・手入力 (ID: insuredAmountManual)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="text" v-model="formData['insuredAmountManual']" placeholder="保険金額・手入力を入力" :class="{ 'is-changed-input': isChanged('insuredAmountManual') }" :disabled="!!formData.purposeAttachmentYesFlg">
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">保険料区分 (ID: premiumType)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<select v-model="formData['premiumType']" :class="{ 'is-changed-input': isChanged('premiumType') }">
+<option value="" disabled>-- 保険料区分 を選択 --</option>
+</select>
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">合計保険料 (ID: totalPremium)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="text" v-model="formData['totalPremium']" placeholder="合計保険料を入力" :class="{ 'is-changed-input': isChanged('totalPremium') }">
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">年額保険料 (ID: annualPremium)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="text" v-model="formData['annualPremium']" placeholder="年額保険料を入力" :class="{ 'is-changed-input': isChanged('annualPremium') }">
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">初回保険料 (ID: firstPremium)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="text" v-model="formData['firstPremium']" placeholder="初回保険料を入力" :class="{ 'is-changed-input': isChanged('firstPremium') }">
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">2回目以降保険料 (ID: subsequentPremium)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="text" v-model="formData['subsequentPremium']" placeholder="2回目以降保険料を入力" :class="{ 'is-changed-input': isChanged('subsequentPremium') }">
+</div>
+</div>
+</div>
+<div class="step-nav-bar" style="justify-content: flex-end;">
+<button class="btn-step" @click="activeTab = 1">次へ (保険情報) ➔</button>
+</div>
+</div>
+</div>
+<div class="tab-content" v-show="activeTab === 1">
+<div class="section-block">
+<div class="section-title">
+<span>保険情報 入力フォーム</span>
+</div>
+<div class="section-block" style="border-color: #94a3b8; margin-top: 14px; background-color: #ffffff;">
+<div class="section-title" style="background-color: #FCE4D6; color: #334155; border-bottom-color: #94a3b8;">
+<span>特約条項</span>
+<div class="section-links">
+<a @click="scrollToTop">【先頭へ】</a>
+<a @click="scrollToBottom">【最後へ】</a>
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">大口分割 (ID: installmentLargeFlg)</label>
+<div class="form-group">
+<label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-weight: normal; font-size: 15px;">
+<input type="checkbox" v-model="formData['installmentLargeFlg']" :class="{ 'is-changed-input': isChanged('installmentLargeFlg') }" style="width: 18px; height: 18px; cursor: pointer;">
+<span>大口分割</span>
+</label>
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">一般分割 (ID: installmentGeneralFlg)</label>
+<div class="form-group">
+<label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-weight: normal; font-size: 15px;">
+<input type="checkbox" v-model="formData['installmentGeneralFlg']" :class="{ 'is-changed-input': isChanged('installmentGeneralFlg') }" style="width: 18px; height: 18px; cursor: pointer;">
+<span>一般分割</span>
+</label>
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">初回口振 (ID: directDebitFirstFlg)</label>
+<div class="form-group">
+<label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-weight: normal; font-size: 15px;">
+<input type="checkbox" v-model="formData['directDebitFirstFlg']" :class="{ 'is-changed-input': isChanged('directDebitFirstFlg') }" style="width: 18px; height: 18px; cursor: pointer;">
+<span>初回口振</span>
+</label>
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">クレジット払 (ID: creditCardPayFlg)</label>
+<div class="form-group">
+<label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-weight: normal; font-size: 15px;">
+<input type="checkbox" v-model="formData['creditCardPayFlg']" :class="{ 'is-changed-input': isChanged('creditCardPayFlg') }" style="width: 18px; height: 18px; cursor: pointer;">
+<span>クレジット払</span>
+</label>
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">共同保険 (ID: coinsuranceFlg)</label>
+<div class="form-group">
+<label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-weight: normal; font-size: 15px;">
+<input type="checkbox" v-model="formData['coinsuranceFlg']" :class="{ 'is-changed-input': isChanged('coinsuranceFlg') }" style="width: 18px; height: 18px; cursor: pointer;">
+<span>共同保険</span>
+</label>
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">興行中止保険特約 (ID: eventCancellationClause)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<select v-model="formData['eventCancellationClause']" :class="{ 'is-changed-input': isChanged('eventCancellationClause') }">
+<option value="" disabled>-- 興行中止保険特約 を選択 --</option>
+<option value="興行中止保険特約条項">興行中止保険特約条項</option>
+<option value="コウギョウチュウシホケントクヤクジョウコウ">コウギョウチュウシホケントクヤクジョウコウ</option>
+</select>
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">特約条項印刷用 (ID: clausePrint)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<textarea v-model="formData['clausePrint']" placeholder="特約条項印刷用を入力" :class="{ 'is-changed-input': isChanged('clausePrint') }" rows="2"></textarea>
+</div>
+</div>
+</div>
+<div class="section-block" style="border-color: #94a3b8; margin-top: 14px; background-color: #ffffff;">
+<div class="section-title" style="background-color: #FCE4D6; color: #334155; border-bottom-color: #94a3b8;">
+<span>その他証券記載事項・備考</span>
+<div class="section-links">
+<a @click="scrollToTop">【先頭へ】</a>
+<a @click="scrollToBottom">【最後へ】</a>
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">備考手入力 (ID: remarksManual)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<textarea v-model="formData['remarksManual']" placeholder="備考手入力を入力" :class="{ 'is-changed-input': isChanged('remarksManual') }" rows="2"></textarea>
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">営業所名 (ID: officeName)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="text" v-model="formData['officeName']" placeholder="営業所名を入力" :class="{ 'is-changed-input': isChanged('officeName') }">
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">営業所コード (ID: officeCode)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="text" v-model="formData['officeCode']" placeholder="営業所コードを入力" :class="{ 'is-changed-input': isChanged('officeCode') }">
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">社員名 (ID: employeeName)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="text" v-model="formData['employeeName']" placeholder="社員名を入力" :class="{ 'is-changed-input': isChanged('employeeName') }">
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">社員コード (ID: employeeCode)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="text" v-model="formData['employeeCode']" placeholder="社員コードを入力" :class="{ 'is-changed-input': isChanged('employeeCode') }">
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">フリー欄 (ID: freeField)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="text" v-model="formData['freeField']" placeholder="フリー欄を入力" :class="{ 'is-changed-input': isChanged('freeField') }">
+</div>
+</div>
+</div>
+<div class="section-block" style="border-color: #94a3b8; margin-top: 14px; background-color: #ffffff;">
+<div class="section-title" style="background-color: #FCE4D6; color: #334155; border-bottom-color: #94a3b8;">
+<span>証券作成日・情報印字</span>
+<div class="section-links">
+<a @click="scrollToTop">【先頭へ】</a>
+<a @click="scrollToBottom">【最後へ】</a>
+</div>
+</div>
+<div class="form-group-card">
+<label class="field-title">変更作成日 (ID: changeCreateDateYear)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="date" v-model="formData['changeCreateDateYear']" placeholder="変更作成日を入力" :class="{ 'is-changed-input': isChanged('changeCreateDateYear') }">
+</div>
+</div>
+</div>
+<div class="step-nav-bar" style="justify-content: flex-start;">
+<button class="btn-step" @click="activeTab = 0">⬅ 前へ (基本情報)</button>
+</div>
+</div>
+</div>
+<!-- フリー欄 -->
+<div class="section-block">
+<div class="section-title">
+<span>フリー欄情報</span>
+</div>
+<div class="form-group-card">
+<label class="field-title">フリー欄 (ID: freeComment)</label>
+<div class="form-group" style="margin-bottom: 8px;">
+<input type="text" v-model="formData['freeComment']" placeholder="フリー欄を入力" :class="{ 'is-changed-input': isChanged('freeComment') }">
+</div>
+</div>
+</div>
+</div>
+<!-- ページ最下部アンカー -->
+<div id="page-bottom" style="height: 1px;"></div>
+</div>
+<!-- ボタンエリア -->
+<div class="btn-container">
+<div class="btn-group">
+<button class="btn-preview" @click="togglePreview">{{ isPreviewOpen ? '👁 プレビュー閉じる' : '👁️ プレビュー表示' }}</button>
+<button class="btn-print" @click="handlePrint">🖨 印刷</button>
+</div>
+<div class="btn-group">
+<button class="btn-copy" @click="copyNew">📋 コピー新規</button>
+<button class="btn-save" @click="submitForm">💾 保存</button>
+<button class="btn-back" @click="cancelAction">キャンセル</button>
+</div>
+</div>
+</div>
+<!-- 右側 プレビューエリア -->
+<div class="preview-panel" id="preview-panel" ref="previewPanel" v-show="isPreviewOpen" @wheel="handleWheel">
+<div class="zoom-toolbar">
+<span>🔍 ズーム:</span>
+<button class="zoom-btn" @click="zoomOut">-</button>
+<span class="zoom-val">{{ Math.round(scale * 100) }}%</span>
+<button class="zoom-btn" @click="zoomIn">+</button>
+<button class="zoom-text-btn" @click="resetZoom">100%</button>
+<button class="zoom-text-btn" @click="fitToWindow">ウィンドウに合わせる</button>
+</div>
+<div class="preview-stage">
+<div class="paper-wrapper" :style="{ transform: `scale(${scale})` }">
+<div class="sheet-paper" :style="{ width: paperWidth + 'px', height: paperHeight + 'px', position: 'relative' }">
+<!-- 1. 台紙 (Base) -->
+<div class="base-layer" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;">
+<canvas v-show="baseType === 'pdf'" ref="basePdfCanvas" style="width: 100%; height: 100%;"></canvas>
+<img v-show="baseType === 'svg'" :src="baseSvgUrl" style="width: 100%; height: 100%; display: block;">
+</div>
+<!-- 2. 帳票 Layout -->
+<div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 2; mix-blend-mode: multiply; pointer-events: none;">
+<canvas v-show="layoutType === 'pdf'" ref="layoutPdfCanvas" style="width: 100%; height: 100%; background: transparent;"></canvas>
+<img v-show="layoutType === 'svg'" :src="layoutSvgUrl" style="width: 100%; height: 100%; display: block;">
+</div>
+<!-- 3. 動的テキスト/マーク -->
+<div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none;">
+<div class="field" style="top: 59px; left: 650px; width: 150px; font-size: 11px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;">
+<span :class="{ 'is-changed-text': isChanged('policyNo') }">{{ formData['policyNo'] }}</span>
+</div>
+<div class="field" style="top: 73px; left: 650px; width: 200px; font-size: 11px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;">
+<span :class="{ 'is-changed-text': isChanged('seriNo') }">{{ formData['seriNo'] }}</span>
+</div>
+<div class="field" style="top: 34px; left: 210px; width: 100px; font-size: 11px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;">
+<span :class="{ 'is-changed-text': isChanged('contractDateEra') }">{{ formData['contractDateEra'] }}</span>
+</div>
+<div class="field" style="top: 50px; left: 105px; width: 100px; font-size: 11px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;">
+<span :class="{ 'is-changed-text': isChanged('zipCode') }">{{ formData['zipCode'] }}</span>
+</div>
+<div class="field" style="top: 86px; left: 105px; width: 260px; font-size: 12px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: pre-wrap;">
+<span :class="{ 'is-changed-text': isChanged('contractorAddress') }">{{ formData['contractorAddress'] }}</span>
+</div>
+<div class="field" style="top: 140px; left: 105px; width: 260px; font-size: 12px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: pre-wrap;">
+<span :class="{ 'is-changed-text': isChanged('contractorName') }">{{ formData['contractorName'] }}</span>
+</div>
+<div class="field" style="top: 240px; left: 105px; width: 375px; font-size: 11px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: pre-wrap;">
+<span :class="{ 'is-changed-text': isChanged('insuredPersonName') || isChanged('insuredPersonAttachmentFlg') }">
+{{ formData.insuredPersonAttachmentFlg ? '付属別紙のとおり' : formData.insuredPersonName }}
+</span>
+</div>
+<div class="field" style="top: 0px; left: 0px; width: 20px; font-size: 10px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal; display: none;">
+<span :class="{ 'is-changed-text': isChanged('insuredPersonAttachmentFlg') }">{{ formData['insuredPersonAttachmentFlg'] }}</span>
+</div>
+<div class="field" style="top: 0px; left: 0px; width: 20px; font-size: 10px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal; display: none;">
+<span :class="{ 'is-changed-text': isChanged('purposeAttachmentYesFlg') }">{{ formData['purposeAttachmentYesFlg'] }}</span>
+</div>
+<!-- 保険の目的 プレビュー欄 -->
+<div class="field" style="top: 310px; left: 30px; width: 450px; font-size: 11px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: pre-wrap;">
+<span :class="{ 'is-changed-text': isPurposeChanged }">{{ formattedPurposeText }}</span>
+</div>
+<div class="field" style="top: 118px; left: 440px; width: 83px; font-size: 11px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;">
+<span :class="{ 'is-changed-text': isChanged('insurancesyurui') }">{{ formData['insurancesyurui'] }}</span>
+</div>
+<div class="field" style="top: 227px; left: 750px; width: 50px; font-size: 10px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;">
+<span :class="{ 'is-changed-text': isChanged('branchCode') }">{{ formData['branchCode'] }}</span>
+</div>
+<div class="field" style="top: 210px; left: 610px; width: 250px; font-size: 10px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;">
+<span :class="{ 'is-changed-text': isChanged('branchName') }">{{ formData['branchName'] }}</span>
+</div>
+<div class="field" style="top: 228px; left: 635px; width: 150px; font-size: 10px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;">
+<span :class="{ 'is-changed-text': isChanged('branchTel') }">{{ formData['branchTel'] }}</span>
+</div>
+<div class="field" style="top: 210px; left: 800px; width: 20px; font-size: 10px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;">
+<span :class="{ 'is-changed-text': isChanged('branchOldFlg') }">{{ formData['branchOldFlg'] }}</span>
+</div>
+<div class="field" style="top: 191px; left: 735px; width: 80px; font-size: 10px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;">
+<span :class="{ 'is-changed-text': isChanged('agencyCode') }">{{ formData['agencyCode'] }}</span>
+</div>
+<div class="field" style="top: 191px; left: 772px; width: 40px; font-size: 10px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;">
+<span :class="{ 'is-changed-text': isChanged('agencySubCode') }">{{ formData['agencySubCode'] }}</span>
+</div>
+<div class="field" style="top: 174px; left: 610px; width: 100px; font-size: 11px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;">
+<span :class="{ 'is-changed-text': isChanged('agencyName') }">{{ formData['agencyName'] }}</span>
+</div>
+<div class="field" style="top: 191px; left: 635px; width: 150px; font-size: 11px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;">
+<span :class="{ 'is-changed-text': isChanged('agencyTel') }">{{ formData['agencyTel'] }}</span>
+</div>
+<div class="field" style="top: 90px; left: 600px; width: 100px; font-size: 11px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;">
+<span :class="{ 'is-changed-text': isChanged('insurancePeriodStartYear') }">{{ formData['insurancePeriodStartYear'] }}</span>
+</div>
+<div class="field" style="top: 90px; left: 700px; width: 40px; font-size: 10px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;">
+<span :class="{ 'is-changed-text': isChanged('insurancePeriodStartAmPm') }">{{ formData['insurancePeriodStartAmPm'] }}</span>
+</div>
+<div class="field" style="top: 90px; left: 740px; width: 30px; font-size: 10px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;">
+<span :class="{ 'is-changed-text': isChanged('insurancePeriodStartTime') }">{{ formData['insurancePeriodStartTime'] }}</span>
+</div>
+<div class="field" style="top: 111px; left: 600px; width: 100px; font-size: 11px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;">
+<span :class="{ 'is-changed-text': isChanged('insurancePeriodEndYear') }">{{ formData['insurancePeriodEndYear'] }}</span>
+</div>
+<div class="field" style="top: 111px; left: 700px; width: 40px; font-size: 10px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;">
+<span :class="{ 'is-changed-text': isChanged('insurancePeriodEndAmPm') }">{{ formData['insurancePeriodEndAmPm'] }}</span>
+</div>
+<div class="field" style="top: 111px; left: 740px; width: 30px; font-size: 10px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;">
+<span :class="{ 'is-changed-text': isChanged('insurancePeriodEndTime') }">{{ formData['insurancePeriodEndTime'] }}</span>
+</div>
+<div class="field" style="top: 85px; left: 860px; width: 80px; font-size: 10px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;">
+<span :class="{ 'is-changed-text': isChanged('insurancePeriodYears') }">{{ formData['insurancePeriodYears'] }}</span>
+</div>
+<div class="field" style="top: 300px; left: 615px; width: 180px; font-size: 10px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;">
+<span :class="{ 'is-changed-text': isChanged('paymentMethodWs') }">{{ formData['paymentMethodWs'] }}</span>
+</div>
+<div class="field" style="top: 352px; left: 675px; width: 180px; font-size: 10px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;">
+<span :class="{ 'is-changed-text': isChanged('paymentDueDateSubsequent') }">{{ formData['paymentDueDateSubsequent'] }}</span>
+</div>
+<div class="field" style="top: 378px; left: 615px; width: 180px; font-size: 10px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;">
+<span :class="{ 'is-changed-text': isChanged('groupInst1Year') }">{{ formData['groupInst1Year'] }}</span>
+</div>
+<div class="field" style="top: 417px; left: 615px; width: 180px; font-size: 10px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;">
+<span :class="{ 'is-changed-text': isChanged('groupInst2Year') }">{{ formData['groupInst2Year'] }}</span>
+</div>
+<div class="field" style="top: 456px; left: 615px; width: 180px; font-size: 10px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;">
+<span :class="{ 'is-changed-text': isChanged('lumpSumGraceYear') }">{{ formData['lumpSumGraceYear'] }}</span>
+</div>
+<!-- Group 2: 保険の目的に統合されたため非表示 -->
+<div class="field" style="top: 0px; left: 0px; width: 150px; font-size: 11px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;" v-show="false">
+<span :class="{ 'is-changed-text': isChanged('coveredItem1') }">{{ formData['coveredItem1'] }}</span>
+</div>
+<div class="field" style="top: 0px; left: 0px; width: 150px; font-size: 11px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;" v-show="false">
+<span :class="{ 'is-changed-text': isChanged('coveredItem1Amount') }">{{ formData['coveredItem1Amount'] }}</span>
+</div>
+<div class="field" style="top: 0px; left: 0px; width: 100px; font-size: 11px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;" v-show="false">
+<span :class="{ 'is-changed-text': isChanged('coveredItem1Deductible') }">{{ formData['coveredItem1Deductible'] }}</span>
+</div>
+<div class="field" style="top: 0px; left: 0px; width: 150px; font-size: 11px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;" v-show="false">
+<span :class="{ 'is-changed-text': isChanged('coveredItem2') }">{{ formData['coveredItem2'] }}</span>
+</div>
+<div class="field" style="top: 0px; left: 0px; width: 150px; font-size: 11px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;" v-show="false">
+<span :class="{ 'is-changed-text': isChanged('coveredItem2Amount') }">{{ formData['coveredItem2Amount'] }}</span>
+</div>
+<div class="field" style="top: 0px; left: 0px; width: 100px; font-size: 11px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;" v-show="false">
+<span :class="{ 'is-changed-text': isChanged('coveredItem2Deductible') }">{{ formData['coveredItem2Deductible'] }}</span>
+</div>
+<div class="field" style="top: 0px; left: 0px; width: 300px; font-size: 11px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;" v-show="false">
+<span :class="{ 'is-changed-text': isChanged('insuredAmountManual') }">{{ formData['insuredAmountManual'] }}</span>
+</div>
+<div class="field" style="top: 490px; left: 615px; width: 180px; font-size: 11px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;">
+<span :class="{ 'is-changed-text': isChanged('premiumType') }">{{ formData['premiumType'] }}</span>
+</div>
+<div class="field" style="top: 535px; left: 615px; width: 180px; font-size: 12px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;">
+<span :class="{ 'is-changed-text': isChanged('totalPremium') }">{{ formData['totalPremium'] }}</span>
+</div>
+<div class="field" style="top: 582px; left: 615px; width: 180px; font-size: 12px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;">
+<span :class="{ 'is-changed-text': isChanged('annualPremium') }">{{ formData['annualPremium'] }}</span>
+</div>
+<div class="field" style="top: 630px; left: 615px; width: 180px; font-size: 12px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;">
+<span :class="{ 'is-changed-text': isChanged('firstPremium') }">{{ formData['firstPremium'] }}</span>
+</div>
+<div class="field" style="top: 680px; left: 615px; width: 180px; font-size: 12px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;">
+<span :class="{ 'is-changed-text': isChanged('subsequentPremium') }">{{ formData['subsequentPremium'] }}</span>
+</div>
+<div class="field" style="top: 0px; left: 0px; width: 20px; font-size: 10px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal; display: none;">
+<span :class="{ 'is-changed-text': isChanged('installmentLargeFlg') }">{{ formData['installmentLargeFlg'] }}</span>
+</div>
+<div class="field" style="top: 0px; left: 0px; width: 20px; font-size: 10px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal; display: none;">
+<span :class="{ 'is-changed-text': isChanged('installmentGeneralFlg') }">{{ formData['installmentGeneralFlg'] }}</span>
+</div>
+<div class="field" style="top: 0px; left: 0px; width: 200px; font-size: 11px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal; display: none;">
+<span :class="{ 'is-changed-text': isChanged('eventCancellationClause') }">{{ formData['eventCancellationClause'] }}</span>
+</div>
+<div class="field" style="top: 0px; left: 0px; width: 20px; font-size: 10px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal; display: none;">
+<span :class="{ 'is-changed-text': isChanged('directDebitFirstFlg') }">{{ formData['directDebitFirstFlg'] }}</span>
+</div>
+<div class="field" style="top: 0px; left: 0px; width: 20px; font-size: 10px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal; display: none;">
+<span :class="{ 'is-changed-text': isChanged('creditCardPayFlg') }">{{ formData['creditCardPayFlg'] }}</span>
+</div>
+<div class="field" style="top: 0px; left: 0px; width: 20px; font-size: 10px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal; display: none;">
+<span :class="{ 'is-changed-text': isChanged('coinsuranceFlg') }">{{ formData['coinsuranceFlg'] }}</span>
+</div>
+<div class="field" style="top: 592px; left: 30px; width: 215px; font-size: 11px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: pre-wrap;">
+<span :class="{ 'is-changed-text': isChanged('clausePrint') }">{{ formData['clausePrint'] }}</span>
+</div>
+<div class="field" style="top: 592px; left: 265px; width: 215px; font-size: 11px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: pre-wrap;">
+<span :class="{ 'is-changed-text': isChanged('remarksManual') }">{{ formData['remarksManual'] }}</span>
+</div>
+<div class="field" style="top: 252px; left: 575px; width: 130px; font-size: 11px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;">
+<span :class="{ 'is-changed-text': isChanged('officeName') }">{{ formData['officeName'] }}</span>
+</div>
+<div class="field" style="top: 252px; left: 712px; width: 50px; font-size: 11px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;">
+<span :class="{ 'is-changed-text': isChanged('officeCode') }">{{ formData['officeCode'] }}</span>
+</div>
+<div class="field" style="top: 269px; left: 575px; width: 130px; font-size: 11px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;">
+<span :class="{ 'is-changed-text': isChanged('employeeName') }">{{ formData['employeeName'] }}</span>
+</div>
+<div class="field" style="top: 269px; left: 712px; width: 50px; font-size: 11px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;">
+<span :class="{ 'is-changed-text': isChanged('employeeCode') }">{{ formData['employeeCode'] }}</span>
+</div>
+<div class="field" style="top: 0px; left: 0px; width: 200px; font-size: 11px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal; display: none;">
+<span :class="{ 'is-changed-text': isChanged('freeField') }">{{ formData['freeField'] }}</span>
+</div>
+<div class="field" style="top: 712px; left: 630px; width: 100px; font-size: 11px; font-weight: normal; pointer-events: auto; overflow: hidden; white-space: normal;">
+<span :class="{ 'is-changed-text': isChanged('changeCreateDateYear') }">{{ formData['changeCreateDateYear'] }}</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+// ==========================================
+// 【設定データ】フィールドIDリストおよび背景レイアウト情報
+const EXPORTED_STATE = {"formTitle":"費用・利益証券","fieldIds":["policyNo","seriNo","contractDateEra","zipCode","contractorAddress","contractorName","insuredPersonName","insuredPersonAttachmentFlg","purposeAttachmentYesFlg","insurancePurpose","insurancesyurui","branchCode","branchName","branchTel","branchOldFlg","agencyCode","agencySubCode","agencyName","agencyTel","insurancePeriodStartYear","insurancePeriodStartAmPm","insurancePeriodStartTime","insurancePeriodEndYear","insurancePeriodEndAmPm","insurancePeriodEndTime","insurancePeriodYears","paymentMethodWs","paymentDueDateSubsequent","groupInst1Year","groupInst2Year","lumpSumGraceYear","insuredAmountPerAccident","insuredAmountInPeriod","deductiblePerAccident","coveredRisks","coveredDamages","coveredItem1","coveredItem1Amount","coveredItem1Deductible","coveredItem2","coveredItem2Amount","coveredItem2Deductible","insuredAmountManual","premiumType","totalPremium","annualPremium","firstPremium","subsequentPremium","installmentLargeFlg","installmentGeneralFlg","eventCancellationClause","directDebitFirstFlg","creditCardPayFlg","coinsuranceFlg","clausePrint","remarksManual","officeName","officeCode","employeeName","employeeCode","freeField","changeCreateDateYear","freeComment"],"defaultValues":{"policyNo":"POL-2026-0001","seriNo":"SER-001","contractDateEra":"令和 8 年 1月 1日","zipCode":"100-0001","contractorAddress":"東京都千代田区1-1\n東京都千代田区1-1\n東京都千代田区1-1","contractorName":"日本 太郎\n日本 太郎\n日本 太郎","insuredPersonName":"損保 太郎\n損保 太郎\n損保 太郎","insurancePurpose":"建物・設備建物・設備建物・設備建物・設備\n建物・設備\n2323232\n323232324444","insurancesyurui":"興行中止保険","branchCode":"123","branchName":"千代田営業店","branchTel":"03-1234-5678","agencyCode":"12345","agencySubCode":"001","agencyName":"千代田代理店","agencyTel":"03-9876-5432","insurancePeriodStartYear":"令和 8 年 1月 1日","insurancePeriodStartAmPm":"午後","insurancePeriodStartTime":"4","insurancePeriodEndYear":"令和 8 年 1月 1日","insurancePeriodEndAmPm":"午後","insurancePeriodEndTime":"4","insurancePeriodYears":"01","paymentMethodWs":"月払","paymentDueDateSubsequent":"末","groupInst1Year":"令和 8 年 1月 1日","groupInst2Year":"令和 8 年 1月 1日","lumpSumGraceYear":"令和 8 年 1月 1日","premiumType":"確定","totalPremium":"120,000","annualPremium":"120,000","firstPremium":"10,000","subsequentPremium":"10,000","clausePrint":"1111特約\n特約１","remarksManual":"備考１\n備考２\n備考３","officeName":"営業所名：123456","officeCode":"999","employeeName":" 社員名：123456","employeeCode":"123","changeCreateDateYear":"令和 8 年 1月 1日","freeComment":"フリー欄"},"layoutFile":"費用・利益証券_帳票レイアウト_816x767.svg","layoutType":"svg","baseFile":"380650_表.svg","baseType":"svg"};
+// ==========================================
+const ORIGINAL_TEMPLATE_HTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const { createApp, ref, reactive, onMounted, nextTick, watch, computed } = Vue;
+const app = createApp({
+setup() {
+const scale = ref(0.85);
+const isPreviewOpen = ref(false);
+const previewPanel = ref(null);
+const formContentRef = ref(null);
+const paperWidth = ref(816);
+const paperHeight = ref(767);
+const activeTab = ref(0);
+const layoutType = ref(null);
+const layoutSvgUrl = ref('');
+const layoutPdfCanvas = ref(null);
+const baseType = ref(null);
+const baseSvgUrl = ref('');
+const basePdfCanvas = ref(null);
+const formData = reactive({ freeComment: '' });
+const originalData = reactive({ freeComment: '' });
+const formTitle = ref('紙帳票電子化エンジン (階層タブ対応版)');
+if (EXPORTED_STATE && EXPORTED_STATE.fieldIds) {
+EXPORTED_STATE.fieldIds.forEach(id => {
+let defaultValue = (EXPORTED_STATE.defaultValues && EXPORTED_STATE.defaultValues[id] !== undefined)
+? EXPORTED_STATE.defaultValues[id]
+: (id.endsWith('Flg') ? false : '');
+if (id.endsWith('Flg')) {
+defaultValue = Boolean(defaultValue);
+}
+formData[id] = defaultValue;
+originalData[id] = defaultValue;
+});
+}
+async function renderPdfFromUrl(url, canvasRef) {
+try {
+const loadingTask = pdfjsLib.getDocument(url);
+const pdfDoc = await loadingTask.promise;
+const page = await pdfDoc.getPage(1);
+const canvas = canvasRef.value;
+if (!canvas) return;
+const context = canvas.getContext('2d');
+const viewport = page.getViewport({ scale: 2.0 });
+canvas.height = viewport.height;
+canvas.width = viewport.width;
+await page.render({ canvasContext: context, viewport: viewport }).promise;
+} catch (err) {
+console.error("PDF URLの読み込みに失敗しました:", err);
+}
+}
+onMounted(async () => {
+if (EXPORTED_STATE) {
+if (EXPORTED_STATE.formTitle) {
+formTitle.value = EXPORTED_STATE.formTitle;
+}
+if (EXPORTED_STATE.layoutFile) {
+layoutType.value = EXPORTED_STATE.layoutType;
+const path = '../static/image/' + EXPORTED_STATE.layoutFile;
+if (EXPORTED_STATE.layoutType === 'svg') layoutSvgUrl.value = path;
+else if (EXPORTED_STATE.layoutType === 'pdf') renderPdfFromUrl(path, layoutPdfCanvas);
+}
+if (EXPORTED_STATE.baseFile) {
+baseType.value = EXPORTED_STATE.baseType;
+const path = '../static/image/' + EXPORTED_STATE.baseFile;
+if (EXPORTED_STATE.baseType === 'svg') baseSvgUrl.value = path;
+else if (EXPORTED_STATE.baseType === 'pdf') renderPdfFromUrl(path, basePdfCanvas);
+}
+}
+});
+function isChanged(fieldId) {
+return String(formData[fieldId] ?? '') !== String(originalData[fieldId] ?? '');
+}
+function togglePreview() {
+isPreviewOpen.value = !isPreviewOpen.value;
+if (isPreviewOpen.value) {
+scale.value = 0.5;
+setTimeout(() => {
+fitToWindow();
+}, 250);
+}
+}
+function zoomIn() { if (scale.value < 2.0) scale.value = parseFloat((scale.value + 0.05).toFixed(2)); }
+function zoomOut() { if (scale.value > 0.3) scale.value = parseFloat((scale.value - 0.05).toFixed(2)); }
+function resetZoom() { scale.value = 1.0; }
+function fitToWindow() {
+const panel = previewPanel.value;
+if (!panel) return;
+scale.value = Math.min(Math.max(parseFloat(((panel.clientWidth - 40) / paperWidth.value).toFixed(2)), 0.3), 1.2);
+}
+function handleWheel(e) { if (e.ctrlKey || e.metaKey) { e.preventDefault(); e.deltaY < 0 ? zoomIn() : zoomOut(); } }
+function handlePrint() { if (!isPreviewOpen.value) { isPreviewOpen.value = true; setTimeout(() => window.print(), 200); } else window.print(); }
+function resetForm() {
+if (window.confirm('入力内容をリセットしてもよろしいですか？\n（入力した内容は元に戻りません）')) {
+Object.keys(originalData).forEach(key => formData[key] = originalData[key]);
+}
+}
+function scrollToTop() {
+if (formContentRef.value) {
+formContentRef.value.scrollTo({ top: 0, behavior: 'smooth' });
+}
+}
+function scrollToBottom() {
+if (formContentRef.value) {
+formContentRef.value.scrollHeight && formContentRef.value.scrollTo({ top: formContentRef.value.scrollHeight, behavior: 'smooth' });
+}
+}
+function copyNew() {
+alert("コピー新規機能 (ダミー)");
+}
+function cancelAction() {
+alert("証券一覧に戻る (ダミー)");
+}
+async function submitForm() {
+alert("Submitしました！");
+}
+// チェックボックス変更時の自動入力
+watch(
+() => formData.purposeAttachmentYesFlg,
+(newVal) => {
+if (newVal) {
+formData.insuredAmountPerAccident = '別紙のとおり';
+formData.insuredAmountInPeriod = '別紙のとおり';
+formData.deductiblePerAccident = '別紙のとおり';
+formData.coveredRisks = '別紙のとおり';
+formData.coveredDamages = '別紙のとおり';
+}
+}
+);
+// 特約条項の自動連結
+watch(
+() => [
+formData.installmentLargeFlg,
+formData.installmentGeneralFlg,
+formData.directDebitFirstFlg,
+formData.creditCardPayFlg,
+formData.coinsuranceFlg,
+formData.eventCancellationClause,
+],
+() => {
+const clauseParts = [
+formData.installmentLargeFlg ? '保険料分割払（大口）' : '',
+formData.installmentGeneralFlg ? '保険料分割払（一般）' : '',
+formData.directDebitFirstFlg ? '初回口振' : '',
+formData.creditCardPayFlg ? 'クレジットカード保険料支払' : '',
+formData.coinsuranceFlg ? '共同保険特約' : '',
+formData.eventCancellationClause
+];
+formData.clausePrint = clauseParts.filter(Boolean).join(' ');
+}
+);
+// 数値チェック補助関数（カンマ区切りも考慮）
+function isNumericValue(val) {
+if (!val || typeof val !== 'string') return false;
+const clean = val.replace(/,/g, '').trim();
+return clean !== '' && !isNaN(clean);
+}
+// 保険の目的レイアウト計算
+const formattedPurposeText = computed(() => {
+const parts = [];
+if (formData.insurancePurpose) {
+parts.push(formData.insurancePurpose);
+}
+if (formData.purposeAttachmentYesFlg) {
+const hasAccidentAmount = formData.insuredAmountPerAccident && formData.insuredAmountPerAccident.trim() !== '';
+if (hasAccidentAmount) {
+let val = formData.insuredAmountPerAccident.trim();
+if (isNumericValue(val)) {
+val = val + '円';
+}
+parts.push(`（支払限度額）　　　　１事故につき　${val}`);
+}
+if (formData.insuredAmountInPeriod && formData.insuredAmountInPeriod.trim() !== '') {
+let val = formData.insuredAmountInPeriod.trim();
+if (isNumericValue(val)) {
+val = val + '円';
+}
+const prefix = hasAccidentAmount
+? '　　　　　　　　　　　保険期間中　　'
+: '（支払限度額）　　　　保険期間中　　';
+parts.push(`${prefix}${val}`);
+}
+if (formData.deductiblePerAccident && formData.deductiblePerAccident.trim() !== '') {
+let val = formData.deductiblePerAccident.trim();
+if (isNumericValue(val)) {
+val = val + '千円';
+}
+parts.push(`（免責金額）　　　　　１事故につき　${val}`);
+}
+if (formData.coveredRisks && formData.coveredRisks.trim() !== '') {
+parts.push(`（担保する危険・事故）${formData.coveredRisks.trim()}`);
+}
+if (formData.coveredDamages && formData.coveredDamages.trim() !== '') {
+parts.push(`（担保する損害）　　　${formData.coveredDamages.trim()}`);
+}
+} else {
+// ① coveredItem1, coveredItem1Amount, coveredItem1Deductible
+const line1Parts = [];
+if (formData.coveredItem1 && formData.coveredItem1.trim() !== '') {
+line1Parts.push(formData.coveredItem1.trim());
+}
+if (formData.coveredItem1Amount && formData.coveredItem1Amount.trim() !== '') {
+line1Parts.push(`保険金額　${formData.coveredItem1Amount.trim()}円`);
+}
+if (formData.coveredItem1Deductible && formData.coveredItem1Deductible.trim() !== '') {
+line1Parts.push(`免責金額　${formData.coveredItem1Deductible.trim()}千円`);
+}
+if (line1Parts.length > 0) {
+parts.push(line1Parts.join('　'));
+}
+// ② coveredItem2, coveredItem2Amount, coveredItem2Deductible
+const line2Parts = [];
+if (formData.coveredItem2 && formData.coveredItem2.trim() !== '') {
+line2Parts.push(formData.coveredItem2.trim());
+}
+if (formData.coveredItem2Amount && formData.coveredItem2Amount.trim() !== '') {
+line2Parts.push(`保険金額　${formData.coveredItem2Amount.trim()}円`);
+}
+if (formData.coveredItem2Deductible && formData.coveredItem2Deductible.trim() !== '') {
+line2Parts.push(`免責金額　${formData.coveredItem2Deductible.trim()}千円`);
+}
+if (line2Parts.length > 0) {
+parts.push(line2Parts.join('　'));
+}
+// ③ insuredAmountManual
+if (formData.insuredAmountManual && formData.insuredAmountManual.trim() !== '') {
+parts.push(`保険金額　${formData.insuredAmountManual.trim()}`);
+}
+}
+return parts.join('\n');
+});
+// 保険の目的 変更検知判定
+const isPurposeChanged = computed(() => {
+if (isChanged('insurancePurpose')) return true;
+if (formData.purposeAttachmentYesFlg) {
+return isChanged('insuredAmountPerAccident') ||
+isChanged('insuredAmountInPeriod') ||
+isChanged('deductiblePerAccident') ||
+isChanged('coveredRisks') ||
+isChanged('coveredDamages');
+} else {
+return isChanged('coveredItem1') ||
+isChanged('coveredItem1Amount') ||
+isChanged('coveredItem1Deductible') ||
+isChanged('coveredItem2') ||
+isChanged('coveredItem2Amount') ||
+isChanged('coveredItem2Deductible') ||
+isChanged('insuredAmountManual');
+}
+});
+return {
+scale, formData, paperWidth, paperHeight, isPreviewOpen, previewPanel, formContentRef,
+layoutType, layoutSvgUrl, layoutPdfCanvas, baseType, baseSvgUrl, basePdfCanvas,
+activeTab, formTitle,
+isChanged, togglePreview, zoomIn, zoomOut,
+resetZoom, fitToWindow, handleWheel, handlePrint, resetForm, submitForm,
+scrollToTop, scrollToBottom,
+copyNew, cancelAction,
+formattedPurposeText, isPurposeChanged
+};
+}
+});
+app.mount('#app');
+</script></body>
+</html>

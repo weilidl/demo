@@ -1,5 +1,6 @@
 <script setup>
 import { onMounted, ref } from 'vue'
+import SecurityEditorPage from './views/SecurityEditorPage.vue'
 
 const username = ref('')
 const password = ref('')
@@ -37,7 +38,10 @@ function closeValidationDialog() {
 }
 
 function openSecurityCreation(security) {
-  selectedSecurity.value = security
+  selectedSecurity.value = {
+    ...security,
+    typeLabel: displaySecurityTypeLabel(security.typeCode),
+  }
   isSecurityCreationOpen.value = true
   isSidebarOpen.value = false
   createMessage.value = ''
@@ -413,11 +417,11 @@ function logout() {
         </section>
       </section>
 
-      <section v-else-if="isSecurityCreationOpen" class="security-page security-create-page">
-        <div class="page-heading">
-          <button class="back-button" type="button" @click="returnToSecuritySearch">← 検索結果へ戻る</button>
-        </div>
-      </section>
+      <SecurityEditorPage
+        v-else-if="isSecurityCreationOpen && selectedSecurity"
+        :security="selectedSecurity"
+        @back="returnToSecuritySearch"
+      />
     </div>
 
     <div v-if="validationMessage" class="dialog-backdrop" tabindex="-1" @click.self="closeValidationDialog" @keydown.esc="closeValidationDialog">
