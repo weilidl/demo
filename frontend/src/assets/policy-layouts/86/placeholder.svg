@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="816" height="767" viewBox="0 0 816 767">
+  <rect width="816" height="767" fill="#fff"/>
+  <rect x="14" y="14" width="788" height="739" fill="none" stroke="#303b48" stroke-width="1.4"/>
+  <rect x="22" y="22" width="772" height="52" fill="#eef3f7" stroke="#8a98a8"/>
+  <text x="42" y="55" font-family="Yu Gothic, Meiryo, sans-serif" font-size="20" font-weight="700" fill="#243b53">費用・利益証券　（仮票面）</text>
+  <text x="745" y="55" text-anchor="end" font-family="sans-serif" font-size="11" fill="#617386">816 × 767 px</text>
+
+  <g fill="none" stroke="#9aa7b4" stroke-width="1">
+    <rect x="28" y="91" width="470" height="152" rx="2"/>
+    <rect x="510" y="91" width="278" height="152" rx="2"/>
+    <rect x="28" y="256" width="760" height="222" rx="2"/>
+    <rect x="28" y="491" width="760" height="110" rx="2"/>
+    <rect x="28" y="614" width="760" height="120" rx="2"/>
+    <path d="M28 118H498M510 118H788M28 283H788M28 518H788M28 641H788"/>
+  </g>
+  <g font-family="Yu Gothic, Meiryo, sans-serif" font-size="11" fill="#536477">
+    <text x="40" y="109">契約者情報</text>
+    <text x="522" y="109">証券番号・契約種類</text>
+    <text x="40" y="274">保険の目的・補償内容</text>
+    <text x="40" y="509">保険料・払込情報</text>
+    <text x="40" y="632">特約条項・備考</text>
+  </g>
+  <g fill="none" stroke="#d4dbe2" stroke-width="1" stroke-dasharray="4 4">
+    <path d="M40 145H470M40 179H470M40 213H470M525 151H774M525 184H774M525 217H774"/>
+    <path d="M40 310H770M40 344H770M40 378H770M40 412H770M40 446H770"/>
+    <path d="M40 546H770M40 573H770M40 668H770M40 700H770"/>
+  </g>
+  <rect x="170" y="316" width="476" height="72" rx="5" fill="#fff8e8" fill-opacity=".86" stroke="#c6a56d" stroke-width="1.5" transform="rotate(-8 408 352)"/>
+  <text x="408" y="356" text-anchor="middle" font-family="Yu Gothic, Meiryo, sans-serif" font-size="24" font-weight="700" fill="#987744" transform="rotate(-8 408 352)">仮票面：実際の SVG に差し替えてください</text>
+  <text x="788" y="744" text-anchor="end" font-family="Yu Gothic, Meiryo, sans-serif" font-size="9" fill="#8995a1">デモ表示用の仮画像</text>
+</svg>

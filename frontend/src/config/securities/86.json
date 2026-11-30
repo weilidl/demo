@@ -1,0 +1,1607 @@
+{
+  "schemaVersion": 1,
+  "locale": "ja-JP",
+  "typeCode": "86",
+  "titleJa": "費用・利益証券",
+  "form": {
+    "tabs": [
+      {
+        "id": "tab1",
+        "labelJa": "基本情報",
+        "sections": [
+          {
+            "id": "section1",
+            "labelJa": "証券番号・基本キー",
+            "fields": [
+              {
+                "id": "policyNo",
+                "labelJa": "証券番号",
+                "type": "text",
+                "placeholderJa": "証券番号を入力",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "seriNo",
+                "labelJa": "整理番号",
+                "type": "text",
+                "placeholderJa": "整理番号を入力",
+                "required": false,
+                "options": []
+              }
+            ]
+          },
+          {
+            "id": "section2",
+            "labelJa": "申込み日・契約日",
+            "fields": [
+              {
+                "id": "contractDateEra",
+                "labelJa": "契約日",
+                "type": "date",
+                "placeholderJa": "契約日を入力",
+                "required": false,
+                "options": []
+              }
+            ]
+          },
+          {
+            "id": "section3",
+            "labelJa": "契約者情報",
+            "fields": [
+              {
+                "id": "zipCode",
+                "labelJa": "郵便番号",
+                "type": "text",
+                "placeholderJa": "郵便番号を入力",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "contractorAddress",
+                "labelJa": "住所",
+                "type": "textarea",
+                "placeholderJa": "住所を入力",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "contractorName",
+                "labelJa": "氏名",
+                "type": "textarea",
+                "placeholderJa": "氏名を入力",
+                "required": false,
+                "options": []
+              }
+            ]
+          },
+          {
+            "id": "section4",
+            "labelJa": "被保険者情報",
+            "fields": [
+              {
+                "id": "insuredPersonName",
+                "labelJa": "被保険者氏名",
+                "type": "textarea",
+                "placeholderJa": "被保険者氏名を入力",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "insuredPersonAttachmentFlg",
+                "labelJa": "被保険者付属別紙",
+                "type": "checkbox",
+                "placeholderJa": "",
+                "required": false,
+                "options": []
+              }
+            ]
+          },
+          {
+            "id": "section5",
+            "labelJa": "契約種類",
+            "fields": [
+              {
+                "id": "insurancesyurui",
+                "labelJa": "契約種類",
+                "type": "select",
+                "placeholderJa": "",
+                "required": false,
+                "options": [
+                  {
+                    "value": "興行中止保険",
+                    "labelJa": "興行中止保険"
+                  },
+                  {
+                    "value": "違約金保険",
+                    "labelJa": "違約金保険"
+                  },
+                  {
+                    "value": "天候保険",
+                    "labelJa": "天候保険"
+                  },
+                  {
+                    "value": "ユーザーサービス費用保険",
+                    "labelJa": "ユーザーサービス費用保険"
+                  },
+                  {
+                    "value": "医療事故調査費用保険",
+                    "labelJa": "医療事故調査費用保険"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "section6",
+            "labelJa": "連絡先・窓口情報",
+            "fields": [
+              {
+                "id": "branchCode",
+                "labelJa": "営業店コード",
+                "type": "text",
+                "placeholderJa": "営業店コードを入力",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "branchName",
+                "labelJa": "営業店名",
+                "type": "text",
+                "placeholderJa": "営業店名を入力",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "branchTel",
+                "labelJa": "営業店TEL",
+                "type": "text",
+                "placeholderJa": "営業店TELを入力",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "branchOldFlg",
+                "labelJa": "旧営業店",
+                "type": "checkbox",
+                "placeholderJa": "",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "agencyCode",
+                "labelJa": "代理店コード",
+                "type": "text",
+                "placeholderJa": "代理店コードを入力",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "agencySubCode",
+                "labelJa": "代理店サブコード",
+                "type": "text",
+                "placeholderJa": "代理店サブコードを入力",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "agencyName",
+                "labelJa": "代理店名",
+                "type": "text",
+                "placeholderJa": "代理店名を入力",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "agencyTel",
+                "labelJa": "代理店ＴＥＬ",
+                "type": "text",
+                "placeholderJa": "代理店ＴＥＬを入力",
+                "required": false,
+                "options": []
+              }
+            ]
+          },
+          {
+            "id": "section7",
+            "labelJa": "保険期間",
+            "fields": [
+              {
+                "id": "insurancePeriodStartYear",
+                "labelJa": "始期日",
+                "type": "date",
+                "placeholderJa": "始期日を入力",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "insurancePeriodStartAmPm",
+                "labelJa": "始期・午前午後",
+                "type": "select",
+                "placeholderJa": "",
+                "required": false,
+                "options": [
+                  {
+                    "value": "午後",
+                    "labelJa": "午後"
+                  },
+                  {
+                    "value": "午前",
+                    "labelJa": "午前"
+                  }
+                ]
+              },
+              {
+                "id": "insurancePeriodStartTime",
+                "labelJa": "始期・時間",
+                "type": "text",
+                "placeholderJa": "始期・時間を入力",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "insurancePeriodEndYear",
+                "labelJa": "終期日",
+                "type": "date",
+                "placeholderJa": "終期日を入力",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "insurancePeriodEndAmPm",
+                "labelJa": "終期・午前午後",
+                "type": "select",
+                "placeholderJa": "",
+                "required": false,
+                "options": [
+                  {
+                    "value": "午後",
+                    "labelJa": "午後"
+                  },
+                  {
+                    "value": "午前",
+                    "labelJa": "午前"
+                  }
+                ]
+              },
+              {
+                "id": "insurancePeriodEndTime",
+                "labelJa": "終期・時間",
+                "type": "text",
+                "placeholderJa": "終期・時間を入力",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "insurancePeriodYears",
+                "labelJa": "保険期間",
+                "type": "text",
+                "placeholderJa": "保険期間を入力",
+                "required": false,
+                "options": []
+              }
+            ]
+          },
+          {
+            "id": "section8",
+            "labelJa": "払込方法・期日",
+            "fields": [
+              {
+                "id": "paymentMethodWs",
+                "labelJa": "払込方法",
+                "type": "text",
+                "placeholderJa": "払込方法を入力",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "paymentDueDateSubsequent",
+                "labelJa": "2回目以降払込期日",
+                "type": "text",
+                "placeholderJa": "2回目以降払込期日を入力",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "groupInst1Year",
+                "labelJa": "団体分割第1回期日",
+                "type": "date",
+                "placeholderJa": "団体分割第1回期日を入力",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "groupInst2Year",
+                "labelJa": "団体分割第2回期日",
+                "type": "date",
+                "placeholderJa": "団体分割第2回期日を入力",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "lumpSumGraceYear",
+                "labelJa": "一時払猶予期日",
+                "type": "date",
+                "placeholderJa": "一時払猶予期日を入力",
+                "required": false,
+                "options": []
+              }
+            ]
+          },
+          {
+            "id": "section9",
+            "labelJa": "保険の目的",
+            "fields": [
+              {
+                "id": "purposeAttachmentYesFlg",
+                "labelJa": "目的・付属別紙あり",
+                "type": "checkbox",
+                "placeholderJa": "",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "insurancePurpose",
+                "labelJa": "保険の目的",
+                "type": "textarea",
+                "placeholderJa": "保険の目的を入力",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "insuredAmountPerAccident",
+                "labelJa": "1事故保険金額",
+                "type": "text",
+                "placeholderJa": "1事故保険金額を入力",
+                "required": false,
+                "options": [],
+                "disabledWhen": {
+                  "fieldId": "purposeAttachmentYesFlg",
+                  "equals": false
+                }
+              },
+              {
+                "id": "insuredAmountInPeriod",
+                "labelJa": "期間中保険金額",
+                "type": "text",
+                "placeholderJa": "期間中保険金額を入力",
+                "required": false,
+                "options": [],
+                "disabledWhen": {
+                  "fieldId": "purposeAttachmentYesFlg",
+                  "equals": false
+                }
+              },
+              {
+                "id": "deductiblePerAccident",
+                "labelJa": "1事故免責金額",
+                "type": "text",
+                "placeholderJa": "1事故免責金額を入力",
+                "required": false,
+                "options": [],
+                "disabledWhen": {
+                  "fieldId": "purposeAttachmentYesFlg",
+                  "equals": false
+                }
+              },
+              {
+                "id": "coveredRisks",
+                "labelJa": "担保する危険・事故",
+                "type": "text",
+                "placeholderJa": "担保する危険・事故を入力",
+                "required": false,
+                "options": [],
+                "disabledWhen": {
+                  "fieldId": "purposeAttachmentYesFlg",
+                  "equals": false
+                }
+              },
+              {
+                "id": "coveredDamages",
+                "labelJa": "担保する損害",
+                "type": "text",
+                "placeholderJa": "担保する損害を入力",
+                "required": false,
+                "options": [],
+                "disabledWhen": {
+                  "fieldId": "purposeAttachmentYesFlg",
+                  "equals": false
+                }
+              },
+              {
+                "id": "coveredItem1",
+                "labelJa": "担保項目１",
+                "type": "select",
+                "placeholderJa": "",
+                "required": false,
+                "options": [
+                  {
+                    "value": "死亡・後遺傷害",
+                    "labelJa": "死亡・後遺傷害"
+                  }
+                ],
+                "disabledWhen": {
+                  "fieldId": "purposeAttachmentYesFlg",
+                  "equals": true
+                }
+              },
+              {
+                "id": "coveredItem1Amount",
+                "labelJa": "担保1・保険金額",
+                "type": "text",
+                "placeholderJa": "担保1・保険金額を入力",
+                "required": false,
+                "options": [],
+                "disabledWhen": {
+                  "fieldId": "purposeAttachmentYesFlg",
+                  "equals": true
+                }
+              },
+              {
+                "id": "coveredItem1Deductible",
+                "labelJa": "担保1・免責金額",
+                "type": "text",
+                "placeholderJa": "担保1・免責金額を入力",
+                "required": false,
+                "options": [],
+                "disabledWhen": {
+                  "fieldId": "purposeAttachmentYesFlg",
+                  "equals": true
+                }
+              },
+              {
+                "id": "coveredItem2",
+                "labelJa": "担保項目２",
+                "type": "select",
+                "placeholderJa": "",
+                "required": false,
+                "options": [
+                  {
+                    "value": "死亡・後遺傷害",
+                    "labelJa": "死亡・後遺傷害"
+                  }
+                ],
+                "disabledWhen": {
+                  "fieldId": "purposeAttachmentYesFlg",
+                  "equals": true
+                }
+              },
+              {
+                "id": "coveredItem2Amount",
+                "labelJa": "担保2・保険金額",
+                "type": "text",
+                "placeholderJa": "担保2・保険金額を入力",
+                "required": false,
+                "options": [],
+                "disabledWhen": {
+                  "fieldId": "purposeAttachmentYesFlg",
+                  "equals": true
+                }
+              },
+              {
+                "id": "coveredItem2Deductible",
+                "labelJa": "担保2・免責金額",
+                "type": "text",
+                "placeholderJa": "担保2・免責金額を入力",
+                "required": false,
+                "options": [],
+                "disabledWhen": {
+                  "fieldId": "purposeAttachmentYesFlg",
+                  "equals": true
+                }
+              },
+              {
+                "id": "insuredAmountManual",
+                "labelJa": "保険金額・手入力",
+                "type": "text",
+                "placeholderJa": "保険金額・手入力を入力",
+                "required": false,
+                "options": [],
+                "disabledWhen": {
+                  "fieldId": "purposeAttachmentYesFlg",
+                  "equals": true
+                }
+              },
+              {
+                "id": "premiumType",
+                "labelJa": "保険料区分",
+                "type": "select",
+                "placeholderJa": "",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "totalPremium",
+                "labelJa": "合計保険料",
+                "type": "text",
+                "placeholderJa": "合計保険料を入力",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "annualPremium",
+                "labelJa": "年額保険料",
+                "type": "text",
+                "placeholderJa": "年額保険料を入力",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "firstPremium",
+                "labelJa": "初回保険料",
+                "type": "text",
+                "placeholderJa": "初回保険料を入力",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "subsequentPremium",
+                "labelJa": "2回目以降保険料",
+                "type": "text",
+                "placeholderJa": "2回目以降保険料を入力",
+                "required": false,
+                "options": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "tab2",
+        "labelJa": "保険情報",
+        "sections": [
+          {
+            "id": "section1",
+            "labelJa": "特約条項",
+            "fields": [
+              {
+                "id": "installmentLargeFlg",
+                "labelJa": "大口分割",
+                "type": "checkbox",
+                "placeholderJa": "",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "installmentGeneralFlg",
+                "labelJa": "一般分割",
+                "type": "checkbox",
+                "placeholderJa": "",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "directDebitFirstFlg",
+                "labelJa": "初回口振",
+                "type": "checkbox",
+                "placeholderJa": "",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "creditCardPayFlg",
+                "labelJa": "クレジット払",
+                "type": "checkbox",
+                "placeholderJa": "",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "coinsuranceFlg",
+                "labelJa": "共同保険",
+                "type": "checkbox",
+                "placeholderJa": "",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "eventCancellationClause",
+                "labelJa": "興行中止保険特約",
+                "type": "select",
+                "placeholderJa": "",
+                "required": false,
+                "options": [
+                  {
+                    "value": "興行中止保険特約条項",
+                    "labelJa": "興行中止保険特約条項"
+                  },
+                  {
+                    "value": "コウギョウチュウシホケントクヤクジョウコウ",
+                    "labelJa": "コウギョウチュウシホケントクヤクジョウコウ"
+                  }
+                ]
+              },
+              {
+                "id": "clausePrint",
+                "labelJa": "特約条項印刷用",
+                "type": "textarea",
+                "placeholderJa": "特約条項印刷用を入力",
+                "required": false,
+                "options": []
+              }
+            ]
+          },
+          {
+            "id": "section2",
+            "labelJa": "その他証券記載事項・備考",
+            "fields": [
+              {
+                "id": "remarksManual",
+                "labelJa": "備考手入力",
+                "type": "textarea",
+                "placeholderJa": "備考手入力を入力",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "officeName",
+                "labelJa": "営業所名",
+                "type": "text",
+                "placeholderJa": "営業所名を入力",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "officeCode",
+                "labelJa": "営業所コード",
+                "type": "text",
+                "placeholderJa": "営業所コードを入力",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "employeeName",
+                "labelJa": "社員名",
+                "type": "text",
+                "placeholderJa": "社員名を入力",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "employeeCode",
+                "labelJa": "社員コード",
+                "type": "text",
+                "placeholderJa": "社員コードを入力",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "freeField",
+                "labelJa": "フリー欄",
+                "type": "text",
+                "placeholderJa": "フリー欄を入力",
+                "required": false,
+                "options": []
+              }
+            ]
+          },
+          {
+            "id": "section3",
+            "labelJa": "証券作成日・情報印字",
+            "fields": [
+              {
+                "id": "changeCreateDateYear",
+                "labelJa": "変更作成日",
+                "type": "date",
+                "placeholderJa": "変更作成日を入力",
+                "required": false,
+                "options": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "commonSections": [
+      {
+        "id": "sectionCommon",
+        "labelJa": "フリー欄情報",
+        "fields": [
+          {
+            "id": "freeComment",
+            "labelJa": "フリー欄",
+            "type": "text",
+            "placeholderJa": "フリー欄を入力",
+            "required": false,
+            "options": []
+          }
+        ]
+      }
+    ]
+  },
+  "preview": {
+    "coordinateUnit": "px",
+    "width": 816,
+    "height": 767,
+    "layers": [
+      {
+        "type": "svg",
+        "role": "background",
+        "src": "/policy-layouts/86/placeholder.svg",
+        "print": true
+      }
+    ],
+    "fields": [
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "policyNo"
+        },
+        "x": 650.0,
+        "y": 59.0,
+        "width": 150.0,
+        "fontSize": 11.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "seriNo"
+        },
+        "x": 650.0,
+        "y": 73.0,
+        "width": 200.0,
+        "fontSize": 11.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "contractDateEra"
+        },
+        "x": 210.0,
+        "y": 34.0,
+        "width": 100.0,
+        "fontSize": 11.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "zipCode"
+        },
+        "x": 105.0,
+        "y": 50.0,
+        "width": 100.0,
+        "fontSize": 11.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "contractorAddress"
+        },
+        "x": 105.0,
+        "y": 86.0,
+        "width": 260.0,
+        "fontSize": 12.0,
+        "fontWeight": "normal",
+        "whiteSpace": "pre-wrap",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "contractorName"
+        },
+        "x": 105.0,
+        "y": 140.0,
+        "width": 260.0,
+        "fontSize": 12.0,
+        "fontWeight": "normal",
+        "whiteSpace": "pre-wrap",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "computed",
+          "ruleId": "insuredPersonDisplay",
+          "sourceFieldIds": [
+            "insuredPersonName",
+            "insuredPersonAttachmentFlg"
+          ]
+        },
+        "x": 105.0,
+        "y": 240.0,
+        "width": 375.0,
+        "fontSize": 11.0,
+        "fontWeight": "normal",
+        "whiteSpace": "pre-wrap",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "insuredPersonAttachmentFlg"
+        },
+        "x": 0.0,
+        "y": 0.0,
+        "width": 20.0,
+        "fontSize": 10.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": false
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "purposeAttachmentYesFlg"
+        },
+        "x": 0.0,
+        "y": 0.0,
+        "width": 20.0,
+        "fontSize": 10.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": false
+      },
+      {
+        "binding": {
+          "kind": "computed",
+          "ruleId": "formattedPurposeText",
+          "sourceFieldIds": [
+            "insurancePurpose",
+            "purposeAttachmentYesFlg",
+            "insuredAmountPerAccident",
+            "insuredAmountInPeriod",
+            "deductiblePerAccident",
+            "coveredRisks",
+            "coveredDamages",
+            "coveredItem1",
+            "coveredItem1Amount",
+            "coveredItem1Deductible",
+            "coveredItem2",
+            "coveredItem2Amount",
+            "coveredItem2Deductible",
+            "insuredAmountManual"
+          ]
+        },
+        "x": 30.0,
+        "y": 310.0,
+        "width": 450.0,
+        "fontSize": 11.0,
+        "fontWeight": "normal",
+        "whiteSpace": "pre-wrap",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "insurancesyurui"
+        },
+        "x": 440.0,
+        "y": 118.0,
+        "width": 83.0,
+        "fontSize": 11.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "branchCode"
+        },
+        "x": 750.0,
+        "y": 227.0,
+        "width": 50.0,
+        "fontSize": 10.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "branchName"
+        },
+        "x": 610.0,
+        "y": 210.0,
+        "width": 250.0,
+        "fontSize": 10.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "branchTel"
+        },
+        "x": 635.0,
+        "y": 228.0,
+        "width": 150.0,
+        "fontSize": 10.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "branchOldFlg"
+        },
+        "x": 800.0,
+        "y": 210.0,
+        "width": 20.0,
+        "fontSize": 10.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "agencyCode"
+        },
+        "x": 735.0,
+        "y": 191.0,
+        "width": 80.0,
+        "fontSize": 10.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "agencySubCode"
+        },
+        "x": 772.0,
+        "y": 191.0,
+        "width": 40.0,
+        "fontSize": 10.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "agencyName"
+        },
+        "x": 610.0,
+        "y": 174.0,
+        "width": 100.0,
+        "fontSize": 11.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "agencyTel"
+        },
+        "x": 635.0,
+        "y": 191.0,
+        "width": 150.0,
+        "fontSize": 11.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "insurancePeriodStartYear"
+        },
+        "x": 600.0,
+        "y": 90.0,
+        "width": 100.0,
+        "fontSize": 11.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "insurancePeriodStartAmPm"
+        },
+        "x": 700.0,
+        "y": 90.0,
+        "width": 40.0,
+        "fontSize": 10.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "insurancePeriodStartTime"
+        },
+        "x": 740.0,
+        "y": 90.0,
+        "width": 30.0,
+        "fontSize": 10.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "insurancePeriodEndYear"
+        },
+        "x": 600.0,
+        "y": 111.0,
+        "width": 100.0,
+        "fontSize": 11.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "insurancePeriodEndAmPm"
+        },
+        "x": 700.0,
+        "y": 111.0,
+        "width": 40.0,
+        "fontSize": 10.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "insurancePeriodEndTime"
+        },
+        "x": 740.0,
+        "y": 111.0,
+        "width": 30.0,
+        "fontSize": 10.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "insurancePeriodYears"
+        },
+        "x": 860.0,
+        "y": 85.0,
+        "width": 80.0,
+        "fontSize": 10.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "paymentMethodWs"
+        },
+        "x": 615.0,
+        "y": 300.0,
+        "width": 180.0,
+        "fontSize": 10.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "paymentDueDateSubsequent"
+        },
+        "x": 675.0,
+        "y": 352.0,
+        "width": 180.0,
+        "fontSize": 10.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "groupInst1Year"
+        },
+        "x": 615.0,
+        "y": 378.0,
+        "width": 180.0,
+        "fontSize": 10.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "groupInst2Year"
+        },
+        "x": 615.0,
+        "y": 417.0,
+        "width": 180.0,
+        "fontSize": 10.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "lumpSumGraceYear"
+        },
+        "x": 615.0,
+        "y": 456.0,
+        "width": 180.0,
+        "fontSize": 10.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "coveredItem1"
+        },
+        "x": 0.0,
+        "y": 0.0,
+        "width": 150.0,
+        "fontSize": 11.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": false
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "coveredItem1Amount"
+        },
+        "x": 0.0,
+        "y": 0.0,
+        "width": 150.0,
+        "fontSize": 11.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": false
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "coveredItem1Deductible"
+        },
+        "x": 0.0,
+        "y": 0.0,
+        "width": 100.0,
+        "fontSize": 11.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": false
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "coveredItem2"
+        },
+        "x": 0.0,
+        "y": 0.0,
+        "width": 150.0,
+        "fontSize": 11.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": false
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "coveredItem2Amount"
+        },
+        "x": 0.0,
+        "y": 0.0,
+        "width": 150.0,
+        "fontSize": 11.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": false
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "coveredItem2Deductible"
+        },
+        "x": 0.0,
+        "y": 0.0,
+        "width": 100.0,
+        "fontSize": 11.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": false
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "insuredAmountManual"
+        },
+        "x": 0.0,
+        "y": 0.0,
+        "width": 300.0,
+        "fontSize": 11.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": false
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "premiumType"
+        },
+        "x": 615.0,
+        "y": 490.0,
+        "width": 180.0,
+        "fontSize": 11.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "totalPremium"
+        },
+        "x": 615.0,
+        "y": 535.0,
+        "width": 180.0,
+        "fontSize": 12.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "annualPremium"
+        },
+        "x": 615.0,
+        "y": 582.0,
+        "width": 180.0,
+        "fontSize": 12.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "firstPremium"
+        },
+        "x": 615.0,
+        "y": 630.0,
+        "width": 180.0,
+        "fontSize": 12.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "subsequentPremium"
+        },
+        "x": 615.0,
+        "y": 680.0,
+        "width": 180.0,
+        "fontSize": 12.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "installmentLargeFlg"
+        },
+        "x": 0.0,
+        "y": 0.0,
+        "width": 20.0,
+        "fontSize": 10.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": false
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "installmentGeneralFlg"
+        },
+        "x": 0.0,
+        "y": 0.0,
+        "width": 20.0,
+        "fontSize": 10.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": false
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "eventCancellationClause"
+        },
+        "x": 0.0,
+        "y": 0.0,
+        "width": 200.0,
+        "fontSize": 11.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": false
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "directDebitFirstFlg"
+        },
+        "x": 0.0,
+        "y": 0.0,
+        "width": 20.0,
+        "fontSize": 10.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": false
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "creditCardPayFlg"
+        },
+        "x": 0.0,
+        "y": 0.0,
+        "width": 20.0,
+        "fontSize": 10.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": false
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "coinsuranceFlg"
+        },
+        "x": 0.0,
+        "y": 0.0,
+        "width": 20.0,
+        "fontSize": 10.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": false
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "clausePrint"
+        },
+        "x": 30.0,
+        "y": 592.0,
+        "width": 215.0,
+        "fontSize": 11.0,
+        "fontWeight": "normal",
+        "whiteSpace": "pre-wrap",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "remarksManual"
+        },
+        "x": 265.0,
+        "y": 592.0,
+        "width": 215.0,
+        "fontSize": 11.0,
+        "fontWeight": "normal",
+        "whiteSpace": "pre-wrap",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "officeName"
+        },
+        "x": 575.0,
+        "y": 252.0,
+        "width": 130.0,
+        "fontSize": 11.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "officeCode"
+        },
+        "x": 712.0,
+        "y": 252.0,
+        "width": 50.0,
+        "fontSize": 11.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "employeeName"
+        },
+        "x": 575.0,
+        "y": 269.0,
+        "width": 130.0,
+        "fontSize": 11.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "employeeCode"
+        },
+        "x": 712.0,
+        "y": 269.0,
+        "width": 50.0,
+        "fontSize": 11.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "freeField"
+        },
+        "x": 0.0,
+        "y": 0.0,
+        "width": 200.0,
+        "fontSize": 11.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": false
+      },
+      {
+        "binding": {
+          "kind": "field",
+          "fieldId": "changeCreateDateYear"
+        },
+        "x": 630.0,
+        "y": 712.0,
+        "width": 100.0,
+        "fontSize": 11.0,
+        "fontWeight": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden",
+        "visible": true
+      }
+    ]
+  },
+  "print": {
+    "widthMm": 216,
+    "heightMm": 203,
+    "marginMm": 0
+  },
+  "rules": [
+    {
+      "id": "purposeAttachmentFill",
+      "descriptionJa": "目的・付属別紙ありの場合、関連項目に「別紙のとおり」を設定します。",
+      "sourceFieldId": "purposeAttachmentYesFlg",
+      "when": true,
+      "targetFieldIds": [
+        "insuredAmountPerAccident",
+        "insuredAmountInPeriod",
+        "deductiblePerAccident",
+        "coveredRisks",
+        "coveredDamages"
+      ],
+      "valueJa": "別紙のとおり"
+    },
+    {
+      "id": "clausePrintCompose",
+      "descriptionJa": "チェック状態と興行中止保険特約を特約条項印刷用に連結します。",
+      "sourceFieldIds": [
+        "installmentLargeFlg",
+        "installmentGeneralFlg",
+        "directDebitFirstFlg",
+        "creditCardPayFlg",
+        "coinsuranceFlg",
+        "eventCancellationClause"
+      ],
+      "targetFieldId": "clausePrint"
+    },
+    {
+      "id": "formattedPurposeText",
+      "descriptionJa": "保険の目的および補償項目から票面用の複数行テキストを組み立てます。",
+      "sourceFieldIds": [
+        "insurancePurpose",
+        "purposeAttachmentYesFlg",
+        "insuredAmountPerAccident",
+        "insuredAmountInPeriod",
+        "deductiblePerAccident",
+        "coveredRisks",
+        "coveredDamages",
+        "coveredItem1",
+        "coveredItem1Amount",
+        "coveredItem1Deductible",
+        "coveredItem2",
+        "coveredItem2Amount",
+        "coveredItem2Deductible",
+        "insuredAmountManual"
+      ]
+    },
+    {
+      "id": "insuredPersonDisplay",
+      "descriptionJa": "付属別紙フラグにより、被保険者氏名または「付属別紙のとおり」を表示します。",
+      "sourceFieldIds": [
+        "insuredPersonName",
+        "insuredPersonAttachmentFlg"
+      ]
+    }
+  ]
+}
