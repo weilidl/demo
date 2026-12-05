@@ -956,7 +956,7 @@
         "fontWeight": "normal",
         "whiteSpace": "normal",
         "overflow": "hidden",
-        "visible": true
+        "visible": false
       },
       {
         "binding": {

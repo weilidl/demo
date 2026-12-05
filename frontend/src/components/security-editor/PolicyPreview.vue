@@ -64,7 +64,9 @@ function fieldText(item) {
   if (binding.kind === 'computed' && binding.ruleId === 'insuredPersonDisplay') {
     return props.data.insuredPersonAttachmentFlg ? '付属別紙のとおり' : (props.data.insuredPersonName || '')
   }
-  return binding.fieldId ? (props.data[binding.fieldId] ?? '') : ''
+  if (!binding.fieldId) return ''
+  const value = props.data[binding.fieldId]
+  return typeof value === 'boolean' ? '' : (value ?? '')
 }
 
 function placementChanged(item) {
