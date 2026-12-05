@@ -114,7 +114,7 @@ watch(() => props.config, async () => { await nextTick(); fitToWindow() })
       <div class="paper-scaler" :style="{ transform: `scale(${scale})` }">
         <div class="policy-paper" :style="paperStyle">
           <template v-for="(layer, index) in config.preview.layers" :key="`${layer.src}-${index}`">
-            <img v-if="layer.type === 'svg'" class="paper-layer" :class="{ 'print-hidden-layer': layer.print === false }" :src="layer.src" :alt="index === 0 ? '証券票面背景' : ''" />
+            <img v-if="layer.type === 'svg'" class="paper-layer" :class="[`paper-layer-${layer.role || index}`, { 'print-hidden-layer': layer.print === false }]" :src="layer.src" :alt="layer.role === 'stationery' ? '証券台紙' : layer.role === 'layout' ? '証券固定レイアウト' : index === 0 ? '証券票面背景' : ''" />
             <div v-else class="unsupported-layer" :class="{ 'print-hidden-layer': layer.print === false }">SVG 形式の票面を設定してください</div>
           </template>
           <div class="dynamic-text-layer">
@@ -142,8 +142,10 @@ watch(() => props.config, async () => { await nextTick(); fitToWindow() })
 .preview-stage { display: flex; min-height: 0; flex: 1; justify-content: center; overflow: auto; padding: 24px; }
 .paper-scaler { transform-origin: top center; transition: transform .12s ease-out; }
 .policy-paper { position: relative; overflow: hidden; flex: 0 0 auto; color: #111; background: #fff; box-shadow: 0 5px 22px rgba(24,38,54,.28); }
-.paper-layer { position: absolute; inset: 0; z-index: 1; display: block; width: 100%; height: 100%; object-fit: fill; }
-.dynamic-text-layer { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.paper-layer { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: fill; }
+.paper-layer-stationery, .paper-layer-background { z-index: 1; }
+.paper-layer-layout { z-index: 2; }
+.dynamic-text-layer { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .preview-field { position: absolute; display: flex; align-items: flex-start; word-break: break-all; line-height: 1.25; pointer-events: none; }
 .preview-field.is-changed { padding: 0 2px; border-radius: 2px; color: #c52f2f !important; background: rgba(255,220,215,.85); font-weight: 700 !important; }
 .unsupported-layer { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; color: #8b4a23; background: #fff7ed; font-size: 18px; }

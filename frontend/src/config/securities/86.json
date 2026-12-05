@@ -716,8 +716,14 @@
     "layers": [
       {
         "type": "svg",
-        "role": "background",
-        "src": "/policy-layouts/86/placeholder.svg",
+        "role": "stationery",
+        "src": "/policy-stationery/380650.svg",
+        "print": true
+      },
+      {
+        "type": "svg",
+        "role": "layout",
+        "src": "/policy-layouts/86/layout_86.svg",
         "print": true
       }
     ],

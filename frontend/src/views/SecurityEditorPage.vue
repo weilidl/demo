@@ -4,7 +4,7 @@ import DynamicForm from '../components/security-editor/DynamicForm.vue'
 import PolicyPreview from '../components/security-editor/PolicyPreview.vue'
 
 const configModules = import.meta.glob('../config/securities/*.json', { import: 'default' })
-const previewAssets = import.meta.glob('../assets/policy-layouts/**/*.svg', { eager: true, query: '?url', import: 'default' })
+const previewAssets = import.meta.glob('../assets/{policy-stationery,policy-layouts}/**/*.svg', { eager: true, query: '?url', import: 'default' })
 
 const props = defineProps({ security: { type: Object, required: true } })
 const emit = defineEmits(['back'])
@@ -46,7 +46,7 @@ onMounted(async () => {
     const loaded = cloneJson(await loadConfig())
     if (!loaded?.form?.tabs || !loaded?.preview?.fields) throw new Error('画面設定の形式が正しくありません。')
     for (const layer of loaded.preview.layers || []) {
-      if (layer.type !== 'svg' || !layer.src?.startsWith('/policy-layouts/')) continue
+      if (layer.type !== 'svg' || !layer.src?.startsWith('/policy-')) continue
       const assetPath = `../assets${layer.src}`
       const bundledAsset = previewAssets[assetPath]
       if (!bundledAsset) throw new Error(`票面 SVG ファイルが見つかりません: ${layer.src}`)
