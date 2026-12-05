@@ -12,6 +12,7 @@ const config = ref(null)
 const loadError = ref('')
 const isLoading = ref(true)
 const isPreviewOpen = ref(true)
+const isPreviewExpanded = ref(false)
 const isResetDialogOpen = ref(false)
 const formData = reactive({})
 const originalData = ref({})
@@ -123,8 +124,8 @@ function printDocument() { window.print() }
       <button type="button" class="editor-secondary" @click="emit('back')">検索結果へ戻る</button>
     </div>
 
-    <div v-else class="security-editor-content" :class="{ 'preview-closed': !isPreviewOpen }">
-      <section class="security-editor-form-panel" aria-label="証券情報入力">
+    <div v-else class="security-editor-content" :class="{ 'preview-closed': !isPreviewOpen, 'preview-expanded': isPreviewExpanded }">
+      <section v-show="!isPreviewExpanded" class="security-editor-form-panel" aria-label="証券情報入力">
         <div class="form-scroll-area">
           <DynamicForm
             v-model="formData"
@@ -140,6 +141,8 @@ function printDocument() { window.print() }
         :config="config"
         :data="formData"
         :original-data="originalData"
+        :expanded="isPreviewExpanded"
+        @toggle-expanded="isPreviewExpanded = !isPreviewExpanded"
       />
     </div>
 
@@ -181,6 +184,7 @@ function printDocument() { window.print() }
 .change-count { color: #b84040; font-size: 11px; font-weight: 700; }
 .security-editor-content { display: grid; min-height: 0; flex: 1; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
 .security-editor-content.preview-closed { grid-template-columns: minmax(0, 1fr); }
+.security-editor-content.preview-expanded { grid-template-columns: minmax(0, 1fr); }
 .security-editor-form-panel { display: flex; min-width: 0; min-height: 0; flex-direction: column; border-right: 1px solid #dce3ea; background: #fff; }
 .form-scroll-area { min-height: 0; flex: 1; overflow-y: auto; overflow-x: hidden; padding: 0 18px 18px; scrollbar-width: none !important; -ms-overflow-style: none; }
 .form-scroll-area::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }

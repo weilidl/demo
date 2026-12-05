@@ -5,7 +5,9 @@ const props = defineProps({
   config: { type: Object, required: true },
   data: { type: Object, required: true },
   originalData: { type: Object, required: true },
+  expanded: { type: Boolean, default: false },
 })
+const emit = defineEmits(['toggle-expanded'])
 
 const panelRef = ref(null)
 const scale = ref(0.72)
@@ -108,6 +110,7 @@ watch(() => props.config, async () => { await nextTick(); fitToWindow() })
         <button type="button" aria-label="拡大" @click="zoomIn">＋</button>
         <button type="button" @click="resetZoom">100%</button>
         <button type="button" @click="fitToWindow">画面に合わせる</button>
+        <button type="button" :aria-pressed="expanded" @click="emit('toggle-expanded')">{{ expanded ? '戻る' : '全画面表示' }}</button>
       </div>
     </div>
     <div class="preview-stage">
