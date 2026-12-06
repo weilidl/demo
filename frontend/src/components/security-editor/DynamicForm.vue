@@ -7,9 +7,15 @@ const props = defineProps({
   commonSections: { type: Array, default: () => [] },
   originalData: { type: Object, required: true },
 })
-const emit = defineEmits(['reset'])
+const emit = defineEmits(['reset', 'action', 'field-change'])
 const formData = defineModel({ type: Object, required: true })
 const activeTab = ref(0)
+
+function updateField(fieldId, value) {
+  const previousValue = formData.value[fieldId]
+  formData.value[fieldId] = value
+  emit('field-change', { fieldId, value, previousValue })
+}
 
 function changed(fieldId) {
   return String(formData.value[fieldId] ?? '') !== String(props.originalData[fieldId] ?? '')
@@ -23,6 +29,22 @@ function disabled(field) {
 
 <template>
   <div class="dynamic-form">
+    <section v-for="section in commonSections" :key="section.id" class="form-section common-section">
+      <h3>{{ section.labelJa }}</h3>
+      <div class="field-grid">
+        <FormField
+          v-for="field in section.fields"
+          :key="field.id"
+          :field="field"
+          :model-value="formData[field.id]"
+          :disabled="disabled(field)"
+          :changed="changed(field.id)"
+          @update:model-value="updateField(field.id, $event)"
+          @action="emit('action', $event)"
+        />
+      </div>
+    </section>
+
     <nav class="editor-tabs" aria-label="入力タブ">
       <button
         v-for="(tab, index) in tabs"
@@ -45,26 +67,12 @@ function disabled(field) {
             :model-value="formData[field.id]"
             :disabled="disabled(field)"
             :changed="changed(field.id)"
-            @update:model-value="formData[field.id] = $event"
+            @update:model-value="updateField(field.id, $event)"
+            @action="emit('action', $event)"
           />
         </div>
       </section>
     </div>
-
-    <section v-for="section in commonSections" :key="section.id" class="form-section common-section">
-      <h3>{{ section.labelJa }}</h3>
-      <div class="field-grid">
-        <FormField
-          v-for="field in section.fields"
-          :key="field.id"
-          :field="field"
-          :model-value="formData[field.id]"
-          :disabled="disabled(field)"
-          :changed="changed(field.id)"
-          @update:model-value="formData[field.id] = $event"
-        />
-      </div>
-    </section>
   </div>
 </template>
 
@@ -77,6 +85,7 @@ function disabled(field) {
 .tab-pane { padding-top: 14px; }
 .form-section { margin-bottom: 14px; border: 1px solid #dce3eb; border-radius: 8px; background: #fff; overflow: hidden; }
 .form-section h3 { margin: 0; padding: 11px 14px; border-bottom: 1px solid #dce3eb; color: #25435e; background: #f0f5f8; font-size: 14px; }
+.common-section h3 { border-bottom-color: #f0d7b8; color: #744c24; background: #fff1df; }
 .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 14px; }
 .common-section { margin-top: 14px; }
 @media (max-width: 720px) { .field-grid { grid-template-columns: 1fr; } }

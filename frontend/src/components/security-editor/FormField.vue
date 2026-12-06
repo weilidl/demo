@@ -1,16 +1,28 @@
 <script setup>
-defineProps({
+const props = defineProps({
   field: { type: Object, required: true },
   modelValue: { type: [String, Boolean, Number], default: '' },
   disabled: { type: Boolean, default: false },
   changed: { type: Boolean, default: false },
 })
 
-defineEmits(['update:modelValue'])
+const emit = defineEmits(['update:modelValue', 'action'])
+
+function activateButton() {
+  emit('action', props.field.action)
+}
 </script>
 
 <template>
-  <label class="editor-field" :class="{ 'is-checkbox': field.type === 'checkbox' }">
+  <button
+    v-if="field.type === 'button'"
+    class="editor-button-field"
+    type="button"
+    :disabled="disabled"
+    @click="activateButton"
+  >{{ field.labelJa }}</button>
+
+  <label v-else class="editor-field" :class="{ 'is-checkbox': field.type === 'checkbox' }">
     <span class="editor-field-label">{{ field.labelJa }}</span>
 
     <textarea
@@ -66,6 +78,9 @@ defineEmits(['update:modelValue'])
 .editor-field > input:focus, .editor-field > select:focus, .editor-field > textarea:focus { border-color: #31708a; box-shadow: 0 0 0 3px rgba(49,112,138,.13); }
 .editor-field > input:disabled, .editor-field > select:disabled, .editor-field > textarea:disabled { color: #8b96a5; background: #f0f2f5; cursor: not-allowed; }
 .editor-field .is-changed { border-color: #d94f4f !important; background-color: #fff0ee !important; }
+.editor-button-field { align-self: flex-start; min-height: 39px; padding: 8px 14px; border: 1px solid #cbd5df; border-radius: 6px; color: #34485c; background: #fff; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.editor-button-field:hover:not(:disabled) { border-color: #31708a; color: #20576d; background: #f0f7fa; }
+.editor-button-field:disabled { color: #8b96a5; background: #f0f2f5; cursor: not-allowed; }
 .checkbox-control { display: inline-flex; min-height: 39px; align-items: center; gap: 9px; color: #36465a; font-size: 13px; font-weight: 400; }
 .checkbox-control input { width: 18px; height: 18px; accent-color: #286c87; }
 .editor-field.is-checkbox .editor-field-label { margin-bottom: -3px; }

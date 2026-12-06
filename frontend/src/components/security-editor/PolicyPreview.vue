@@ -5,6 +5,7 @@ const props = defineProps({
   config: { type: Object, required: true },
   data: { type: Object, required: true },
   originalData: { type: Object, required: true },
+  behavior: { type: Object, default: null },
   expanded: { type: Boolean, default: false },
 })
 const emit = defineEmits(['toggle-expanded'])
@@ -17,52 +18,18 @@ function changed(fieldId) {
   return String(props.data[fieldId] ?? '') !== String(props.originalData[fieldId] ?? '')
 }
 
-function numeric(value) {
-  if (value === null || value === undefined || String(value).trim() === '') return false
-  return !Number.isNaN(Number(String(value).replaceAll(',', '').trim()))
-}
-
-function purposeText() {
-  const data = props.data
-  const lines = []
-  if (data.insurancePurpose) lines.push(data.insurancePurpose)
-  if (data.purposeAttachmentYesFlg) {
-    const hasAccidentAmount = Boolean(data.insuredAmountPerAccident && String(data.insuredAmountPerAccident).trim())
-    if (hasAccidentAmount) {
-      let value = String(data.insuredAmountPerAccident).trim()
-      if (numeric(value)) value += '円'
-      lines.push(`（支払限度額）　　　　１事故につき　${value}`)
-    }
-    if (data.insuredAmountInPeriod && String(data.insuredAmountInPeriod).trim()) {
-      let value = String(data.insuredAmountInPeriod).trim()
-      if (numeric(value)) value += '円'
-      lines.push(`${hasAccidentAmount ? '　　　　　　　　　　　保険期間中　　' : '（支払限度額）　　　　保険期間中　　'}${value}`)
-    }
-    if (data.deductiblePerAccident && String(data.deductiblePerAccident).trim()) {
-      let value = String(data.deductiblePerAccident).trim()
-      if (numeric(value)) value += '千円'
-      lines.push(`（免責金額）　　　　　１事故につき　${value}`)
-    }
-    if (data.coveredRisks) lines.push(`（担保する危険・事故）${String(data.coveredRisks).trim()}`)
-    if (data.coveredDamages) lines.push(`（担保する損害）　　　${String(data.coveredDamages).trim()}`)
-  } else {
-    for (const index of [1, 2]) {
-      const parts = []
-      if (data[`coveredItem${index}`]) parts.push(String(data[`coveredItem${index}`]).trim())
-      if (data[`coveredItem${index}Amount`]) parts.push(`保険金額　${String(data[`coveredItem${index}Amount`]).trim()}円`)
-      if (data[`coveredItem${index}Deductible`]) parts.push(`免責金額　${String(data[`coveredItem${index}Deductible`]).trim()}千円`)
-      if (parts.length) lines.push(parts.join('　'))
-    }
-    if (data.insuredAmountManual) lines.push(`保険金額　${String(data.insuredAmountManual).trim()}`)
-  }
-  return lines.join('\n')
-}
-
 function fieldText(item) {
   const binding = item.binding
-  if (binding.kind === 'computed' && binding.ruleId === 'formattedPurposeText') return purposeText()
-  if (binding.kind === 'computed' && binding.ruleId === 'insuredPersonDisplay') {
-    return props.data.insuredPersonAttachmentFlg ? '付属別紙のとおり' : (props.data.insuredPersonName || '')
+  if (binding.kind === 'computed') {
+    const methodName = props.config.behavior?.computed?.[binding.ruleId]
+    const compute = methodName ? props.behavior?.[methodName] : null
+    if (typeof compute !== 'function') return ''
+    try {
+      return compute({ data: props.data, item }) ?? ''
+    } catch (error) {
+      console.error(`票面プレビュー処理 ${methodName} に失敗しました。`, error)
+      return ''
+    }
   }
   if (!binding.fieldId) return ''
   const value = props.data[binding.fieldId]

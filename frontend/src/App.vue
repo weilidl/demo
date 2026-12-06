@@ -2,6 +2,8 @@
 import { onMounted, ref } from 'vue'
 import SecurityEditorPage from './views/SecurityEditorPage.vue'
 
+const securityConfigModules = import.meta.glob('./config/securities/*.json', { eager: true, import: 'default' })
+
 const username = ref('')
 const password = ref('')
 const errorMessage = ref('')
@@ -55,27 +57,26 @@ function returnToSecuritySearch() {
 
 onMounted(async () => {
   try {
+    securityTypes.value = Object.values(securityConfigModules)
+      .filter((config) => config && String(config.typeCode || '').trim() && String(config.typeLabelJa || config.titleJa || '').trim())
+      .map((config) => ({ code: String(config.typeCode).trim(), label: String(config.typeLabelJa || config.titleJa).trim() }))
+      .sort((left, right) => left.code.localeCompare(right.code, undefined, { numeric: true }))
+    if (securityTypes.value.length === 0) throw new Error('種目設定がありません。')
+  } catch {
+    securityTypesError.value = '種目一覧を読み込めませんでした。'
+  }
+
+  try {
     const response = await fetch('/data/security-display-labels.json')
-    if (!response.ok) throw new Error('種目一覧を取得できませんでした。')
-
+    if (!response.ok) throw new Error('表示ラベルを取得できませんでした。')
     const data = await response.json()
-    if (!data || typeof data !== 'object' || !Array.isArray(data.securityTypes)) {
-      throw new Error('種目一覧の形式が正しくありません。')
-    }
-
-    securityTypes.value = data.securityTypes.filter((type) => (
-      typeof type.code === 'string'
-      && typeof type.label === 'string'
-      && type.code.trim()
-      && type.label.trim()
-    ))
     securityDisplayLabels.value = {
       sinkiIdoKubun: data.sinkiIdoKubun || {},
       hokenType: data.hokenType || {},
       contractType: data.contractType || {},
     }
   } catch {
-    securityTypesError.value = '種目一覧を読み込めませんでした。'
+    securityDisplayLabels.value = {}
   } finally {
     isLoadingSecurityTypes.value = false
   }

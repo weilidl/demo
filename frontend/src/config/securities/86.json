@@ -1,17 +1,18 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "locale": "ja-JP",
   "typeCode": "86",
+  "typeLabelJa": "費用・利益",
   "titleJa": "費用・利益証券",
   "form": {
     "tabs": [
       {
-        "id": "tab1",
+        "id": "step1",
         "labelJa": "基本情報",
         "sections": [
           {
-            "id": "section1",
-            "labelJa": "証券番号・基本キー",
+            "id": "step1_section1",
+            "labelJa": "証券番号・申込日",
             "fields": [
               {
                 "id": "policyNo",
@@ -28,13 +29,7 @@
                 "placeholderJa": "整理番号を入力",
                 "required": false,
                 "options": []
-              }
-            ]
-          },
-          {
-            "id": "section2",
-            "labelJa": "申込み日・契約日",
-            "fields": [
+              },
               {
                 "id": "contractDateEra",
                 "labelJa": "契約日",
@@ -44,9 +39,15 @@
                 "options": []
               }
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "step2",
+        "labelJa": "契約者・被保険者",
+        "sections": [
           {
-            "id": "section3",
+            "id": "step2_section1",
             "labelJa": "契約者情報",
             "fields": [
               {
@@ -76,7 +77,7 @@
             ]
           },
           {
-            "id": "section4",
+            "id": "step2_section2",
             "labelJa": "被保険者情報",
             "fields": [
               {
@@ -96,9 +97,15 @@
                 "options": []
               }
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "step3",
+        "labelJa": "保険内容・期間",
+        "sections": [
           {
-            "id": "section5",
+            "id": "step3_section1",
             "labelJa": "契約種類",
             "fields": [
               {
@@ -133,77 +140,7 @@
             ]
           },
           {
-            "id": "section6",
-            "labelJa": "連絡先・窓口情報",
-            "fields": [
-              {
-                "id": "branchCode",
-                "labelJa": "営業店コード",
-                "type": "text",
-                "placeholderJa": "営業店コードを入力",
-                "required": false,
-                "options": []
-              },
-              {
-                "id": "branchName",
-                "labelJa": "営業店名",
-                "type": "text",
-                "placeholderJa": "営業店名を入力",
-                "required": false,
-                "options": []
-              },
-              {
-                "id": "branchTel",
-                "labelJa": "営業店TEL",
-                "type": "text",
-                "placeholderJa": "営業店TELを入力",
-                "required": false,
-                "options": []
-              },
-              {
-                "id": "branchOldFlg",
-                "labelJa": "旧営業店",
-                "type": "checkbox",
-                "placeholderJa": "",
-                "required": false,
-                "options": []
-              },
-              {
-                "id": "agencyCode",
-                "labelJa": "代理店コード",
-                "type": "text",
-                "placeholderJa": "代理店コードを入力",
-                "required": false,
-                "options": []
-              },
-              {
-                "id": "agencySubCode",
-                "labelJa": "代理店サブコード",
-                "type": "text",
-                "placeholderJa": "代理店サブコードを入力",
-                "required": false,
-                "options": []
-              },
-              {
-                "id": "agencyName",
-                "labelJa": "代理店名",
-                "type": "text",
-                "placeholderJa": "代理店名を入力",
-                "required": false,
-                "options": []
-              },
-              {
-                "id": "agencyTel",
-                "labelJa": "代理店ＴＥＬ",
-                "type": "text",
-                "placeholderJa": "代理店ＴＥＬを入力",
-                "required": false,
-                "options": []
-              }
-            ]
-          },
-          {
-            "id": "section7",
+            "id": "step3_section2",
             "labelJa": "保険期間",
             "fields": [
               {
@@ -283,54 +220,8 @@
             ]
           },
           {
-            "id": "section8",
-            "labelJa": "払込方法・期日",
-            "fields": [
-              {
-                "id": "paymentMethodWs",
-                "labelJa": "払込方法",
-                "type": "text",
-                "placeholderJa": "払込方法を入力",
-                "required": false,
-                "options": []
-              },
-              {
-                "id": "paymentDueDateSubsequent",
-                "labelJa": "2回目以降払込期日",
-                "type": "text",
-                "placeholderJa": "2回目以降払込期日を入力",
-                "required": false,
-                "options": []
-              },
-              {
-                "id": "groupInst1Year",
-                "labelJa": "団体分割第1回期日",
-                "type": "date",
-                "placeholderJa": "団体分割第1回期日を入力",
-                "required": false,
-                "options": []
-              },
-              {
-                "id": "groupInst2Year",
-                "labelJa": "団体分割第2回期日",
-                "type": "date",
-                "placeholderJa": "団体分割第2回期日を入力",
-                "required": false,
-                "options": []
-              },
-              {
-                "id": "lumpSumGraceYear",
-                "labelJa": "一時払猶予期日",
-                "type": "date",
-                "placeholderJa": "一時払猶予期日を入力",
-                "required": false,
-                "options": []
-              }
-            ]
-          },
-          {
-            "id": "section9",
-            "labelJa": "保険の目的",
+            "id": "step3_section3",
+            "labelJa": "保険の目的・補償",
             "fields": [
               {
                 "id": "purposeAttachmentYesFlg",
@@ -501,7 +392,19 @@
                   "fieldId": "purposeAttachmentYesFlg",
                   "equals": true
                 }
-              },
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "step4",
+        "labelJa": "保険料・払込・特約",
+        "sections": [
+          {
+            "id": "step4_section1",
+            "labelJa": "保険料",
+            "fields": [
               {
                 "id": "premiumType",
                 "labelJa": "保険料区分",
@@ -543,15 +446,55 @@
                 "options": []
               }
             ]
-          }
-        ]
-      },
-      {
-        "id": "tab2",
-        "labelJa": "保険情報",
-        "sections": [
+          },
           {
-            "id": "section1",
+            "id": "step4_section2",
+            "labelJa": "払込方法・期日",
+            "fields": [
+              {
+                "id": "paymentMethodWs",
+                "labelJa": "払込方法",
+                "type": "text",
+                "placeholderJa": "払込方法を入力",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "paymentDueDateSubsequent",
+                "labelJa": "2回目以降払込期日",
+                "type": "text",
+                "placeholderJa": "2回目以降払込期日を入力",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "groupInst1Year",
+                "labelJa": "団体分割第1回期日",
+                "type": "date",
+                "placeholderJa": "団体分割第1回期日を入力",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "groupInst2Year",
+                "labelJa": "団体分割第2回期日",
+                "type": "date",
+                "placeholderJa": "団体分割第2回期日を入力",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "lumpSumGraceYear",
+                "labelJa": "一時払猶予期日",
+                "type": "date",
+                "placeholderJa": "一時払猶予期日を入力",
+                "required": false,
+                "options": []
+              }
+            ]
+          },
+          {
+            "id": "step4_section3",
             "labelJa": "特約条項",
             "fields": [
               {
@@ -620,19 +563,87 @@
                 "options": []
               }
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "step5",
+        "labelJa": "事務情報・備考",
+        "sections": [
           {
-            "id": "section2",
-            "labelJa": "その他証券記載事項・備考",
+            "id": "step5_section1",
+            "labelJa": "営業店・代理店",
             "fields": [
               {
-                "id": "remarksManual",
-                "labelJa": "備考手入力",
-                "type": "textarea",
-                "placeholderJa": "備考手入力を入力",
+                "id": "branchCode",
+                "labelJa": "営業店コード",
+                "type": "text",
+                "placeholderJa": "営業店コードを入力",
                 "required": false,
                 "options": []
               },
+              {
+                "id": "branchName",
+                "labelJa": "営業店名",
+                "type": "text",
+                "placeholderJa": "営業店名を入力",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "branchTel",
+                "labelJa": "営業店TEL",
+                "type": "text",
+                "placeholderJa": "営業店TELを入力",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "branchOldFlg",
+                "labelJa": "旧営業店",
+                "type": "checkbox",
+                "placeholderJa": "",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "agencyCode",
+                "labelJa": "代理店コード",
+                "type": "text",
+                "placeholderJa": "代理店コードを入力",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "agencySubCode",
+                "labelJa": "代理店サブコード",
+                "type": "text",
+                "placeholderJa": "代理店サブコードを入力",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "agencyName",
+                "labelJa": "代理店名",
+                "type": "text",
+                "placeholderJa": "代理店名を入力",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "agencyTel",
+                "labelJa": "代理店ＴＥＬ",
+                "type": "text",
+                "placeholderJa": "代理店ＴＥＬを入力",
+                "required": false,
+                "options": []
+              }
+            ]
+          },
+          {
+            "id": "step5_section2",
+            "labelJa": "営業所・社員情報",
+            "fields": [
               {
                 "id": "officeName",
                 "labelJa": "営業所名",
@@ -664,9 +675,31 @@
                 "placeholderJa": "社員コードを入力",
                 "required": false,
                 "options": []
+              }
+            ]
+          },
+          {
+            "id": "step5_section3",
+            "labelJa": "備考・自由記入",
+            "fields": [
+              {
+                "id": "remarksManual",
+                "labelJa": "備考手入力",
+                "type": "textarea",
+                "placeholderJa": "備考手入力を入力",
+                "required": false,
+                "options": []
               },
               {
                 "id": "freeField",
+                "labelJa": "フリー欄",
+                "type": "text",
+                "placeholderJa": "フリー欄を入力",
+                "required": false,
+                "options": []
+              },
+              {
+                "id": "freeComment",
                 "labelJa": "フリー欄",
                 "type": "text",
                 "placeholderJa": "フリー欄を入力",
@@ -676,8 +709,8 @@
             ]
           },
           {
-            "id": "section3",
-            "labelJa": "証券作成日・情報印字",
+            "id": "step5_section4",
+            "labelJa": "証券作成日",
             "fields": [
               {
                 "id": "changeCreateDateYear",
@@ -692,22 +725,7 @@
         ]
       }
     ],
-    "commonSections": [
-      {
-        "id": "sectionCommon",
-        "labelJa": "フリー欄情報",
-        "fields": [
-          {
-            "id": "freeComment",
-            "labelJa": "フリー欄",
-            "type": "text",
-            "placeholderJa": "フリー欄を入力",
-            "required": false,
-            "options": []
-          }
-        ]
-      }
-    ]
+    "commonSections": []
   },
   "preview": {
     "coordinateUnit": "px",
@@ -1551,63 +1569,27 @@
   "print": {
     "widthMm": 216,
     "heightMm": 203,
-    "marginMm": 0
-  },
-  "rules": [
-    {
-      "id": "purposeAttachmentFill",
-      "descriptionJa": "目的・付属別紙ありの場合、関連項目に「別紙のとおり」を設定します。",
-      "sourceFieldId": "purposeAttachmentYesFlg",
-      "when": true,
-      "targetFieldIds": [
-        "insuredAmountPerAccident",
-        "insuredAmountInPeriod",
-        "deductiblePerAccident",
-        "coveredRisks",
-        "coveredDamages"
-      ],
-      "valueJa": "別紙のとおり"
-    },
-    {
-      "id": "clausePrintCompose",
-      "descriptionJa": "チェック状態と興行中止保険特約を特約条項印刷用に連結します。",
-      "sourceFieldIds": [
-        "installmentLargeFlg",
-        "installmentGeneralFlg",
-        "directDebitFirstFlg",
-        "creditCardPayFlg",
-        "coinsuranceFlg",
-        "eventCancellationClause"
-      ],
-      "targetFieldId": "clausePrint"
-    },
-    {
-      "id": "formattedPurposeText",
-      "descriptionJa": "保険の目的および補償項目から票面用の複数行テキストを組み立てます。",
-      "sourceFieldIds": [
-        "insurancePurpose",
-        "purposeAttachmentYesFlg",
-        "insuredAmountPerAccident",
-        "insuredAmountInPeriod",
-        "deductiblePerAccident",
-        "coveredRisks",
-        "coveredDamages",
-        "coveredItem1",
-        "coveredItem1Amount",
-        "coveredItem1Deductible",
-        "coveredItem2",
-        "coveredItem2Amount",
-        "coveredItem2Deductible",
-        "insuredAmountManual"
-      ]
-    },
-    {
-      "id": "insuredPersonDisplay",
-      "descriptionJa": "付属別紙フラグにより、被保険者氏名または「付属別紙のとおり」を表示します。",
-      "sourceFieldIds": [
-        "insuredPersonName",
-        "insuredPersonAttachmentFlg"
-      ]
+    "marginMm": {
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
     }
-  ]
+  },
+  "behavior": {
+    "module": "86",
+    "onFieldChange": {
+      "purposeAttachmentYesFlg": "onPurposeAttachmentChange",
+      "installmentLargeFlg": "composeClausePrint",
+      "installmentGeneralFlg": "composeClausePrint",
+      "directDebitFirstFlg": "composeClausePrint",
+      "creditCardPayFlg": "composeClausePrint",
+      "coinsuranceFlg": "composeClausePrint",
+      "eventCancellationClause": "composeClausePrint"
+    },
+    "computed": {
+      "formattedPurposeText": "formatPurposeText",
+      "insuredPersonDisplay": "formatInsuredPersonDisplay"
+    }
+  }
 }

@@ -1,10 +1,11 @@
 <script setup>
-import { computed, onMounted, reactive, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import DynamicForm from '../components/security-editor/DynamicForm.vue'
 import PolicyPreview from '../components/security-editor/PolicyPreview.vue'
 
-const configModules = import.meta.glob('../config/securities/*.json', { import: 'default' })
+const configModules = import.meta.glob('../config/securities/*.json', { eager: true, import: 'default' })
 const previewAssets = import.meta.glob('../assets/{policy-stationery,policy-layouts}/**/*.svg', { eager: true, query: '?url', import: 'default' })
+const behaviorModules = import.meta.glob('../behaviors/securities/*.js')
 
 const props = defineProps({ security: { type: Object, required: true } })
 const emit = defineEmits(['back'])
@@ -16,11 +17,46 @@ const isPreviewExpanded = ref(false)
 const isResetDialogOpen = ref(false)
 const formData = reactive({})
 const originalData = ref({})
+const behaviorModule = ref(null)
+let printStyleElement = null
 
 const changedCount = computed(() => Object.keys(formData).filter((id) => String(formData[id] ?? '') !== String(originalData.value[id] ?? '')).length)
 
 function cloneJson(value) {
   return JSON.parse(JSON.stringify(value))
+}
+
+function updatePrintStyles(printConfig) {
+  const widthMm = Number(printConfig?.widthMm)
+  const heightMm = Number(printConfig?.heightMm)
+  if (!Number.isFinite(widthMm) || widthMm <= 0 || !Number.isFinite(heightMm) || heightMm <= 0) {
+    throw new Error('印刷サイズの設定が正しくありません。')
+  }
+
+  const margins = typeof printConfig.marginMm === 'number'
+    ? { top: printConfig.marginMm, right: printConfig.marginMm, bottom: printConfig.marginMm, left: printConfig.marginMm }
+    : (printConfig.marginMm || {})
+  const margin = (side) => {
+    const value = Number(margins[side] ?? 0)
+    if (!Number.isFinite(value) || value < 0) throw new Error('印刷余白の設定が正しくありません。')
+    return `${value}mm`
+  }
+  const pageSize = `${widthMm}mm ${heightMm}mm`
+  const pageMargins = `${margin('top')} ${margin('right')} ${margin('bottom')} ${margin('left')}`
+  const pageWidth = `${widthMm}mm`
+  const pageHeight = `${heightMm}mm`
+
+  document.documentElement.style.setProperty('--security-print-width', pageWidth)
+  document.documentElement.style.setProperty('--security-print-height', pageHeight)
+
+  if (!printStyleElement) {
+    printStyleElement = document.createElement('style')
+    printStyleElement.dataset.securityPrintStyles = 'true'
+    document.head.appendChild(printStyleElement)
+  }
+  printStyleElement.textContent = `
+    @page { size: ${pageSize}; margin: ${pageMargins}; }
+  `
 }
 
 function allFields() {
@@ -33,8 +69,49 @@ function allFields() {
 
 function initializeBlankData() {
   for (const key of Object.keys(formData)) delete formData[key]
-  for (const field of allFields()) formData[field.id] = field.type === 'checkbox' ? false : ''
+  for (const field of allFields()) {
+    if (field.type === 'button') continue
+    formData[field.id] = field.type === 'checkbox' ? false : ''
+  }
   originalData.value = cloneJson(formData)
+}
+
+function openConfiguredPage(action) {
+  if (action?.type !== 'openPage' || typeof action.url !== 'string' || !action.url.trim()) return
+  try {
+    const destination = new URL(action.url, window.location.origin)
+    if (!['http:', 'https:'].includes(destination.protocol)) return
+    window.open(destination.href, '_blank', 'noopener,noreferrer')
+  } catch {
+    // Ignore invalid URLs in a button configuration.
+  }
+}
+
+function handleFieldChange({ fieldId, value, previousValue }) {
+  const methodName = config.value?.behavior?.onFieldChange?.[fieldId]
+  const handler = methodName ? behaviorModule.value?.[methodName] : null
+  if (typeof handler !== 'function') return
+
+  try {
+    const updates = handler({ data: { ...formData }, fieldId, value, previousValue, security: props.security })
+    if (!updates || typeof updates !== 'object' || Array.isArray(updates)) return
+    for (const [targetFieldId, nextValue] of Object.entries(updates)) {
+      if (targetFieldId in formData) formData[targetFieldId] = nextValue
+    }
+  } catch (error) {
+    console.error(`証券種目 ${config.value?.typeCode} の処理 ${methodName} に失敗しました。`, error)
+  }
+}
+
+function loadConfiguredBehavior(loaded) {
+  const moduleName = loaded.behavior?.module
+  if (!moduleName) return null
+  if (!/^[A-Za-z0-9_-]+$/.test(String(moduleName))) throw new Error('証券処理スクリプト名が正しくありません。')
+
+  const scriptPath = `../behaviors/securities/${moduleName}.js`
+  const loadModule = behaviorModules[scriptPath]
+  if (!loadModule) throw new Error(`証券処理スクリプトが見つかりません: ${scriptPath}`)
+  return loadModule()
 }
 
 onMounted(async () => {
@@ -42,10 +119,18 @@ onMounted(async () => {
     const typeCode = String(props.security.typeCode || '')
     if (!typeCode) throw new Error('証券種目コードを取得できません。')
     const configPath = `../config/securities/${typeCode}.json`
-    const loadConfig = configModules[configPath]
-    if (!loadConfig) throw new Error(`種目コード ${typeCode} の画面設定がありません。`)
-    const loaded = cloneJson(await loadConfig())
+    const securityConfig = configModules[configPath]
+    if (!securityConfig) throw new Error(`種目コード ${typeCode} の画面設定がありません。`)
+    const loaded = cloneJson(securityConfig)
     if (!loaded?.form?.tabs || !loaded?.preview?.fields) throw new Error('画面設定の形式が正しくありません。')
+    updatePrintStyles(loaded.print)
+    const loadedBehavior = await loadConfiguredBehavior(loaded)
+    const configuredMethods = [
+      ...Object.values(loaded.behavior?.onFieldChange || {}),
+      ...Object.values(loaded.behavior?.computed || {}),
+    ]
+    const missingMethod = configuredMethods.find((methodName) => typeof loadedBehavior?.[methodName] !== 'function')
+    if (missingMethod) throw new Error(`証券処理メソッドが見つかりません: ${missingMethod}`)
     for (const layer of loaded.preview.layers || []) {
       if (layer.type !== 'svg' || !layer.src?.startsWith('/policy-')) continue
       const assetPath = `../assets${layer.src}`
@@ -53,6 +138,7 @@ onMounted(async () => {
       if (!bundledAsset) throw new Error(`票面 SVG ファイルが見つかりません: ${layer.src}`)
       layer.src = bundledAsset
     }
+    behaviorModule.value = loadedBehavior
     config.value = loaded
     initializeBlankData()
   } catch (error) {
@@ -62,31 +148,11 @@ onMounted(async () => {
   }
 })
 
-watch(() => formData.purposeAttachmentYesFlg, (enabled) => {
-  if (!enabled) return
-  for (const id of ['insuredAmountPerAccident', 'insuredAmountInPeriod', 'deductiblePerAccident', 'coveredRisks', 'coveredDamages']) {
-    if (id in formData) formData[id] = '別紙のとおり'
-  }
-})
-
-watch(() => [
-  formData.installmentLargeFlg,
-  formData.installmentGeneralFlg,
-  formData.directDebitFirstFlg,
-  formData.creditCardPayFlg,
-  formData.coinsuranceFlg,
-  formData.eventCancellationClause,
-], () => {
-  if (!('clausePrint' in formData)) return
-  const parts = [
-    formData.installmentLargeFlg ? '保険料分割払（大口）' : '',
-    formData.installmentGeneralFlg ? '保険料分割払（一般）' : '',
-    formData.directDebitFirstFlg ? '初回口振' : '',
-    formData.creditCardPayFlg ? 'クレジットカード保険料支払' : '',
-    formData.coinsuranceFlg ? '共同保険特約' : '',
-    formData.eventCancellationClause || '',
-  ]
-  formData.clausePrint = parts.filter(Boolean).join(' ')
+onBeforeUnmount(() => {
+  printStyleElement?.remove()
+  printStyleElement = null
+  document.documentElement.style.removeProperty('--security-print-width')
+  document.documentElement.style.removeProperty('--security-print-height')
 })
 
 function openResetDialog() { isResetDialogOpen.value = true }
@@ -120,7 +186,7 @@ function printDocument() { window.print() }
     <div v-else-if="loadError" class="editor-message editor-error" role="alert">
       <strong>画面を表示できません</strong>
       <span>{{ loadError }}</span>
-      <span>現在は設定済みの「費用・利益」証券（種目コード 86）のみ表示できます。</span>
+      <span>種目コードに対応する画面設定と票面 SVG が必要です。</span>
       <button type="button" class="editor-secondary" @click="emit('back')">検索結果へ戻る</button>
     </div>
 
@@ -133,6 +199,8 @@ function printDocument() { window.print() }
             :common-sections="config.form.commonSections || []"
             :original-data="originalData"
             @reset="openResetDialog"
+            @action="openConfiguredPage"
+            @field-change="handleFieldChange"
           />
         </div>
       </section>
@@ -141,6 +209,7 @@ function printDocument() { window.print() }
         :config="config"
         :data="formData"
         :original-data="originalData"
+        :behavior="behaviorModule"
         :expanded="isPreviewExpanded"
         @toggle-expanded="isPreviewExpanded = !isPreviewExpanded"
       />
@@ -201,13 +270,12 @@ function printDocument() { window.print() }
 
 <style>
 @media print {
-  @page { size: 216mm 203mm; margin: 0; }
-  html, body, #app { width: 216mm !important; height: 203mm !important; min-height: 0 !important; margin: 0 !important; overflow: visible !important; background: #fff !important; }
+  html, body, #app { width: var(--security-print-width) !important; height: var(--security-print-height) !important; min-height: 0 !important; margin: 0 !important; overflow: visible !important; background: #fff !important; }
   .workspace-sidebar, .security-editor-header, .security-editor-form-panel, .preview-toolbar, .floating-menu-toggle { display: none !important; }
-  .workspace-layout, .workspace-main { display: block !important; width: 216mm !important; height: 203mm !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; }
-  .security-editor-page, .security-editor-content, .policy-preview, .preview-stage { display: block !important; width: 216mm !important; height: 203mm !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; background: #fff !important; }
-  .paper-scaler { transform: none !important; width: 216mm !important; height: 203mm !important; margin: 0 !important; padding: 0 !important; }
-  .policy-paper { position: absolute !important; top: 0 !important; left: 0 !important; width: 216mm !important; height: 203mm !important; margin: 0 !important; overflow: hidden !important; box-shadow: none !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  .workspace-layout, .workspace-main { display: block !important; width: var(--security-print-width) !important; height: var(--security-print-height) !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; }
+  .security-editor-page, .security-editor-content, .policy-preview, .preview-stage { display: block !important; width: var(--security-print-width) !important; height: var(--security-print-height) !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; background: #fff !important; }
+  .paper-scaler { transform: none !important; width: var(--security-print-width) !important; height: var(--security-print-height) !important; margin: 0 !important; padding: 0 !important; }
+  .policy-paper { position: absolute !important; top: 0 !important; left: 0 !important; width: var(--security-print-width) !important; height: var(--security-print-height) !important; margin: 0 !important; overflow: hidden !important; box-shadow: none !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
   .preview-field.is-changed { color: #000 !important; background: transparent !important; }
 }
 </style>
