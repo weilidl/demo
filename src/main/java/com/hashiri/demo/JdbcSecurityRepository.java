@@ -72,6 +72,8 @@ public class JdbcSecurityRepository implements SecurityRepository {
 						+ "cm.syumoku_name AS syumokuName, "
 						+ "cm.kubun AS kubun, "
 						+ "cm.product_name AS productName, "
+						+ dateKeySql("s.WS02_SYU_SIKI_YY_R", "s.WS02_SYU_SIKI_MM_R", "s.WS02_SYU_SIKI_DD_R") + " AS insuranceStartDate, "
+						+ dateKeySql("s.WS01_ATUKAI_YY_R", "s.WS01_ATUKAI_MM_R", "s.WS01_ATUKAI_DD_R") + " AS accountingDate, "
 						+ "cm.pattern AS pattern "
 						+ "FROM securities s "
 						+ "LEFT JOIN chohyo_master cm ON s.WS00_KEIYAKU_SYURUI = cm.chohyo_code "
@@ -110,14 +112,21 @@ public class JdbcSecurityRepository implements SecurityRepository {
 
 		Integer normalizedStartDate = parseYmd(startDate);
 		if (normalizedStartDate != null) {
-			sql.append(" AND cm.start_date <= ? AND cm.end_date >= ?");
-			parameters.add(normalizedStartDate);
+			sql.append(" AND ").append(dateKeySql("s.WS02_SYU_SIKI_YY_R", "s.WS02_SYU_SIKI_MM_R", "s.WS02_SYU_SIKI_DD_R")).append(" = ?");
 			parameters.add(normalizedStartDate);
 		}
 
-		// accountingDateFrom / accountingDateTo are accepted for the upcoming contract-table date filter.
-		normalize(accountingDateFrom);
-		normalize(accountingDateTo);
+		Integer normalizedAccountingDateFrom = parseYmd(accountingDateFrom);
+		if (normalizedAccountingDateFrom != null) {
+			sql.append(" AND ").append(dateKeySql("s.WS01_ATUKAI_YY_R", "s.WS01_ATUKAI_MM_R", "s.WS01_ATUKAI_DD_R")).append(" >= ?");
+			parameters.add(normalizedAccountingDateFrom);
+		}
+
+		Integer normalizedAccountingDateTo = parseYmd(accountingDateTo);
+		if (normalizedAccountingDateTo != null) {
+			sql.append(" AND ").append(dateKeySql("s.WS01_ATUKAI_YY_R", "s.WS01_ATUKAI_MM_R", "s.WS01_ATUKAI_DD_R")).append(" <= ?");
+			parameters.add(normalizedAccountingDateTo);
+		}
 
 		return jdbcTemplate.queryForList(sql.toString(), parameters.toArray());
 	}
@@ -128,6 +137,11 @@ public class JdbcSecurityRepository implements SecurityRepository {
 			return null;
 		}
 		return Integer.valueOf(digits);
+	}
+
+	private static String dateKeySql(String yearColumn, String monthColumn, String dayColumn) {
+		return "(CASE WHEN " + yearColumn + " BETWEEN 0 AND 99 THEN " + yearColumn + " + 2000 ELSE " + yearColumn
+				+ " END * 10000 + " + monthColumn + " * 100 + " + dayColumn + ")";
 	}
 
 	private String normalize(String value) {

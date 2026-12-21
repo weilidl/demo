@@ -46,18 +46,22 @@ function closeValidationDialog() {
   validationMessage.value = ''
 }
 
+function closeSidebar() {
+  isSidebarOpen.value = false
+}
+
 function openSecurityCreation(security) {
   selectedSecurity.value = {
     ...security,
   }
   isSecurityCreationOpen.value = true
-  isSidebarOpen.value = false
+  closeSidebar()
   createMessage.value = ''
 }
 
 function returnToSecuritySearch() {
   isSecurityCreationOpen.value = false
-  isSidebarOpen.value = true
+  closeSidebar()
 }
 
 
@@ -157,12 +161,14 @@ async function searchSecurities() {
   const startDate = startDateInput.value.trim()
   const accountingDateFrom = accountingDateFromInput.value.trim()
   const accountingDateTo = accountingDateToInput.value.trim()
+  const hasAccountingDate = Boolean(accountingDateFrom || accountingDateTo)
 
-  if (!syumoku && !securityNumber && !startDate && !accountingDateFrom && !accountingDateTo) {
+  if (!syumoku && !securityNumber && !startDate && !hasAccountingDate) {
     validationMessage.value = '種目、証券番号、保険始期、計上完了日のいずれか1つ以上を入力してください。'
     return
   }
 
+  closeSidebar()
   isSearching.value = true
   hasSearched.value = true
   searchError.value = ''
@@ -216,6 +222,17 @@ function clearSearch() {
 function displayCodeLabel(field, code) {
   if (code === null || code === undefined || code === '') return code ?? ''
   return securityDisplayLabels.value[field]?.[String(code)] ?? code
+}
+
+function formatDateKey(dateKey) {
+  const digits = String(dateKey ?? '')
+  if (!/^\d{8}$/.test(digits)) return ''
+
+  const month = Number(digits.slice(4, 6))
+  const day = Number(digits.slice(6, 8))
+  if (month < 1 || month > 12 || day < 1 || day > 31) return ''
+
+  return `${digits.slice(0, 4)}/${digits.slice(4, 6)}/${digits.slice(6, 8)}`
 }
 
 function showCreateNotice(security) {
@@ -347,7 +364,7 @@ function logout() {
           aria-label="メニューを閉じる"
           aria-controls="main-sidebar"
           :aria-expanded="isSidebarOpen"
-          @click="isSidebarOpen = false"
+          @click="closeSidebar"
         >
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
         </button>
@@ -540,9 +557,9 @@ function logout() {
                   <th>種目</th>
                   <th>証券番号</th>
                   <th>枝番</th>
-                  <th>保険種類</th>
-                  <th>帳票コード</th>
                   <th>商品名称</th>
+                  <th>保険始期</th>
+                  <th>扱日</th>
                   <th>操作</th>
                 </tr>
               </thead>
@@ -552,9 +569,9 @@ function logout() {
                   <td>{{ security.syumokuName }}</td>
                   <td class="security-number">{{ security.securityNumber }}</td>
                   <td>{{ security.branchNumber }}</td>
-                  <td>{{ displayCodeLabel('hokenType', security.hokenType) }}</td>
-                  <td>{{ security.chohyoCode }}</td>
                   <td>{{ security.productName }}</td>
+                  <td>{{ formatDateKey(security.insuranceStartDate) }}</td>
+                  <td>{{ formatDateKey(security.accountingDate) }}</td>
                   <td><button class="create-button" type="button" @click="openSecurityCreation(security)">作成</button></td>
                 </tr>
               </tbody>

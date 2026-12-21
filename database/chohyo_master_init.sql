@@ -48,8 +48,24 @@ INSERT INTO chohyo_master (
 ('S016', 'A', '自動車（VJ）', '承認書', '自動車保険', 10000101, 99991231),
 ('S017', 'A', '自動車（VJ）', '証券', '自動車保険', 10000101, 99991231),
 ('S018', 'A', '全種目汎用', '証券', '全種目汎用', 10000101, 99991231),
-('S019', 'A', '全種目汎用', '承認書', '全種目汎用', 10000101, 99991231),
-('S020', 'B', '傷害（VN）', '証券', '傷害保険（個人関係）（2014年5月1日以降）', 20140501, 99991231),
+('S019', 'A', '全種目汎用', '承認書', '全種目汎用', 10000101, 99991231)
+
+ON DUPLICATE KEY UPDATE
+    pattern      = VALUES(pattern),
+    syumoku_name = VALUES(syumoku_name),
+    kubun        = VALUES(kubun),
+    product_name = VALUES(product_name),
+    start_date   = VALUES(start_date),
+    end_date     = VALUES(end_date);
+    
+    
+ 
+ 
+ 
+ 
+ 
+ 
+ ('S020', 'B', '傷害（VN）', '証券', '傷害保険（個人関係）（2014年5月1日以降）', 20140501, 99991231),
 ('S021', 'B', '傷害（VN）', '証券', '傷害保険（国内旅行・航空）（2014年5月1日以降）', 20140501, 99991231),
 ('S022', 'B', '傷害（VN）', '証券', '傷害総合保険（建設業団体以外）（2014年5月1日以降）', 20140501, 99991231),
 ('S023', 'B', '労総（VY）', '証券', '211116～労働災害総合保険（2017年2月1日以降）', 20170201, 99991231),
@@ -147,10 +163,3 @@ INSERT INTO chohyo_master (
 ('S115', 'B', '不明', '証券', '会社役員賠償責任保険', 10000101, 99991231),
 ('S116', 'B', '不明', '証券', '海外旅行総合保険（家族明細）', 10000101, 99991231),
 ('S117', 'B', '所得（VS）', '証券', 'GLTD', 10000101, 99991231)
-ON DUPLICATE KEY UPDATE
-    pattern      = VALUES(pattern),
-    syumoku_name = VALUES(syumoku_name),
-    kubun        = VALUES(kubun),
-    product_name = VALUES(product_name),
-    start_date   = VALUES(start_date),
-    end_date     = VALUES(end_date);
