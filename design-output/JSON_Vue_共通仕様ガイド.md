@@ -8,8 +8,6 @@
 
 ```json
 {
-  "schemaVersion": 2,
-  "locale": "ja-JP",
   "typeCode": "种目代码",
   "typeLabelJa": "种目显示名称",
   "titleJa": "编辑页面标题",
@@ -35,8 +33,6 @@
 
 | 属性 | 格式 / 允许值 | Vue 当前处理方式 |
 |---|---|---|
-| `schemaVersion` | 数字 | 保留配置版本信息；当前 Vue 不按版本切换解析逻辑，也不验证版本。 |
-| `locale` | 字符串 | 当前不用于切换语言。 |
 | `typeCode` | 字符串 | 用于选择对应证券 JSON。建议写字符串，即使种目代码全为数字。 |
 | `typeLabelJa` | 字符串 | 显示在证券种目选择列表。 |
 | `titleJa` | 字符串 | 显示在证券编辑页标题。 |
@@ -44,6 +40,8 @@
 | `preview` | 对象 | 配置右侧票面预览。 |
 | `print` | 对象 | 配置打印纸张尺寸及边距。宽高和边距会被读取和检查。 |
 | `behavior` | 对象，可省略 | 将复杂行为映射到证券专属 JS 模块。 |
+
+当前配置不包含 `schemaVersion` 和 `locale`：Vue 不读取它们，因此它们不会影响页面生成。
 
 当前加载器要求 `form.tabs` 和 `preview.fields` 存在，并会检查打印尺寸、已引用的 SVG 资源及已配置的行为方法。它尚未对所有 JSON 属性执行完整 Schema 校验。
 

@@ -10,8 +10,6 @@
 
 | 项目 | 当前值或内容 | Vue 的用途 |
 |---|---|---|
-| `schemaVersion` | 2 | 当前不按版本切换解析规则。 |
-| `locale` | ja-JP | 当前未用于语言切换。 |
 | `typeCode` | 86 | 对应证券种目代码，用于选择 JSON。 |
 | `typeLabelJa` | 費用・利益 | 前端证券种目选项的显示文字。 |
 | `titleJa` | 費用・利益証券 | 编辑页标题。 |
@@ -19,6 +17,8 @@
 | `preview` | 画布、图层、票面字段 | 生成右侧票面预览。 |
 | `print` | {"widthMm": 216, "heightMm": 203, "marginMm": {"top": 0, "right": 0, "bottom": 0, "left": 0}} | 控制打印纸张尺寸和余白。 |
 | `behavior` | 模块、方法映射 | 需要复杂计算或联动时调用该证券的行为 JS。 |
+
+当前配置不包含 `schemaVersion` 和 `locale`，因为 Vue 不读取这两个属性。
 
 ## 3. 左侧表单 form
 

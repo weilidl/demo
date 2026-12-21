@@ -99,7 +99,7 @@ function handleFieldChange({ fieldId, value, previousValue }) {
       if (targetFieldId in formData) formData[targetFieldId] = nextValue
     }
   } catch (error) {
-    console.error(`証券種目 ${config.value?.typeCode} の処理 ${methodName} に失敗しました。`, error)
+    console.error(`帳票 ${config.value?.chohyoCode || ''} の処理 ${methodName} に失敗しました。`, error)
   }
 }
 
@@ -116,11 +116,11 @@ function loadConfiguredBehavior(loaded) {
 
 onMounted(async () => {
   try {
-    const typeCode = String(props.security.typeCode || '')
-    if (!typeCode) throw new Error('証券種目コードを取得できません。')
-    const configPath = `../config/securities/${typeCode}.json`
+    const chohyoCode = String(props.security.chohyoCode || '').trim()
+    if (!chohyoCode) throw new Error('帳票コードを取得できません。')
+    const configPath = `../config/securities/${chohyoCode}.json`
     const securityConfig = configModules[configPath]
-    if (!securityConfig) throw new Error(`種目コード ${typeCode} の画面設定がありません。`)
+    if (!securityConfig) throw new Error(`帳票コード ${chohyoCode} の画面設定がありません。`)
     const loaded = cloneJson(securityConfig)
     if (!loaded?.form?.tabs || !loaded?.preview?.fields) throw new Error('画面設定の形式が正しくありません。')
     updatePrintStyles(loaded.print)
@@ -186,7 +186,7 @@ function printDocument() { window.print() }
     <div v-else-if="loadError" class="editor-message editor-error" role="alert">
       <strong>画面を表示できません</strong>
       <span>{{ loadError }}</span>
-      <span>種目コードに対応する画面設定と票面 SVG が必要です。</span>
+      <span>帳票コードに対応する画面設定と票面 SVG が必要です。</span>
       <button type="button" class="editor-secondary" @click="emit('back')">検索結果へ戻る</button>
     </div>
 

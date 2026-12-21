@@ -2,8 +2,6 @@
 import { onMounted, ref } from 'vue'
 import SecurityEditorPage from './views/SecurityEditorPage.vue'
 
-const securityConfigModules = import.meta.glob('./config/securities/*.json', { eager: true, import: 'default' })
-
 const username = ref('')
 const password = ref('')
 const errorMessage = ref('')
@@ -14,13 +12,22 @@ const isSidebarOpen = ref(true)
 const isSecurityCreationOpen = ref(false)
 const selectedSecurity = ref(null)
 const selectedType = ref('')
+const selectedProduct = ref('')
+const selectedKubun = ref('')
 const securityNumberInput = ref('')
 const branchNumberInput = ref('')
+const startDateInput = ref('')
+const accountingDateFromInput = ref('')
+const accountingDateToInput = ref('')
 const selectedCreationDocumentType = ref('')
 const createMessage = ref('')
 const securityTypes = ref([])
+const productOptions = ref([])
+const kubunOptions = ref([])
 const securityDisplayLabels = ref({})
 const isLoadingSecurityTypes = ref(true)
+const isLoadingProducts = ref(false)
+const isLoadingKubuns = ref(false)
 const securityTypesError = ref('')
 const securityResults = ref([])
 const hasSearched = ref(false)
@@ -42,7 +49,6 @@ function closeValidationDialog() {
 function openSecurityCreation(security) {
   selectedSecurity.value = {
     ...security,
-    typeLabel: displaySecurityTypeLabel(security.typeCode),
   }
   isSecurityCreationOpen.value = true
   isSidebarOpen.value = false
@@ -57,11 +63,13 @@ function returnToSecuritySearch() {
 
 onMounted(async () => {
   try {
-    securityTypes.value = Object.values(securityConfigModules)
-      .filter((config) => config && String(config.typeCode || '').trim() && String(config.typeLabelJa || config.titleJa || '').trim())
-      .map((config) => ({ code: String(config.typeCode).trim(), label: String(config.typeLabelJa || config.titleJa).trim() }))
-      .sort((left, right) => left.code.localeCompare(right.code, undefined, { numeric: true }))
-    if (securityTypes.value.length === 0) throw new Error('種目設定がありません。')
+    const response = await fetch('/api/securities/syumoku-options')
+    if (!response.ok) throw new Error('種目一覧を取得できませんでした。')
+    const data = await response.json()
+    if (!Array.isArray(data) || data.length === 0) throw new Error('種目設定がありません。')
+    securityTypes.value = data
+      .map((name) => String(name || '').trim())
+      .filter(Boolean)
   } catch {
     securityTypesError.value = '種目一覧を読み込めませんでした。'
   }
@@ -73,7 +81,6 @@ onMounted(async () => {
     securityDisplayLabels.value = {
       sinkiIdoKubun: data.sinkiIdoKubun || {},
       hokenType: data.hokenType || {},
-      contractType: data.contractType || {},
     }
   } catch {
     securityDisplayLabels.value = {}
@@ -82,15 +89,77 @@ onMounted(async () => {
   }
 })
 
+async function handleSyumokuChange() {
+  selectedProduct.value = ''
+  productOptions.value = []
+  selectedKubun.value = ''
+  kubunOptions.value = []
+
+  const syumoku = selectedType.value.trim()
+  if (!syumoku) return
+
+  isLoadingProducts.value = true
+  try {
+    const params = new URLSearchParams({ syumokuName: syumoku })
+    const response = await fetch(`/api/securities/product-options?${params.toString()}`)
+    if (!response.ok) throw new Error('商品一覧を取得できませんでした。')
+    const data = await response.json()
+    if (selectedType.value.trim() !== syumoku) return
+    productOptions.value = Array.isArray(data)
+      ? data.map((name) => String(name || '').trim()).filter(Boolean)
+      : []
+  } catch {
+    if (selectedType.value.trim() === syumoku) {
+      productOptions.value = []
+    }
+  } finally {
+    if (selectedType.value.trim() === syumoku) {
+      isLoadingProducts.value = false
+    }
+  }
+}
+
+async function handleProductChange() {
+  selectedKubun.value = ''
+  kubunOptions.value = []
+
+  const syumoku = selectedType.value.trim()
+  const product = selectedProduct.value.trim()
+  if (!syumoku || !product) return
+
+  isLoadingKubuns.value = true
+  try {
+    const params = new URLSearchParams({ syumokuName: syumoku, productName: product })
+    const response = await fetch(`/api/securities/kubun-options?${params.toString()}`)
+    if (!response.ok) throw new Error('区分一覧を取得できませんでした。')
+    const data = await response.json()
+    if (selectedType.value.trim() !== syumoku || selectedProduct.value.trim() !== product) return
+    kubunOptions.value = Array.isArray(data)
+      ? data.map((name) => String(name || '').trim()).filter(Boolean)
+      : []
+  } catch {
+    if (selectedType.value.trim() === syumoku && selectedProduct.value.trim() === product) {
+      kubunOptions.value = []
+    }
+  } finally {
+    if (selectedType.value.trim() === syumoku && selectedProduct.value.trim() === product) {
+      isLoadingKubuns.value = false
+    }
+  }
+}
+
 async function searchSecurities() {
+  const syumoku = selectedType.value.trim()
+  const product = selectedProduct.value.trim()
+  const kubun = selectedKubun.value.trim()
   const securityNumber = securityNumberInput.value.trim()
   const branchNumber = branchNumberInput.value.trim()
-  const missingInputs = []
-  if (!selectedType.value) missingInputs.push('種目')
-  if (!securityNumber) missingInputs.push('証券番号')
+  const startDate = startDateInput.value.trim()
+  const accountingDateFrom = accountingDateFromInput.value.trim()
+  const accountingDateTo = accountingDateToInput.value.trim()
 
-  if (missingInputs.length > 0) {
-    validationMessage.value = `${missingInputs.join('と')}を入力してください。`
+  if (!syumoku && !securityNumber && !startDate && !accountingDateFrom && !accountingDateTo) {
+    validationMessage.value = '種目、証券番号、保険始期、計上完了日のいずれか1つ以上を入力してください。'
     return
   }
 
@@ -101,10 +170,15 @@ async function searchSecurities() {
   createMessage.value = ''
 
   const params = new URLSearchParams()
-  params.set('securityNumber', securityNumber)
-  if (selectedType.value) params.set('typeCode', selectedType.value)
-
+  if (syumoku) params.set('syumokuName', syumoku)
+  if (product) params.set('productName', product)
+  if (kubun) params.set('kubun', kubun)
+  if (securityNumber) params.set('securityNumber', securityNumber)
   if (branchNumber) params.set('branchNumber', branchNumber)
+  if (startDate) params.set('startDate', startDate)
+  if (accountingDateFrom) params.set('accountingDateFrom', accountingDateFrom)
+  if (accountingDateTo) params.set('accountingDateTo', accountingDateTo)
+
   try {
     const response = await fetch(`/api/securities/search?${params.toString()}`)
     if (!response.ok) throw new Error('証券情報を検索できませんでした。')
@@ -121,8 +195,17 @@ async function searchSecurities() {
 
 function clearSearch() {
   selectedType.value = ''
+  selectedProduct.value = ''
+  selectedKubun.value = ''
+  productOptions.value = []
+  kubunOptions.value = []
+  isLoadingProducts.value = false
+  isLoadingKubuns.value = false
   securityNumberInput.value = ''
   branchNumberInput.value = ''
+  startDateInput.value = ''
+  accountingDateFromInput.value = ''
+  accountingDateToInput.value = ''
   selectedCreationDocumentType.value = ''
   securityResults.value = []
   hasSearched.value = false
@@ -133,11 +216,6 @@ function clearSearch() {
 function displayCodeLabel(field, code) {
   if (code === null || code === undefined || code === '') return code ?? ''
   return securityDisplayLabels.value[field]?.[String(code)] ?? code
-}
-
-function displaySecurityTypeLabel(code) {
-  if (code === null || code === undefined || code === '') return code ?? ''
-  return securityTypes.value.find((type) => type.code === String(code))?.label ?? code
 }
 
 function showCreateNotice(security) {
@@ -316,36 +394,97 @@ function logout() {
         </div>
 
         <form class="search-card surface-card" @submit.prevent="searchSecurities">
-          <h2>検索条件</h2>
           <div class="search-fields">
-            <div class="field-group">
-              <label for="security-type">種目：</label>
-              <select id="security-type" v-model="selectedType">
-                <option value="">{{ isLoadingSecurityTypes ? '読み込み中…' : 'ーー種目ーー' }}</option>
-                <option v-for="type in securityTypes" :key="type.code" :value="type.code">{{ type.label }}</option>
-              </select>
-              <span v-if="securityTypesError" class="field-error" role="alert">{{ securityTypesError }}</span>
+            <div class="search-row search-row-top">
+              <div class="field-group syumoku-field">
+                <label for="security-type">種目：</label>
+                <select id="security-type" v-model="selectedType" @change="handleSyumokuChange">
+                  <option value="">{{ isLoadingSecurityTypes ? '読み込み中…' : 'ーー種目ーー' }}</option>
+                  <option v-for="syumoku in securityTypes" :key="syumoku" :value="syumoku">{{ syumoku }}</option>
+                </select>
+                <span v-if="securityTypesError" class="field-error" role="alert">{{ securityTypesError }}</span>
+              </div>
+              <div class="field-group product-field">
+                <label for="security-product">商品：</label>
+                <select
+                  id="security-product"
+                  v-model="selectedProduct"
+                  :disabled="!selectedType || isLoadingProducts"
+                  @change="handleProductChange"
+                >
+                  <option value="">{{ !selectedType ? '先に種目を選択' : (isLoadingProducts ? '読み込み中…' : 'ーー商品ーー') }}</option>
+                  <option v-for="product in productOptions" :key="product" :value="product">{{ product }}</option>
+                </select>
+              </div>
+              <div class="field-group kubun-field">
+                <label for="security-kubun">区分：</label>
+                <select
+                  id="security-kubun"
+                  v-model="selectedKubun"
+                  :disabled="!selectedProduct || isLoadingKubuns"
+                >
+                  <option value="">{{ !selectedProduct ? '先に商品を選択' : (isLoadingKubuns ? '読み込み中…' : 'ーー区分ーー') }}</option>
+                  <option v-for="kubun in kubunOptions" :key="kubun" :value="kubun">{{ kubun }}</option>
+                </select>
+              </div>
             </div>
-            <div class="field-group number-field">
-              <label for="security-number">証券番号：</label>
-              <input
-                id="security-number"
-                v-model="securityNumberInput"
-                type="search"
-                maxlength="15"
-                placeholder="例：AB123456789"
-              />
-            </div>
-            <div class="field-group branch-number-field">
-              <label for="branch-number">枝番：</label>
-              <input
-                id="branch-number"
-                v-model="branchNumberInput"
-                type="text"
-                maxlength="3"
-                inputmode="numeric"
-                placeholder="任意"
-              />
+            <div class="search-row search-row-bottom">
+              <div class="field-group number-field">
+                <label for="security-number">証券番号：</label>
+                <input
+                  id="security-number"
+                  v-model="securityNumberInput"
+                  type="search"
+                  maxlength="15"
+                  placeholder="例：AB123456789"
+                />
+              </div>
+              <div class="field-group branch-number-field">
+                <label for="branch-number">枝番：</label>
+                <input
+                  id="branch-number"
+                  v-model="branchNumberInput"
+                  type="text"
+                  maxlength="3"
+                  inputmode="numeric"
+                  placeholder="任意"
+                />
+              </div>
+              <div class="field-group start-date-field">
+                <label for="security-start-date">保険始期：</label>
+                <input
+                  id="security-start-date"
+                  v-model="startDateInput"
+                  type="text"
+                  maxlength="10"
+                  inputmode="numeric"
+                  placeholder="例：20261214"
+                />
+              </div>
+              <div class="field-group accounting-date-field">
+                <label for="accounting-date-from">計上完了日：</label>
+                <div class="date-range-inputs">
+                  <input
+                    id="accounting-date-from"
+                    v-model="accountingDateFromInput"
+                    type="text"
+                    maxlength="10"
+                    inputmode="numeric"
+                    placeholder="開始日"
+                    aria-label="計上完了日（開始）"
+                  />
+                  <span class="range-tilde" aria-hidden="true">～</span>
+                  <input
+                    id="accounting-date-to"
+                    v-model="accountingDateToInput"
+                    type="text"
+                    maxlength="10"
+                    inputmode="numeric"
+                    placeholder="終了日"
+                    aria-label="計上完了日（終了）"
+                  />
+                </div>
+              </div>
             </div>
           </div>
           <div class="search-actions">
@@ -381,9 +520,13 @@ function logout() {
                 <option value="承認書">承認書</option>
               </select>
               <p class="create-search-criteria">
-                <span>種目： <strong>{{ displaySecurityTypeLabel(selectedType) }}</strong></span>
-                <span>証券番号： <strong>{{ securityNumberInput.trim() }}</strong></span>
-                <span>枝番： <strong>{{ branchNumberInput.trim() }}</strong></span>
+                <span v-if="selectedType">種目： <strong>{{ selectedType }}</strong></span>
+                <span v-if="selectedProduct">商品： <strong>{{ selectedProduct }}</strong></span>
+                <span v-if="selectedKubun">区分： <strong>{{ selectedKubun }}</strong></span>
+                <span v-if="securityNumberInput.trim()">証券番号： <strong>{{ securityNumberInput.trim() }}</strong></span>
+                <span v-if="branchNumberInput.trim()">枝番： <strong>{{ branchNumberInput.trim() }}</strong></span>
+                <span v-if="startDateInput.trim()">保険始期： <strong>{{ startDateInput.trim() }}</strong></span>
+                <span v-if="accountingDateFromInput.trim() || accountingDateToInput.trim()">計上完了日： <strong>{{ accountingDateFromInput.trim() }} ～ {{ accountingDateToInput.trim() }}</strong></span>
               </p>
             </div>
             <button class="create-button new-create-button" type="button" @click="showCreateNotice()">新規作成</button>
@@ -398,18 +541,20 @@ function logout() {
                   <th>証券番号</th>
                   <th>枝番</th>
                   <th>保険種類</th>
-                  <th>契約種類</th>
+                  <th>帳票コード</th>
+                  <th>商品名称</th>
                   <th>操作</th>
                 </tr>
               </thead>
               <tbody>
                 <tr v-for="security in securityResults" :key="security.id">
-                  <td>{{ displayCodeLabel('sinkiIdoKubun', security.sinkiIdoKubun) }}</td>
-                  <td>{{ displaySecurityTypeLabel(security.typeCode) }}</td>
+                  <td>{{ security.kubun || displayCodeLabel('sinkiIdoKubun', security.sinkiIdoKubun) }}</td>
+                  <td>{{ security.syumokuName }}</td>
                   <td class="security-number">{{ security.securityNumber }}</td>
                   <td>{{ security.branchNumber }}</td>
                   <td>{{ displayCodeLabel('hokenType', security.hokenType) }}</td>
-                  <td>{{ displayCodeLabel('contractType', security.contractType) }}</td>
+                  <td>{{ security.chohyoCode }}</td>
+                  <td>{{ security.productName }}</td>
                   <td><button class="create-button" type="button" @click="openSecurityCreation(security)">作成</button></td>
                 </tr>
               </tbody>

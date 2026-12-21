@@ -1,8 +1,5 @@
 {
-  "schemaVersion": 2,
-  "locale": "ja-JP",
-  "typeCode": "86",
-  "typeLabelJa": "費用・利益",
+  "chohyoCode": "S007",
   "titleJa": "費用・利益証券",
   "form": {
     "tabs": [
@@ -741,7 +738,7 @@
       {
         "type": "svg",
         "role": "layout",
-        "src": "/policy-layouts/86/layout_86.svg",
+        "src": "/policy-layouts/S007/layout_S007.svg",
         "print": true
       }
     ],
@@ -1577,7 +1574,7 @@
     }
   },
   "behavior": {
-    "module": "86",
+    "module": "S007",
     "onFieldChange": {
       "purposeAttachmentYesFlg": "onPurposeAttachmentChange",
       "installmentLargeFlg": "composeClausePrint",
