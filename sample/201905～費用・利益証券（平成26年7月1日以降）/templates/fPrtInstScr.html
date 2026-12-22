@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title id="page-title">新PC証券システム - 印刷指示画面</title>
+  <link href="../../static/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../../static/css/layout-common.css" rel="stylesheet">
+  <link href="../../static/css/access-form.css" rel="stylesheet">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-header">新PC証券システム</div>
+    <div class="menu-group">
+      <div class="group-title" style="display: flex; align-items: center; gap: 8px; padding: 10px 10px 6px 16px;">
+        <span style="white-space: nowrap; flex-shrink: 0;">帳票選択</span>
+        <div style="position: relative; flex: 1; min-width: 0; display: flex; align-items: center;">
+          <input type="text" id="sidebarMenuSearchInput" placeholder="絞り込み..." autocomplete="off" style="width: 100%; height: 28px; padding: 0 24px 0 8px; font-size: 12.5px; font-weight: normal; color: #1e293b; background-color: #ffffff; border: 1px solid #126fdf; border-radius: 4px; outline: none; box-sizing: border-box;" />
+          <button type="button" id="sidebarMenuClearBtn" title="検索条件をクリア" style="position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; padding: 0; border: none; background: transparent; color: #64748b; font-size: 14px; line-height: 1; cursor: pointer; display: none; align-items: center; justify-content: center;">×</button>
+        </div>
+      </div>
+      <button class="accordion-toggle fav-toggle open" onclick="toggleMenu(this)">
+        <span>⭐ お気に入り</span><span class="arrow">⋮</span>
+      </button>
+      <ul class="submenu open" id="favList"></ul>
+      <div id="dynamicBusinessMenu"></div>
+    </div>
+    <div class="menu-group">
+      <div class="group-title">システムメンテナンス</div>
+      <button class="accordion-toggle" onclick="toggleMenu(this)">
+        <span>設定・管理</span><span class="arrow">⋮</span>
+      </button>
+      <ul class="submenu">
+        <li><a class="nav-item" onclick="navigateAdminFromSidebar('user-management', 'ユーザー管理')"><span>ユーザー管理</span></a></li>
+        <li><a class="nav-item" onclick="navigateAdminFromSidebar('master-maintenance', 'マスタ保守')"><span>マスタ保守</span></a></li>
+      </ul>
+    </div>
+  </aside>
+  <div id="contextMenu">
+    <button id="btnFavToggle" onclick="handleFavToggle()"></button>
+  </div>
+  <div class="main-wrapper" id="main-split-wrapper">
+    <div class="main-content-panel">
+      <header class="main-header">
+        <h2 id="mainHeaderTitle">印刷指示画面</h2>
+        <div class="dropdown">
+          <button class="user-menu-btn dropdown-toggle" type="button" id="userMenuButton" data-bs-toggle="dropdown" aria-expanded="false">👤 損保 太郎 さん</button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item logout-link" href="#" onclick="handleLogout(event)">🚪 ログアウト</a></li>
+          </ul>
+        </div>
+      </header>
+      <div class="input-pane" id="input-pane" style="background-color: #f0f0f0;">
+        <div class="access-form-wrapper" id="input-scale-wrapper" style="position: relative;">
+          <form id="fPrtInstScrForm" class="h-100">
+            
+            <div style=" position: sticky; top: 0; z-index: 100; width: 100%; height: 83px; background-color: #dddec0;">
+              
+              <div class="access-absolute-item" style="position: absolute; left: 300px; top: 7px; width: 454px; height: 44px; z-index: 28; display: block;  line-height: 1.1; justify-content: center; text-align: center; background-color: #ffffff; color: #800040; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 28pt; font-weight: 700; white-space: nowrap; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル218" style="display: block; align-items: center; justify-content: center; text-align: center; white-space: nowrap; overflow: hidden; "><span>費用・利益証券 印刷指示</span></label>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 77px; top: 60px; width: 80px; height: 19px; z-index: 29; display: block;  line-height: 1.1; justify-content: center; text-align: center; background-color: #800040; color: #ffffff; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 12pt; font-weight: 700; white-space: nowrap; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル219" style="display: block; align-items: center; justify-content: center; text-align: center; white-space: nowrap; overflow: hidden; "><span>印刷指示</span></label>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 163px; top: 60px; width: 171px; height: 19px; z-index: 30; display: block;  line-height: 1.1; justify-content: center; text-align: center; background-color: #004080; color: #ffffff; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 12pt; font-weight: 700; white-space: nowrap; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル220" style="display: block; align-items: center; justify-content: center; text-align: center; white-space: nowrap; overflow: hidden; "><span>証券番号</span></label>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 337px; top: 60px; width: 378px; height: 19px; z-index: 31; display: block;  line-height: 1.1; justify-content: center; text-align: center; background-color: #004080; color: #ffffff; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 12pt; font-weight: 700; white-space: nowrap; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル221" style="display: block; align-items: center; justify-content: center; text-align: center; white-space: nowrap; overflow: hidden; "><span>氏名　／　営業店</span></label>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 874px; top: 15px; width: 114px; height: 34px; z-index: 32; line-height: 1.1; text-align: left; background-color: #f0f0f0; color: #800040; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 16pt; font-weight: 700; word-break: break-all; ">
+                <button type="button" class="access-btn shadow-sm" id="cmd222" data-original-name="コマンド222" tabindex="1">印刷確認</button>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 999px; top: 15px; width: 167px; height: 34px; z-index: 33; line-height: 1.1; text-align: left; background-color: #f0f0f0; color: #004080; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 15pt; font-weight: 700; word-break: break-all; ">
+                <button type="button" class="access-btn shadow-sm" id="cmd223" data-original-name="コマンド223" tabindex="2">メニューに戻る</button>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 721px; top: 60px; width: 159px; height: 19px; z-index: 34; display: block;  line-height: 1.1; justify-content: center; text-align: center; background-color: #004080; color: #ffffff; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 12pt; font-weight: 700; white-space: nowrap; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル229" style="display: block; align-items: center; justify-content: center; text-align: center; white-space: nowrap; overflow: hidden; "><span>作成日／送付区分</span></label>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 78px; top: 34px; width: 108px; height: 23px; z-index: 35; line-height: 1.1; text-align: left; background-color: #f0f0f0; color: #800040; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 10pt; font-weight: 700; word-break: break-all; ">
+                <button type="button" class="access-btn shadow-sm" id="cmd231" data-original-name="コマンド231" tabindex="3">フラグリセット</button>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 886px; top: 60px; width: 303px; height: 19px; z-index: 36; display: block;  line-height: 1.1; justify-content: center; text-align: center; background-color: #004080; color: #ffffff; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 12pt; font-weight: 700; white-space: nowrap; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル232" style="display: block; align-items: center; justify-content: center; text-align: center; white-space: nowrap; overflow: hidden; "><span>フリー欄</span></label>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 78px; top: 4px; width: 118px; height: 28px; z-index: 37; line-height: 1.1; text-align: left; background-color: #f0f0f0; color: #8000ff; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 12pt; font-weight: 700; word-break: break-all; ">
+                <button type="button" class="access-btn shadow-sm" id="cmd567" data-original-name="コマンド567">証券番号検索</button>
+              </div>
+            </div>
+            
+            <div th:each="row, stat : ${detailList}" th:data-row-index="${stat.index}" th:styleappend="${stat.first} ? 'border-top: 1px solid #000000;' : ''" style=" position: relative; width: 100%; height: 46px; background-color: #dddec0; border-bottom: 1px solid #000000;">
+              
+              <div class="access-absolute-item" style="position: absolute; left: 886px; top: 3px; width: 303px; height: 19px; z-index: 39; line-height: 1.1; text-align: left; background-color: #ffffff; color: #333333; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 14pt; font-weight: 700; word-break: break-all; ">
+                <input type="text" class="access-input" th:id="'freeCol_' + ${stat.index}" data-original-name="フリー欄" control-source="freeCol" th:name="'detailList[' + ${stat.index} + '].freeCol'" th:value="${row.freeCol}" style="border: none; background-color: #ffffff;"  tabindex="4" readonly />
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 721px; top: 24px; width: 159px; height: 19px; z-index: 40; line-height: 1.1; text-align: left; background-color: #ffffff; color: #0000ff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; word-break: break-all; ">
+                <input type="text" class="access-input" th:id="'sendTo_' + ${stat.index}" data-original-name="送付先" control-source="sendTo" th:name="'detailList[' + ${stat.index} + '].sendTo'" th:value="${row.sendTo}" style="border: none; background-color: #ffffff;"  tabindex="6" disabled readonly />
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 337px; top: 24px; width: 378px; height: 19px; z-index: 41; line-height: 1.1; text-align: left; background-color: #ffffff; color: #0000ff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; word-break: break-all; ">
+                <input type="text" class="access-input" th:id="'brOffNm_' + ${stat.index}" data-original-name="営業店名" control-source="brOffNm" th:name="'detailList[' + ${stat.index} + '].brOffNm'" th:value="${row.brOffNm}" style="border: none; background-color: #ffffff;"  tabindex="5" disabled readonly />
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 721px; top: 3px; width: 159px; height: 19px; z-index: 42; line-height: 1.1; text-align: center; background-color: #ffffff; color: #333333; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; word-break: break-all; ">
+                <div th:id="'polCreaDate_' + ${stat.index}" data-original-name="証券作成日" class="access-input m-0 w-100 h-100" style="border: none; background-color: #ffffff; display: block; align-items: center; justify-content: center; text-align: center; overflow: hidden; "></div>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 337px; top: 3px; width: 378px; height: 19px; z-index: 43; line-height: 1.1; text-align: left; background-color: #ffffff; color: #333333; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; word-break: break-all; ">
+                <input type="text" class="access-input" th:id="'nm_' + ${stat.index}" data-original-name="氏名" control-source="nm" th:name="'detailList[' + ${stat.index} + '].nm'" th:value="${row.nm}" style="border: none; background-color: #ffffff;"  tabindex="2" disabled readonly />
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 75px; top: 22px; width: 88px; height: 24px; z-index: 44; line-height: 1.1; text-align: center; background-color: transparent; color: #ff0000; font-family: 'HG創英角ﾎﾟｯﾌﾟ体', sans-serif; font-size: 12pt; font-weight: 700; word-break: break-all; ">
+                <div th:id="'txt246_' + ${stat.index}" data-original-name="テキスト246" class="access-input m-0 w-100 h-100" style="border: none; background-color: transparent; display: block; align-items: center; justify-content: center; text-align: center; overflow: hidden; "></div>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 337px; top: 3px; width: 378px; height: 19px; z-index: 45; line-height: 1.1; text-align: left; background-color: transparent; color: #ff0000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; word-break: break-all; ">
+                <div th:id="'txt245_' + ${stat.index}" data-original-name="テキスト245" class="access-input m-0 w-100 h-100" style="border: none; background-color: transparent; display: block; align-items: center; justify-content: flex-start; text-align: left; overflow: hidden; "></div>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 337px; top: 24px; width: 378px; height: 19px; z-index: 46; line-height: 1.1; text-align: left; background-color: transparent; color: #ff0000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; word-break: break-all; ">
+                <div th:id="'txt244_' + ${stat.index}" data-original-name="テキスト244" class="access-input m-0 w-100 h-100" style="border: none; background-color: transparent; display: block; align-items: center; justify-content: flex-start; text-align: left; overflow: hidden; "></div>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 721px; top: 24px; width: 159px; height: 19px; z-index: 47; line-height: 1.1; text-align: left; background-color: transparent; color: #ff0000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; word-break: break-all; ">
+                <div th:id="'txt241_' + ${stat.index}" data-original-name="テキスト241" class="access-input m-0 w-100 h-100" style="border: none; background-color: transparent; display: block; align-items: center; justify-content: flex-start; text-align: left; overflow: hidden; "></div>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 886px; top: 24px; width: 303px; height: 19px; z-index: 48; line-height: 1.1; text-align: center; background-color: transparent; color: #ff0000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; word-break: break-all; ">
+                <div th:id="'txt242_' + ${stat.index}" data-original-name="テキスト242" class="access-input m-0 w-100 h-100" style="border: none; background-color: transparent; display: block; align-items: center; justify-content: center; text-align: center; overflow: hidden; "></div>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 113px; top: 6px; width: 16px; height: 16px; z-index: 49;">
+                <input class="access-check" type="checkbox" th:id="'prtFLG_' + ${stat.index}" data-original-name="印刷FLG" control-source="prtFLG" th:name="'detailList[' + ${stat.index} + '].prtFLG'" th:checked="${row.prtFLG}" data-bs-toggle="tooltip" data-bs-trigger="hover focus" data-bs-html="true" data-bs-placement="top" data-bs-title="印刷する場合にクリックして「レ点」をつけてください。" style="position: absolute; left: 0px; top: 0px; width: 13px; height: 13px; margin: 0; cursor: pointer;">
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 163px; top: 3px; width: 171px; height: 19px; z-index: 50; line-height: 1.1; text-align: left; background-color: #ffffff; color: #333333; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 14pt; font-weight: 700; word-break: break-all; ">
+                <input type="text" class="access-input" th:id="'polNum_' + ${stat.index}" data-original-name="証券番号" control-source="polNum" th:name="'detailList[' + ${stat.index} + '].polNum'" th:value="${row.polNum}" style="border: none; background-color: #ffffff;"  tabindex="1" readonly />
+              </div>
+            </div>
+            
+            <div style=" position: relative; width: 100%; background-color: #f0f0f0;">
+            </div>
+            <input type="hidden" data-original-name="creaDateM" control-source="creaDateM" id="creaDateM" th:field="*{creaDateM}" />
+            <input type="hidden" data-original-name="creaDateY" control-source="creaDateY" id="creaDateY" th:field="*{creaDateY}" />
+            <input type="hidden" data-original-name="salesOffNmOld" control-source="salesOffNmOld" id="salesOffNmOld" th:field="*{salesOffNmOld}" />
+            <input type="hidden" data-original-name="brOffOldFLG" control-source="brOffOldFLG" id="brOffOldFLG" th:field="*{brOffOldFLG}" />
+            <input type="hidden" data-original-name="creaDateEra" control-source="creaDateEra" id="creaDateEra" th:field="*{creaDateEra}" />
+            <input type="hidden" data-original-name="salesOffNmNew" control-source="salesOffNmNew" id="salesOffNmNew" th:field="*{salesOffNmNew}" />
+            <input type="hidden" data-original-name="creaDateD" control-source="creaDateD" id="creaDateD" th:field="*{creaDateD}" />
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../static/js/fPrtInstScr.js"></script>
+  <script src="../static/js/access-macro.js"></script>
+  <script src="../static/js/master-table.js"></script>
+  <script src="../static/js/testdata.js"></script>
+  <script src="../../static/js/bootstrap.bundle.min.js"></script>
+  <script src="../../static/js/access-common.js"></script>
+  <script src="../../static/js/layout-common.js"></script>
+  <script>
+    // ★画面固有のピンポイント連動依存マップ（計算式評価のみ）
+    const dependencies = {
+        'creaDateEra': ['polCreaDate'],
+        'creaDateY': ['polCreaDate'],
+        'creaDateM': ['polCreaDate'],
+        'creaDateD': ['polCreaDate'],
+        'nm': ['txt246', 'txt245'],
+        'brOffNm': ['txt246', 'txt244'],
+        'freeCol': ['txt246', 'txt242'],
+        'sendTo': ['txt241'],
+        'brOffOldFLG': ['brOffNm'],
+        'salesOffNmOld': ['brOffNm'],
+        'salesOffNmNew': ['brOffNm'],
+    };
+
+    const formulas = {
+        'polCreaDate': function() { return getValue('creaDateEra') + getValue('creaDateY') + '年' + getValue('creaDateM') + '月' + getValue('creaDateD') + '日'; },
+        'txt246': function() { return IIf(getValue('nm')  === ''  ||  getValue('brOffNm')  === ''  ||  getValue('freeCol')  === '','印刷不可'); },
+        'txt245': function() { return IIf(getValue('nm')  === '','氏名入力もれ！'); },
+        'txt244': function() { return IIf(getValue('brOffNm')  === '','営業店誤り！'); },
+        'txt241': function() { return IIf(getValue('sendTo')  === '','送付区分誤り！'); },
+        'txt242': function() { return IIf(getValue('freeCol')  === '','入力もれ！'); },
+        'brOffNm': function() { return IIf(getValue('brOffOldFLG') === 'true',getValue('salesOffNmOld'),getValue('salesOffNmNew')); },
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title id="page-title">新PC証券システム - 印刷確認画面</title>
+  <link href="../../static/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../../static/css/layout-common.css" rel="stylesheet">
+  <link href="../../static/css/access-form.css" rel="stylesheet">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-header">新PC証券システム</div>
+    <div class="menu-group">
+      <div class="group-title" style="display: flex; align-items: center; gap: 8px; padding: 10px 10px 6px 16px;">
+        <span style="white-space: nowrap; flex-shrink: 0;">帳票選択</span>
+        <div style="position: relative; flex: 1; min-width: 0; display: flex; align-items: center;">
+          <input type="text" id="sidebarMenuSearchInput" placeholder="絞り込み..." autocomplete="off" style="width: 100%; height: 28px; padding: 0 24px 0 8px; font-size: 12.5px; font-weight: normal; color: #1e293b; background-color: #ffffff; border: 1px solid #126fdf; border-radius: 4px; outline: none; box-sizing: border-box;" />
+          <button type="button" id="sidebarMenuClearBtn" title="検索条件をクリア" style="position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; padding: 0; border: none; background: transparent; color: #64748b; font-size: 14px; line-height: 1; cursor: pointer; display: none; align-items: center; justify-content: center;">×</button>
+        </div>
+      </div>
+      <button class="accordion-toggle fav-toggle open" onclick="toggleMenu(this)">
+        <span>⭐ お気に入り</span><span class="arrow">⋮</span>
+      </button>
+      <ul class="submenu open" id="favList"></ul>
+      <div id="dynamicBusinessMenu"></div>
+    </div>
+    <div class="menu-group">
+      <div class="group-title">システムメンテナンス</div>
+      <button class="accordion-toggle" onclick="toggleMenu(this)">
+        <span>設定・管理</span><span class="arrow">⋮</span>
+      </button>
+      <ul class="submenu">
+        <li><a class="nav-item" onclick="navigateAdminFromSidebar('user-management', 'ユーザー管理')"><span>ユーザー管理</span></a></li>
+        <li><a class="nav-item" onclick="navigateAdminFromSidebar('master-maintenance', 'マスタ保守')"><span>マスタ保守</span></a></li>
+      </ul>
+    </div>
+  </aside>
+  <div id="contextMenu">
+    <button id="btnFavToggle" onclick="handleFavToggle()"></button>
+  </div>
+  <div class="main-wrapper" id="main-split-wrapper">
+    <div class="main-content-panel">
+      <header class="main-header">
+        <h2 id="mainHeaderTitle">印刷確認画面</h2>
+        <div class="dropdown">
+          <button class="user-menu-btn dropdown-toggle" type="button" id="userMenuButton" data-bs-toggle="dropdown" aria-expanded="false">👤 損保 太郎 さん</button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item logout-link" href="#" onclick="handleLogout(event)">🚪 ログアウト</a></li>
+          </ul>
+        </div>
+      </header>
+      <div class="input-pane" id="input-pane" style="background-color: #f0f0f0;">
+        <div class="access-form-wrapper" id="input-scale-wrapper" style="position: relative;">
+          <form id="fPrtConfScrForm" class="h-100">
+            
+            <div style=" position: relative; width: 100%; height: 529px; background-color: #c2e4cf;">
+              
+              <div class="access-absolute-item" style="position: absolute; left: 453px; top: 255px; width: 265px; height: 53px; z-index: 16; line-height: 1.1; text-align: left; background-color: #f0f0f0; color: #800040; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 24pt; font-weight: 700; word-break: break-all; ">
+                <button type="button" class="access-btn shadow-sm" id="cmd30" data-original-name="コマンド30" tabindex="3">証券＆控</button>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 756px; top: 379px; width: 189px; height: 53px; z-index: 17; line-height: 1.1; text-align: left; background-color: #f0f0f0; color: #367246; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 24pt; font-weight: 700; word-break: break-all; ">
+                <button type="button" class="access-btn shadow-sm" id="cmd31" data-original-name="コマンド31" tabindex="11">写５部</button>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 567px; top: 7px; width: 265px; height: 57px; z-index: 18; display: block;  line-height: 1.1; justify-content: center; text-align: center; background-color: #800040; color: #ffffff; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 40pt; font-weight: 700; white-space: nowrap; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル32" style="display: block; align-items: center; justify-content: center; text-align: center; white-space: nowrap; overflow: hidden; "><span>印刷確認</span></label>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 529px; top: 69px; width: 341px; height: 40px; z-index: 19; display: block;  line-height: 1.1; justify-content: center; text-align: center; color: #800040; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 20pt; font-weight: 700; white-space: nowrap; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル33" style="display: block; align-items: center; justify-content: center; text-align: center; white-space: nowrap; overflow: hidden; "><span><< 証券：３８０６５０ >></span></label>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 907px; top: 71px; width: 189px; height: 42px; z-index: 20; line-height: 1.1; text-align: left; background-color: #f0f0f0; color: #004080; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 18pt; font-weight: 700; word-break: break-all; ">
+                <button type="button" class="access-btn shadow-sm" id="cmd34" data-original-name="コマンド34">メニューに戻る</button>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 453px; top: 128px; width: 265px; height: 53px; z-index: 21; line-height: 1.1; text-align: left; background-color: #f0f0f0; color: #800040; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 24pt; font-weight: 700; word-break: break-all; ">
+                <button type="button" class="access-btn shadow-sm" id="cmd35" data-original-name="コマンド35" tabindex="1">証券</button>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 453px; top: 442px; width: 265px; height: 53px; z-index: 22; line-height: 1.1; text-align: left; background-color: #f0f0f0; color: #2f3699; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 24pt; font-weight: 700; word-break: break-all; ">
+                <button type="button" class="access-btn shadow-sm" id="cmd36" data-original-name="コマンド36" tabindex="6">控</button>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 756px; top: 192px; width: 189px; height: 53px; z-index: 23; line-height: 1.1; text-align: left; background-color: #f0f0f0; color: #367246; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 24pt; font-weight: 700; word-break: break-all; ">
+                <button type="button" class="access-btn shadow-sm" id="cmd37" data-original-name="コマンド37" tabindex="8">写２部</button>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 756px; top: 255px; width: 189px; height: 53px; z-index: 24; line-height: 1.1; text-align: left; background-color: #f0f0f0; color: #367246; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 24pt; font-weight: 700; word-break: break-all; ">
+                <button type="button" class="access-btn shadow-sm" id="cmd38" data-original-name="コマンド38" tabindex="9">写３部</button>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 756px; top: 317px; width: 189px; height: 53px; z-index: 25; line-height: 1.1; text-align: left; background-color: #f0f0f0; color: #367246; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 24pt; font-weight: 700; word-break: break-all; ">
+                <button type="button" class="access-btn shadow-sm" id="cmd39" data-original-name="コマンド39" tabindex="10">写４部</button>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 756px; top: 442px; width: 189px; height: 53px; z-index: 26; line-height: 1.1; text-align: left; background-color: #f0f0f0; color: #367246; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 24pt; font-weight: 700; word-break: break-all; ">
+                <button type="button" class="access-btn shadow-sm" id="cmd40" data-original-name="コマンド40" tabindex="12">写１０部</button>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 453px; top: 317px; width: 265px; height: 53px; z-index: 27; line-height: 1.1; text-align: left; background-color: #f0f0f0; color: #800040; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 24pt; font-weight: 700; word-break: break-all; ">
+                <button type="button" class="access-btn shadow-sm" id="cmd41" data-original-name="コマンド41" tabindex="4">証券＆控＆写</button>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 756px; top: 128px; width: 189px; height: 53px; z-index: 28; line-height: 1.1; text-align: left; background-color: #f0f0f0; color: #367246; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 24pt; font-weight: 700; word-break: break-all; ">
+                <button type="button" class="access-btn shadow-sm" id="cmd42" data-original-name="コマンド42" tabindex="7">写１部</button>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 453px; top: 379px; width: 265px; height: 53px; z-index: 29; line-height: 1.1; text-align: left; background-color: #f0f0f0; color: #800040; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 24pt; font-weight: 700; word-break: break-all; ">
+                <button type="button" class="access-btn shadow-sm" id="cmd43" data-original-name="コマンド43" tabindex="5">証券＆控＆写２</button>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 453px; top: 192px; width: 265px; height: 53px; z-index: 30; line-height: 1.1; text-align: left; background-color: #f0f0f0; color: #800040; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 24pt; font-weight: 700; word-break: break-all; ">
+                <button type="button" class="access-btn shadow-sm" id="cmd44" data-original-name="コマンド44" tabindex="2">証券＆写</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../static/js/fPrtConfScr.js"></script>
+  <script src="../static/js/access-macro.js"></script>
+  <script src="../static/js/master-table.js"></script>
+  <script src="../static/js/testdata.js"></script>
+  <script src="../../static/js/bootstrap.bundle.min.js"></script>
+  <script src="../../static/js/access-common.js"></script>
+  <script src="../../static/js/layout-common.js"></script>
+  <script>
+    // ★画面固有のピンポイント連動依存マップ（計算式評価のみ）
+    const dependencies = {
+    };
+
+    const formulas = {
+    };
+  </script>
+</body>
+</html>

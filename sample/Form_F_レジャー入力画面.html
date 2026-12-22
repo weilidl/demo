@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title id="page-title">入力画面</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #bdd7e9;
+      font-family: "MS Gothic", "ＭＳ ゴシック", "MS UI Gothic", sans-serif;
+      overflow-x: auto;
+      overflow-y: auto;
+    }
+    .access-form-canvas {
+      position: relative;
+      width: 100%;
+      min-width: 1280px;
+      margin: 0;
+      padding: 0;
+    }
+    /* GDI Style Tabs */
+    .nav-tabs {
+      border-bottom: 1px solid #7f9db9 !important;
+      background-color: #e0e0e0;
+      padding-left: 2px !important;
+      margin: 0 !important;
+      list-style: none;
+      display: flex;
+    }
+    .nav-tabs .nav-item {
+      margin-bottom: -1px;
+    }
+    .nav-tabs .nav-link {
+      border: 1px solid #7f9db9 !important;
+      border-bottom: none !important;
+      border-radius: 0 !important;
+      padding: 2px 10px !important;
+      font-size: 12px !important;
+      font-weight: bold !important;
+      color: #000000 !important;
+      background-color: #e0e0e0 !important;
+      margin-right: 1px;
+      cursor: pointer;
+    }
+    .nav-tabs .nav-link.active {
+      background-color: #bdd7e9 !important;
+      border-bottom: 1px solid #bdd7e9 !important; /* blends into canvas */
+      color: #000000 !important;
+    }
+    
+    /* GDI Style Buttons */
+    .access-btn {
+      border: 1px solid #7f9db9 !important;
+      background-color: #e0e0e0;
+      color: #000000;
+      border-radius: 0px !important;
+      cursor: pointer;
+      box-shadow: none !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      padding: 0 4px;
+    }
+    .access-btn:hover {
+      background-color: #d8d8d8 !important;
+    }
+    .access-btn:active {
+      background-color: #c0c0c0 !important;
+    }
+    
+    /* GDI Style Inputs */
+    .access-input {
+      border: 1px solid #7f9db9 !important;
+      background-color: #ffffff;
+      padding: 0px 3px !important;
+      outline: none;
+      box-sizing: border-box;
+      border-radius: 0px !important;
+      width: 100%;
+      height: 100%;
+      display: block;
+      line-height: 1.2 !important;
+      font-family: inherit !important;
+      font-size: inherit !important;
+      font-weight: inherit !important;
+      color: inherit !important;
+    }
+    textarea.access-input {
+      resize: none;
+      padding: 2px 4px !important;
+    }
+    
+    /* GDI Style Select dropdowns */
+    .access-select {
+      border: 1px solid #7f9db9 !important;
+      background-color: #ffffff;
+      padding: 0px 18px 0px 3px !important;
+      outline: none;
+      box-sizing: border-box;
+      border-radius: 0px !important;
+      width: 100%;
+      height: 100%;
+      display: block;
+      line-height: 1.2 !important;
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10"><path d="M0 3h10L5 8z" fill="%23000000"/></svg>');
+      background-repeat: no-repeat;
+      background-position: right 4px center;
+      background-size: 8px;
+      cursor: pointer;
+    }
+    
+    /* GDI Style Checkboxes */
+    .access-check {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 14px !important;
+      height: 14px !important;
+      border: 1px solid #000000 !important;
+      background-color: #ffffff;
+      position: relative;
+      cursor: pointer;
+      border-radius: 0px !important;
+      outline: none;
+      margin-top: -3px !important; /* Align with label text baseline */
+    }
+    .access-check:checked::after {
+      content: "✓";
+      position: absolute;
+      top: -3px;
+      left: 1px;
+      font-size: 11px;
+      font-weight: 900;
+      color: #000000;
+    }
+    
+    .access-label {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+      box-sizing: border-box;
+    }
+    .access-absolute-item {
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+<body>
+  <form id="F_入力画面Form" class="m-0 p-0 h-100">
+    <div class="access-form-canvas" style="height: 672px; background-color: #bdd7e9;">
+              <div class="access-absolute-item" style="position: absolute; left: 418px; top: 10px; width: 529px; height: 39px; background-color: #0000a0; color: #ffffff; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 26pt; font-weight: 700; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル24" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>レジャーサービス施設費用証券</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 1164px; top: 68px; width: 163px; height: 19px; color: #0000ff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 14pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="証券番号" data-original-name="証券番号２" control-source="証券番号" th:field="*{証券番号}" style="background-color: #ffffff" value="" tabindex="2"  readonly />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 1084px; top: 68px; width: 75px; height: 19px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル707" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>証券番号</span></label>
+              </div>
+              <!-- Tab Control -->
+              <div class="access-absolute-item d-flex flex-column" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: transparent; pointer-events: none; ">
+                <ul class="nav nav-tabs m-0 p-0" id="tab_タブ751" role="tablist" style="position: relative; width: fit-content; z-index: 999; pointer-events: auto;">
+                  <li class="nav-item" role="presentation">
+                    <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#page_ページ752" type="button" role="tab">1ページ目</button>
+                  </li>
+                  <li class="nav-item" role="presentation">
+                    <button class="nav-link " data-bs-toggle="tab" data-bs-target="#page_ページ753" type="button" role="tab">2ページ目</button>
+                  </li>
+                  <li class="nav-item" role="presentation">
+                    <button class="nav-link " data-bs-toggle="tab" data-bs-target="#page_ページ754" type="button" role="tab">3ページ目</button>
+                  </li>
+                </ul>
+                <div class="tab-content" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; ">
+                  <div class="tab-pane fade show active" id="page_ページ752" role="tabpanel" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: transparent; pointer-events: auto;">
+              <div class="access-absolute-item" style="position: absolute; left: 1164px; top: 68px; width: 163px; height: 19px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 14pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="証券番号" data-original-name="証券番号" control-source="証券番号" th:field="*{証券番号}" style="background-color: #ffffff" value=""    />
+              </div>
+              <div class="access-absolute-item" data-original-name="ボックス688" style="position: absolute; left: 85px; top: 308px; width: 472px; height: 169px; background-color: transparent; border: 2px solid #008080; pointer-events: none; "></div>
+              <div class="access-absolute-item" data-original-name="ボックス198" style="position: absolute; left: 548px; top: 88px; width: 273px; height: 45px; background-color: transparent; border: 2px solid #008080; pointer-events: none; "></div>
+              <div class="access-absolute-item" data-original-name="ボックス724" style="position: absolute; left: 32px; top: 512px; width: 669px; height: 59px; background-color: transparent; border: 2px solid #008080; pointer-events: none; "></div>
+              <div class="access-absolute-item" data-original-name="ボックス728" style="position: absolute; left: 548px; top: 138px; width: 273px; height: 43px; background-color: transparent; border: 2px solid #008080; pointer-events: none; "></div>
+              <div class="access-absolute-item" data-original-name="ボックス331" style="position: absolute; left: 712px; top: 381px; width: 377px; height: 206px; background-color: transparent; border: 2px solid #008080; pointer-events: none; "></div>
+              <div class="access-absolute-item" data-original-name="ボックス193" style="position: absolute; left: 85px; top: 134px; width: 375px; height: 147px; background-color: transparent; border: 2px solid #008080; pointer-events: none; "></div>
+              <div class="access-absolute-item" data-original-name="ボックス197" style="position: absolute; left: 692px; top: 297px; width: 394px; height: 77px; background-color: transparent; border: 2px solid #008080; pointer-events: none; "></div>
+              <div class="access-absolute-item" data-original-name="ボックス270" style="position: absolute; left: 626px; top: 202px; width: 509px; height: 90px; background-color: transparent; border: 2px solid #008080; pointer-events: none; "></div>
+              <div class="access-absolute-item" data-original-name="ボックス509" style="position: absolute; left: 181px; top: 28px; width: 116px; height: 48px; background-color: transparent; border: 2px solid #800040; pointer-events: none; "></div>
+              <div class="access-absolute-item" data-original-name="ボックス472" style="position: absolute; left: 25px; top: 29px; width: 151px; height: 48px; background-color: transparent; border: 2px solid #ff8000; pointer-events: none; "></div>
+              <div class="access-absolute-item" style="position: absolute; left: 1164px; top: 90px; width: 121px; height: 19px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="整理番号" data-original-name="整理番号" control-source="整理番号" th:field="*{整理番号}" style="background-color: #ffffff" value="" tabindex="1"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 636px; top: 94px; width: 181px; height: 34px; color: #0000ff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="保険の種類" data-original-name="保険の種類" control-source="保険の種類" th:field="*{保険の種類}" style="background-color: #ffffff" value="" tabindex="2"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 276px; top: 36px; width: 17px; height: 16px; display: flex; align-items: center; justify-content: flex-start; ">
+                <input class="access-check" type="checkbox" id="印刷ＦＬＧ" data-original-name="印刷ＦＬＧ" control-source="印刷ＦＬＧ" th:field="*{印刷ＦＬＧ}" tabindex="3" >
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 276px; top: 58px; width: 17px; height: 16px; display: flex; align-items: center; justify-content: flex-start; ">
+                <input class="access-check" type="checkbox" id="明細印刷ＦＬＧ" data-original-name="明細印刷ＦＬＧ２" control-source="明細印刷ＦＬＧ" th:field="*{明細印刷ＦＬＧ}" tabindex="4" >
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 159px; top: 37px; width: 17px; height: 16px; display: flex; align-items: center; justify-content: flex-start; ">
+                <input class="access-check" type="checkbox" id="再交付ＦＬＧ" data-original-name="再交付FLG" control-source="再交付ＦＬＧ" th:field="*{再交付ＦＬＧ}" tabindex="5" >
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 159px; top: 59px; width: 17px; height: 16px; display: flex; align-items: center; justify-content: flex-start; ">
+                <input class="access-check" type="checkbox" id="再交付表示不要FLG" data-original-name="チェック687" control-source="再交付表示不要FLG" th:field="*{再交付表示不要FLG}" tabindex="6" >
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 150px; top: 111px; width: 51px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <select class="access-select" id="契約日・元号" data-original-name="契約日・元号" control-source="契約日・元号" th:field="*{契約日・元号}" data-row-source="Q_元号" style="background-color: #ffffff;" tabindex="7" >
+                  <option value=""></option>
+                </select>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 204px; top: 111px; width: 23px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="契約日・年" data-original-name="契約日・年" control-source="契約日・年" th:field="*{契約日・年}" style="background-color: #ffffff" value="" tabindex="8"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 254px; top: 111px; width: 23px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="契約日・月" data-original-name="契約日・月" control-source="契約日・月" th:field="*{契約日・月}" style="background-color: #ffffff" value="" tabindex="9"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 304px; top: 111px; width: 23px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="契約日・日" data-original-name="契約日・日" control-source="契約日・日" th:field="*{契約日・日}" style="background-color: #ffffff" value="" tabindex="10"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 165px; top: 140px; width: 75px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="郵便番号" data-original-name="郵便番号" control-source="郵便番号" th:field="*{郵便番号}" style="background-color: #ffffff" value="" tabindex="11"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 136px; top: 161px; width: 236px; height: 47px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <textarea class="access-input" id="住所" data-original-name="住所" control-source="住所" th:field="*{住所}" style="background-color: #ffffff; overflow: hidden;" tabindex="12"  ></textarea>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 136px; top: 212px; width: 236px; height: 64px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <textarea class="access-input" id="氏名" data-original-name="氏名" control-source="氏名" th:field="*{氏名}" style="background-color: #ffffff; overflow: hidden;" tabindex="13"  ></textarea>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 166px; top: 331px; width: 236px; height: 46px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <textarea class="access-input" id="被保険者氏名" data-original-name="被保険者氏名" control-source="被保険者氏名" th:field="*{被保険者氏名}" style="background-color: #ffffff; overflow: hidden;" tabindex="14"  ></textarea>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 458px; top: 387px; width: 17px; height: 16px; display: flex; align-items: center; justify-content: flex-start; ">
+                <input class="access-check" type="checkbox" id="被保険者氏名・付属別紙FLG" data-original-name="被保険者氏名・付属別紙FLG" control-source="被保険者氏名・付属別紙FLG" th:field="*{被保険者氏名・付属別紙FLG}" tabindex="15" >
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 166px; top: 423px; width: 236px; height: 47px; color: #0000ff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <textarea class="access-input" id="被保険者氏名印刷用" data-original-name="被保険者氏名印刷用" control-source="被保険者氏名印刷用" th:field="*{被保険者氏名印刷用}" style="background-color: #ffffff; overflow: hidden;" tabindex="16"  readonly></textarea>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 702px; top: 206px; width: 35px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="営業店コード" data-original-name="営業店コード" control-source="営業店コード" th:field="*{営業店コード}" style="background-color: #ffffff" value="" tabindex="17"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 741px; top: 206px; width: 234px; height: 18px; color: #0000ff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="営業店名" data-original-name="営業店名" control-source="営業店名" th:field="*{営業店名}" style="background-color: #ffffff" value="" tabindex="18" disabled readonly />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 741px; top: 226px; width: 117px; height: 18px; color: #0000ff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="営業店TEL" data-original-name="営業店TEL" control-source="営業店TEL" th:field="*{営業店TEL}" style="background-color: #ffffff" value="" tabindex="19" disabled readonly />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 972px; top: 229px; width: 17px; height: 16px; display: flex; align-items: center; justify-content: flex-start; ">
+                <input class="access-check" type="checkbox" id="営業店旧FLG" data-original-name="営業店旧FLG" control-source="営業店旧FLG" th:field="*{営業店旧FLG}" tabindex="20" >
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 985px; top: 224px; width: 122px; height: 19px; color: #ed1c24; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="テキスト1072" data-original-name="テキスト1072" control-source="=IIf([営業店旧FLG]=Yes,&quot;前年度営業店！&quot;)"  style="background-color: #ffffff; text-align: right; border: none !important; background-color: transparent !important; box-shadow: none !important;" value="前年度営業店！" tabindex="21" disabled readonly />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 702px; top: 247px; width: 43px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="代理店コード" data-original-name="代理店コード" control-source="代理店コード" th:field="*{代理店コード}" style="background-color: #ffffff" value="" tabindex="22"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 747px; top: 247px; width: 27px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="代理店サブコード" data-original-name="代理店サブコード" control-source="代理店サブコード" th:field="*{代理店サブコード}" style="background-color: #ffffff" value="" tabindex="23"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 778px; top: 247px; width: 231px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="代理店名" data-original-name="代理店名" control-source="代理店名" th:field="*{代理店名}" style="background-color: #ffffff" value="" tabindex="24"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 741px; top: 269px; width: 122px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="代理店ＴＥＬ" data-original-name="代理店ＴＥＬ" control-source="代理店ＴＥＬ" th:field="*{代理店ＴＥＬ}" style="background-color: #ffffff" value="" tabindex="25"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 729px; top: 303px; width: 51px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <select class="access-select" id="保険期間・始期・元号" data-original-name="保険期間・始期・元号" control-source="保険期間・始期・元号" th:field="*{保険期間・始期・元号}" data-row-source="Q_元号" style="background-color: #ffffff;" tabindex="26" >
+                  <option value=""></option>
+                </select>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 781px; top: 303px; width: 23px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="保険期間・始期・年" data-original-name="保険期間・始期・年" control-source="保険期間・始期・年" th:field="*{保険期間・始期・年}" style="background-color: #ffffff" value="" tabindex="27"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 832px; top: 303px; width: 23px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="保険期間・始期・月" data-original-name="保険期間・始期・月" control-source="保険期間・始期・月" th:field="*{保険期間・始期・月}" style="background-color: #ffffff" value="" tabindex="28"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 884px; top: 303px; width: 23px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="保険期間・始期・日" data-original-name="保険期間・始期・日" control-source="保険期間・始期・日" th:field="*{保険期間・始期・日}" style="background-color: #ffffff" value="" tabindex="29"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 935px; top: 303px; width: 53px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <select class="access-select" id="保険期間・始期・午前午後" data-original-name="保険期間・始期・午前午後" control-source="保険期間・始期・午前午後" th:field="*{保険期間・始期・午前午後}" data-row-source="SELECT DISTINCT T_午前午後.午前午後 FROM T_午前午後;" style="background-color: #ffffff;" tabindex="30" >
+                  <option value=""></option>
+                </select>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 990px; top: 303px; width: 23px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="保険期間・始期・時間" data-original-name="保険期間・始期・時間" control-source="保険期間・始期・時間" th:field="*{保険期間・始期・時間}" style="background-color: #ffffff" value="" tabindex="31"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 729px; top: 326px; width: 51px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <select class="access-select" id="保険期間・終期・元号" data-original-name="保険期間・終期・元号" control-source="保険期間・終期・元号" th:field="*{保険期間・終期・元号}" data-row-source="Q_元号" style="background-color: #ffffff;" tabindex="32" >
+                  <option value=""></option>
+                </select>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 781px; top: 326px; width: 23px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="保険期間・終期・年" data-original-name="保険期間・終期・年" control-source="保険期間・終期・年" th:field="*{保険期間・終期・年}" style="background-color: #ffffff" value="" tabindex="33"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 832px; top: 326px; width: 23px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="保険期間・終期・月" data-original-name="保険期間・終期・月" control-source="保険期間・終期・月" th:field="*{保険期間・終期・月}" style="background-color: #ffffff" value="" tabindex="34"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 884px; top: 326px; width: 23px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="保険期間・終期・日" data-original-name="保険期間・終期・日" control-source="保険期間・終期・日" th:field="*{保険期間・終期・日}" style="background-color: #ffffff" value="" tabindex="35"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 935px; top: 326px; width: 53px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <select class="access-select" id="保険期間・終期・午前午後" data-original-name="保険期間・終期・午前午後" control-source="保険期間・終期・午前午後" th:field="*{保険期間・終期・午前午後}" data-row-source="SELECT DISTINCT T_午前午後.午前午後 FROM T_午前午後;" style="background-color: #ffffff;" tabindex="36" >
+                  <option value=""></option>
+                </select>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 990px; top: 326px; width: 23px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="保険期間・終期・時間" data-original-name="保険期間・終期・時間" control-source="保険期間・終期・時間" th:field="*{保険期間・終期・時間}" style="background-color: #ffffff" value="" tabindex="37"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 781px; top: 351px; width: 23px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="保険期間・年" data-original-name="保険期間・年" control-source="保険期間・年" th:field="*{保険期間・年}" style="background-color: #ffffff" value="" tabindex="38"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 837px; top: 351px; width: 23px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="保険期間・月" data-original-name="保険期間・月" control-source="保険期間・月" th:field="*{保険期間・月}" style="background-color: #ffffff" value="" tabindex="39"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 906px; top: 351px; width: 32px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="保険期間・日" data-original-name="保険期間・日" control-source="保険期間・日" th:field="*{保険期間・日}" style="background-color: #ffffff" value="" tabindex="40"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 962px; top: 351px; width: 121px; height: 18px; color: #0000ff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="保険期間" data-original-name="保険期間" control-source="保険期間" th:field="*{保険期間}" style="background-color: #ffffff; text-align: right" value="" tabindex="41" disabled readonly />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 822px; top: 385px; width: 23px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="払込方法コード" data-original-name="払込方法コード" control-source="払込方法コード" th:field="*{払込方法コード}" style="background-color: #ffffff" value="" tabindex="42"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 851px; top: 385px; width: 215px; height: 33px; color: #0000ff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="払込方法（ＷＳ用）" data-original-name="払込方法（ＷＳ用）" control-source="払込方法（ＷＳ用）" th:field="*{払込方法（ＷＳ用）}" style="background-color: #ffffff" value="" tabindex="43" disabled readonly />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 1174px; top: 607px; width: 170px; height: 30px; ">
+                <button type="button" class="access-btn" id="２ページ目" data-original-name="２ページ目" style="color: #004080 !important; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 15pt; font-weight: 700" tabindex="44">２画面目へ</button>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 819px; top: 423px; width: 235px; height: 33px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <select class="access-select" id="払込方法手入力" data-original-name="払込方法手入力" control-source="払込方法手入力" th:field="*{払込方法手入力}" data-row-source="SELECT DISTINCT T_払込方法.払込方法（ＷＳ用） FROM T_払込方法;" style="background-color: #ffffff;" tabindex="45" >
+                  <option value=""></option>
+                </select>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 907px; top: 479px; width: 29px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="第２回目以降払込期日" data-original-name="第２回目以降払込期日" control-source="第２回目以降払込期日" th:field="*{第２回目以降払込期日}" style="background-color: #ffffff; text-align: right" value="" tabindex="46"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 848px; top: 502px; width: 51px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <select class="access-select" id="団体分割・第１回払込期日・元号" data-original-name="団体分割・第１回払込期日・元号" control-source="団体分割・第１回払込期日・元号" th:field="*{団体分割・第１回払込期日・元号}" data-row-source="Q_元号" style="background-color: #ffffff;" tabindex="47" >
+                  <option value=""></option>
+                </select>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 902px; top: 502px; width: 21px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="団体分割・第１回払込期日・年" data-original-name="団体分割・第１回払込期日・年" control-source="団体分割・第１回払込期日・年" th:field="*{団体分割・第１回払込期日・年}" style="background-color: #ffffff" value="" tabindex="48"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 950px; top: 502px; width: 21px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="団体分割・第１回払込期日・月" data-original-name="団体分割・第１回払込期日・月" control-source="団体分割・第１回払込期日・月" th:field="*{団体分割・第１回払込期日・月}" style="background-color: #ffffff" value="" tabindex="49"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 998px; top: 502px; width: 21px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="団体分割・第１回払込期日・日" data-original-name="団体分割・第１回払込期日・日" control-source="団体分割・第１回払込期日・日" th:field="*{団体分割・第１回払込期日・日}" style="background-color: #ffffff" value="" tabindex="50"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 848px; top: 524px; width: 51px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <select class="access-select" id="団体分割・第２回払込期日・元号" data-original-name="団体分割・第２回払込期日・元号" control-source="団体分割・第２回払込期日・元号" th:field="*{団体分割・第２回払込期日・元号}" data-row-source="Q_元号" style="background-color: #ffffff;" tabindex="51" >
+                  <option value=""></option>
+                </select>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 902px; top: 524px; width: 21px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="団体分割・第２回払込期日・年" data-original-name="団体分割・第２回払込期日・年" control-source="団体分割・第２回払込期日・年" th:field="*{団体分割・第２回払込期日・年}" style="background-color: #ffffff" value="" tabindex="52"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 950px; top: 524px; width: 21px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="団体分割・第２回払込期日・月" data-original-name="団体分割・第２回払込期日・月" control-source="団体分割・第２回払込期日・月" th:field="*{団体分割・第２回払込期日・月}" style="background-color: #ffffff" value="" tabindex="53"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 998px; top: 524px; width: 21px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="団体分割・第２回払込期日・日" data-original-name="団体分割・第２回払込期日・日" control-source="団体分割・第２回払込期日・日" th:field="*{団体分割・第２回払込期日・日}" style="background-color: #ffffff; text-align: right" value="" tabindex="54"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 848px; top: 554px; width: 51px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <select class="access-select" id="一時払猶予払込期日・元号" data-original-name="一時払猶予払込期日・元号" control-source="一時払猶予払込期日・元号" th:field="*{一時払猶予払込期日・元号}" data-row-source="Q_元号" style="background-color: #ffffff;" tabindex="55" >
+                  <option value=""></option>
+                </select>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 902px; top: 554px; width: 21px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="一時払猶予払込期日・年" data-original-name="一時払猶予払込期日・年" control-source="一時払猶予払込期日・年" th:field="*{一時払猶予払込期日・年}" style="background-color: #ffffff" value="" tabindex="56"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 950px; top: 554px; width: 21px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="一時払猶予払込期日・月" data-original-name="一時払猶予払込期日・月" control-source="一時払猶予払込期日・月" th:field="*{一時払猶予払込期日・月}" style="background-color: #ffffff" value="" tabindex="57"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 998px; top: 554px; width: 21px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="一時払猶予払込期日・日" data-original-name="一時払猶予払込期日・日" control-source="一時払猶予払込期日・日" th:field="*{一時払猶予払込期日・日}" style="background-color: #ffffff" value="" tabindex="58"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 112px; top: 518px; width: 582px; height: 47px; color: #0000ff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <textarea class="access-input" id="保険の目的" data-original-name="保険の目的" control-source="保険の目的" th:field="*{保険の目的}" style="background-color: #ffffff; overflow: hidden;" tabindex="59"  readonly></textarea>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 1164px; top: 49px; width: 49px; height: 16px; color: #ff0000; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 11pt; font-weight: 600; ">
+                <input type="text" class="access-input" id="ラベル536" data-original-name="ラベル536" control-source="=IIf([証券番号桁数] Is Not Null,[証券番号桁数] & &quot;桁&quot;)"  style="background-color: #ffffff; border: none !important; background-color: transparent !important; box-shadow: none !important;" value="桁" tabindex="60" disabled readonly />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 585px; top: 145px; width: 201px; height: 30px; ">
+                <button type="button" class="access-btn" id="btn明細訂正" data-original-name="btn明細訂正" style="color: #808040 !important; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 17pt; font-weight: 700" tabindex="61">明細書訂正</button>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 1046px; top: 41px; width: 114px; height: 23px; ">
+                <button type="button" class="access-btn" id="コマンド726" data-original-name="コマンド726" style="color: #004080 !important; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 12pt; font-weight: 700" tabindex="62">証券番号検索</button>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 1093px; top: 297px; width: 235px; height: 76px; color: #ff0000; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 28pt; font-weight: 600; ">
+                <textarea class="access-input" id="テキスト756" data-original-name="テキスト756" control-source="=IIf([保険期間・始期・元号]=&quot;令和&quot;,&quot;&quot;,IIf([保険期間・始期・元号]<>&quot;平成&quot; Or ([保険期間・始期・元号]=&quot;平成&quot; And [保険期間・始期・年]<29) Or ([保険期間・始期・元号]=&quot;平成&quot; And [保険期間・始期・年]=29 And [保険期間・始期・月]<2),&quot;保険期間始期確認！&quot;))"  style="background-color: #ffffff; border: none !important; background-color: transparent !important; box-shadow: none !important;; overflow: hidden;" tabindex="63" disabled readonly>保険期間始期確認！</textarea>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 32px; top: 55px; width: 123px; height: 18px; background-color: #ff8040; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル685" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>再交付表示不要</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 634px; top: 206px; width: 66px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル256" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>営業店</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 926px; top: 554px; width: 21px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル586" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; "><span>年</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 939px; top: 351px; width: 19px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル251" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; "><span>日</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 899px; top: 266px; width: 151px; height: 15px; background-color: transparent; color: #ff0000; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 10pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル748" style="display: flex; align-items: center; justify-content: flex-start; text-align: left; overflow: visible; white-space: nowrap; "><span>← 半角カナ１５文字</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 634px; top: 247px; width: 66px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル265" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>代理店</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 702px; top: 269px; width: 35px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル269" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>TEL</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 940px; top: 479px; width: 28px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル557" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>日</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 724px; top: 423px; width: 91px; height: 32px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル329" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; line-height: 1.15; "><span>払込方法<br>選択</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 1022px; top: 502px; width: 21px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル567" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; "><span>日</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 786px; top: 524px; width: 57px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル576" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>２回目</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 726px; top: 547px; width: 116px; height: 36px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル584" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; line-height: 1.15; "><span>一括払払込<br>猶予払込期日</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 1022px; top: 554px; width: 21px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル590" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; "><span>日</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 406px; top: 336px; width: 146px; height: 32px; background-color: transparent; color: #ff0000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル696" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; line-height: 1.15; "><span>全角１５文字×３段<br>半角２２文字×３段</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 858px; top: 326px; width: 23px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル237" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; "><span>月</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 909px; top: 326px; width: 23px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル239" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; "><span>日</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 203px; top: 404px; width: 163px; height: 18px; background-color: transparent; color: #ff0000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 14pt; font-weight: 700; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル723" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>↓</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 724px; top: 385px; width: 91px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル715" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>払込方法</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 702px; top: 226px; width: 35px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル260" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>TEL</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 926px; top: 524px; width: 21px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル578" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; "><span>年</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 329px; top: 111px; width: 23px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル9" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; "><span>日</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 926px; top: 502px; width: 21px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル563" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; "><span>年</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 90px; top: 111px; width: 57px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル10" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>申込日</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 786px; top: 502px; width: 57px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル558" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>１回目</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 723px; top: 502px; width: 60px; height: 40px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル561" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; line-height: 1.15; "><span>団体<br>分割</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 279px; top: 111px; width: 23px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル7" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; "><span>月</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 92px; top: 331px; width: 73px; height: 46px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル19" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; line-height: 1.15; "><span>被保険者<br>氏　名</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 39px; top: 518px; width: 73px; height: 47px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル725" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; line-height: 1.15; "><span>保険の<br>目的</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 974px; top: 502px; width: 21px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル565" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; "><span>月</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 725px; top: 479px; width: 178px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル332" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>２回目以降払込期日</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 89px; top: 313px; width: 423px; height: 17px; background-color: transparent; color: #ff0000; font-family: 'MS UI Gothic', sans-serif; font-size: 12pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル718" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; "><span>契約者と同一 または 「申込人と同じ」 の時は入力しない</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 165px; top: 384px; width: 291px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル719" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; "><span>付属別紙のとおりに○がある時チェック</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 380px; top: 165px; width: 72px; height: 105px; background-color: transparent; color: #ff0000; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル690" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; line-height: 1.15; "><span>全角<br>１５文字<br>×３段<br><br>半角<br>２２文字<br>×３段</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 1084px; top: 68px; width: 76px; height: 19px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル1" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>証券番号</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 1084px; top: 90px; width: 76px; height: 19px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル429" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>整理番号</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 1022px; top: 524px; width: 21px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル582" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; "><span>日</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 92px; top: 423px; width: 73px; height: 42px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル721" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; line-height: 1.15; "><span>印刷<br>イメージ</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 556px; top: 94px; width: 76px; height: 34px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル23" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>保険種類</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 92px; top: 140px; width: 70px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル13" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>郵便番号</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 701px; top: 302px; width: 24px; height: 68px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-weight: 600; word-break: break-all; font-size: 10.0pt; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル26" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; writing-mode: vertical-rl; text-orientation: upright; letter-spacing: 1px; "><span>保険期間</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 802px; top: 460px; width: 253px; height: 15px; background-color: transparent; color: #ff0000; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 10pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル722" style="display: flex; align-items: center; justify-content: flex-start; text-align: left; overflow: visible; "><span>※「払込方法選択」が優先されます</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 92px; top: 161px; width: 42px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル17" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>住所</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 807px; top: 303px; width: 23px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル221" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; "><span>年</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 909px; top: 303px; width: 23px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル225" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; "><span>日</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 92px; top: 212px; width: 42px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル15" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>氏名</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 858px; top: 303px; width: 23px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル223" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; "><span>月</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 974px; top: 554px; width: 21px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル588" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; "><span>月</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 807px; top: 326px; width: 23px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル235" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; "><span>年</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 1015px; top: 326px; width: 54px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル245" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>時まで</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 806px; top: 351px; width: 23px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル246" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; "><span>年</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 862px; top: 351px; width: 37px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル249" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>か月</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 1015px; top: 303px; width: 54px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル232" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>時から</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 229px; top: 111px; width: 23px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル5" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; "><span>年</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 974px; top: 524px; width: 21px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル580" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; "><span>月</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 32px; top: 32px; width: 123px; height: 18px; background-color: #ff8040; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル469" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>再交付</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 187px; top: 32px; width: 85px; height: 18px; background-color: #800040; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル507" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>証券印刷</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 187px; top: 55px; width: 85px; height: 18px; background-color: #800040; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル724" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>明細印刷</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 906px; top: 226px; width: 64px; height: 18px; background-color: #ba1419; color: #ffffff; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 11pt; font-weight: 700; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル1071" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>旧営業店</span></label>
+              </div>
+              <div class="access-absolute-item" data-original-name="直線736" style="position: absolute; left: 900px; top: 244px; width: 1px; height: 35px; background-color: #ff0000; pointer-events: none; "></div>
+              <div class="access-absolute-item" data-original-name="直線755" style="position: absolute; left: 312px; top: 138px; width: 1px; height: 140px; background-color: #ff0000; pointer-events: none; "></div>
+              <div class="access-absolute-item" data-original-name="直線691" style="position: absolute; left: 114px; top: 256px; width: 265px; height: 1px; background-color: #ff0000; pointer-events: none; "></div>
+              <div class="access-absolute-item" style="position: absolute; left: 312px; top: 142px; width: 148px; height: 15px; background-color: transparent; color: #ff0000; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 10pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル756" style="display: flex; align-items: center; justify-content: flex-start; text-align: left; overflow: visible; white-space: nowrap; "><span>← 半角カナ２２文字</span></label>
+              </div>
+              <div class="access-absolute-item" data-original-name="直線697" style="position: absolute; left: 343px; top: 327px; width: 1px; height: 57px; background-color: #ff0000; pointer-events: none; "></div>
+                  </div>
+                  <div class="tab-pane fade " id="page_ページ753" role="tabpanel" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: transparent; pointer-events: auto;">
+              <div class="access-absolute-item" data-original-name="ボックス364" style="position: absolute; left: 940px; top: 448px; width: 317px; height: 121px; background-color: transparent; border: 2px solid #008080; pointer-events: none; "></div>
+              <div class="access-absolute-item" style="position: absolute; left: 202px; top: 93px; width: 21px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="特約条項コード１" data-original-name="特約条項コード１" control-source="特約条項コード１" th:field="*{特約条項コード１}" style="background-color: #ffffff" value=""    />
+              </div>
+              <div class="access-absolute-item" data-original-name="ボックス640" style="position: absolute; left: 153px; top: 88px; width: 771px; height: 420px; background-color: transparent; border: 2px solid #008080; pointer-events: none; "></div>
+              <div class="access-absolute-item" style="position: absolute; left: 228px; top: 93px; width: 304px; height: 18px; color: #0000ff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="T_特約条項テーブル.特約条項" data-original-name="T_特約条項テーブル.特約条項" control-source="T_特約条項テーブル.特約条項" th:field="*{T_特約条項テーブル.特約条項}" style="background-color: #ffecff" value="" tabindex="1"  readonly />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 549px; top: 93px; width: 21px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="特約条項コード２" data-original-name="特約条項コード２" control-source="特約条項コード２" th:field="*{特約条項コード２}" style="background-color: #ffffff" value="" tabindex="2"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 575px; top: 93px; width: 304px; height: 18px; color: #0000ff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="T_特約条項テーブル_1.特約条項" data-original-name="T_特約条項テーブル_1.特約条項" control-source="T_特約条項テーブル_1.特約条項" th:field="*{T_特約条項テーブル_1.特約条項}" style="background-color: #ffecff" value="" tabindex="3"  readonly />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 202px; top: 117px; width: 21px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="特約条項コード３" data-original-name="特約条項コード３" control-source="特約条項コード３" th:field="*{特約条項コード３}" style="background-color: #ffffff" value="" tabindex="4"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 228px; top: 117px; width: 304px; height: 18px; color: #0000ff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="T_特約条項テーブル_2.特約条項" data-original-name="T_特約条項テーブル_2.特約条項" control-source="T_特約条項テーブル_2.特約条項" th:field="*{T_特約条項テーブル_2.特約条項}" style="background-color: #ffecff" value="" tabindex="5"  readonly />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 549px; top: 116px; width: 21px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="特約条項コード４" data-original-name="特約条項コード４" control-source="特約条項コード４" th:field="*{特約条項コード４}" style="background-color: #ffffff" value="" tabindex="6"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 575px; top: 116px; width: 304px; height: 18px; color: #0000ff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="T_特約条項テーブル_3.特約条項" data-original-name="T_特約条項テーブル_3.特約条項" control-source="T_特約条項テーブル_3.特約条項" th:field="*{T_特約条項テーブル_3.特約条項}" style="background-color: #ffecff" value="" tabindex="7"  readonly />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 202px; top: 140px; width: 21px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="特約条項コード５" data-original-name="特約条項コード５" control-source="特約条項コード５" th:field="*{特約条項コード５}" style="background-color: #ffffff" value="" tabindex="8"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 228px; top: 140px; width: 304px; height: 18px; color: #0000ff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="T_特約条項テーブル_4.特約条項" data-original-name="T_特約条項テーブル_4.特約条項" control-source="T_特約条項テーブル_4.特約条項" th:field="*{T_特約条項テーブル_4.特約条項}" style="background-color: #ffecff" value="" tabindex="9"  readonly />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 549px; top: 140px; width: 21px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="特約条項コード６" data-original-name="特約条項コード６" control-source="特約条項コード６" th:field="*{特約条項コード６}" style="background-color: #ffffff" value="" tabindex="10"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 575px; top: 140px; width: 304px; height: 18px; color: #0000ff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="T_特約条項テーブル_5.特約条項" data-original-name="T_特約条項テーブル_5.特約条項" control-source="T_特約条項テーブル_5.特約条項" th:field="*{T_特約条項テーブル_5.特約条項}" style="background-color: #ffecff" value="" tabindex="11"  readonly />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 202px; top: 164px; width: 21px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="特約条項コード７" data-original-name="特約条項コード７" control-source="特約条項コード７" th:field="*{特約条項コード７}" style="background-color: #ffffff" value="" tabindex="12"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 228px; top: 164px; width: 304px; height: 18px; color: #0000ff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="T_特約条項テーブル_6.特約条項" data-original-name="T_特約条項テーブル_6.特約条項" control-source="T_特約条項テーブル_6.特約条項" th:field="*{T_特約条項テーブル_6.特約条項}" style="background-color: #ffecff" value="" tabindex="13"  readonly />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 549px; top: 163px; width: 21px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="特約条項コード８" data-original-name="特約条項コード８" control-source="特約条項コード８" th:field="*{特約条項コード８}" style="background-color: #ffffff" value="" tabindex="14"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 575px; top: 163px; width: 304px; height: 18px; color: #0000ff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="T_特約条項テーブル_7.特約条項" data-original-name="T_特約条項テーブル_7.特約条項" control-source="T_特約条項テーブル_7.特約条項" th:field="*{T_特約条項テーブル_7.特約条項}" style="background-color: #ffecff" value="" tabindex="15"  readonly />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 204px; top: 187px; width: 356px; height: 99px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <textarea class="access-input" id="特約条項・手入力" data-original-name="特約条項・手入力" control-source="特約条項・手入力" th:field="*{特約条項・手入力}" style="background-color: #ffffff; overflow: hidden;" tabindex="16"  ></textarea>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 297px; top: 291px; width: 17px; height: 16px; display: flex; align-items: center; justify-content: flex-start; ">
+                <input class="access-check" type="checkbox" id="初回口振ＦＬＧ" data-original-name="初回口振ＦＬＧ" control-source="初回口振ＦＬＧ" th:field="*{初回口振ＦＬＧ}" tabindex="17" >
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 513px; top: 291px; width: 17px; height: 16px; display: flex; align-items: center; justify-content: flex-start; ">
+                <input class="access-check" type="checkbox" id="クレジット払ＦＬＧ" data-original-name="クレジット払ＦＬＧ" control-source="クレジット払ＦＬＧ" th:field="*{クレジット払ＦＬＧ}" tabindex="18" >
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 629px; top: 291px; width: 17px; height: 16px; display: flex; align-items: center; justify-content: flex-start; ">
+                <input class="access-check" type="checkbox" id="共同保険FLG" data-original-name="共同保険FLG" control-source="共同保険FLG" th:field="*{共同保険FLG}" tabindex="19" >
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 204px; top: 310px; width: 114px; height: 26px; ">
+                <button type="button" class="access-btn" id="特約反映" data-original-name="特約反映" style="color: #008080 !important; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 14pt; font-weight: 700" tabindex="20">特約反映</button>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 204px; top: 338px; width: 356px; height: 162px; color: #0000ff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <textarea class="access-input" id="特約条項印刷用" data-original-name="特約条項印刷用" control-source="特約条項印刷用" th:field="*{特約条項印刷用}" style="background-color: #ffffff; overflow: hidden;" tabindex="21"  ></textarea>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 1102px; top: 454px; width: 56px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <select class="access-select" id="保険料区分" data-original-name="保険料区分" control-source="保険料区分" th:field="*{保険料区分}" data-row-source="SELECT DISTINCT T_保険料区分テーブル.保険料区分 FROM T_保険料区分テーブル;" style="background-color: #ffffff;" tabindex="22" >
+                  <option value=""></option>
+                </select>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 1100px; top: 476px; width: 129px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="合計保険料" data-original-name="合計保険料" control-source="合計保険料" th:field="*{合計保険料}" style="background-color: #ffffff" value="" tabindex="23"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 1100px; top: 499px; width: 129px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="年額保険料" data-original-name="年額保険料" control-source="年額保険料" th:field="*{年額保険料}" style="background-color: #ffffff" value="" tabindex="24"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 1100px; top: 522px; width: 129px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="初回保険料" data-original-name="初回保険料" control-source="初回保険料" th:field="*{初回保険料}" style="background-color: #ffffff" value="" tabindex="25"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 1100px; top: 544px; width: 129px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="第２回目以降保険料" data-original-name="第２回目以降保険料" control-source="第２回目以降保険料" th:field="*{第２回目以降保険料}" style="background-color: #ffffff" value="" tabindex="26"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 1174px; top: 607px; width: 170px; height: 30px; ">
+                <button type="button" class="access-btn" id="3ページ目" data-original-name="3ページ目" style="color: #004080 !important; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 15pt; font-weight: 700" tabindex="27">３画面目へ</button>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 985px; top: 607px; width: 170px; height: 30px; ">
+                <button type="button" class="access-btn" id="コマンド482" data-original-name="コマンド482" style="color: #004080 !important; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 15pt; font-weight: 700" tabindex="28">１画面目へ</button>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 198px; top: 324px; width: 1px; height: 1px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 400; ">
+                <input type="text" class="access-input" id="特約条項集約" data-original-name="特約条項集約" control-source="特約条項集約" th:field="*{特約条項集約}" style="background-color: #ffffff; border: none !important; background-color: transparent !important; box-shadow: none !important;" value="" tabindex="29"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 947px; top: 476px; width: 148px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル365" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>合計保険料</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 164px; top: 93px; width: 27px; height: 412px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-weight: 600; word-break: break-all; font-size: 10.0pt; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル618" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; writing-mode: vertical-rl; text-orientation: upright; letter-spacing: 1px; "><span>特    約    条    項</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 322px; top: 288px; width: 186px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル667" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>クレジットカード支払</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 319px; top: 312px; width: 246px; height: 20px; background-color: transparent; color: #ff0000; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 14pt; font-weight: 700; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル637" style="display: flex; align-items: center; justify-content: flex-start; text-align: left; overflow: visible; white-space: nowrap; "><span>←必ずクリック！</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 209px; top: 288px; width: 83px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル661" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>初回口振</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 542px; top: 288px; width: 83px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル635" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>共同保険</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 947px; top: 454px; width: 148px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル592" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>保険料区分</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 947px; top: 522px; width: 148px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル369" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>初回保険料</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 947px; top: 544px; width: 148px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル516" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>２回目以降保険料</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 947px; top: 499px; width: 148px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル367" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>年額保険料</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 1231px; top: 476px; width: 21px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル762" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; "><span>円</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 1231px; top: 499px; width: 21px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル763" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; "><span>円</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 1231px; top: 522px; width: 21px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル764" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; "><span>円</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 1231px; top: 544px; width: 21px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル765" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; "><span>円</span></label>
+              </div>
+                  </div>
+                  <div class="tab-pane fade " id="page_ページ754" role="tabpanel" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: transparent; pointer-events: auto;">
+              <div class="access-absolute-item" data-original-name="ボックス710" style="position: absolute; left: 588px; top: 316px; width: 275px; height: 79px; background-color: transparent; border: 2px solid #008080; pointer-events: none; "></div>
+              <div class="access-absolute-item" data-original-name="ボックス656" style="position: absolute; left: 119px; top: 486px; width: 466px; height: 57px; background-color: transparent; border: 2px solid #008080; pointer-events: none; "></div>
+              <div class="access-absolute-item" style="position: absolute; left: 207px; top: 116px; width: 356px; height: 161px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <textarea class="access-input" id="備考・手入力" data-original-name="備考・手入力" control-source="備考・手入力" th:field="*{備考・手入力}" style="background-color: #ffffff; overflow: hidden;"   ></textarea>
+              </div>
+              <div class="access-absolute-item" data-original-name="ボックス659" style="position: absolute; left: 121px; top: 107px; width: 452px; height: 370px; background-color: transparent; border: 2px solid #008080; pointer-events: none; "></div>
+              <div class="access-absolute-item" data-original-name="ボックス1187" style="position: absolute; left: 633px; top: 198px; width: 509px; height: 35px; background-color: transparent; border: 2px solid #008080; pointer-events: none; "></div>
+              <div class="access-absolute-item" style="position: absolute; left: 210px; top: 280px; width: 114px; height: 25px; ">
+                <button type="button" class="access-btn" id="コマンド670" data-original-name="コマンド670" style="color: #008080 !important; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 12pt; font-weight: 700" tabindex="1">備考反映</button>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 206px; top: 308px; width: 356px; height: 161px; color: #0000ff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <textarea class="access-input" id="備考印刷用" data-original-name="備考印刷用" control-source="備考印刷用" th:field="*{備考印刷用}" style="background-color: #ffffff; overflow: hidden;" tabindex="2"  ></textarea>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 716px; top: 206px; width: 63px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="営業所名" data-original-name="営業所名" control-source="営業所名" th:field="*{営業所名}" style="background-color: #ffffff" value="" tabindex="3"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 781px; top: 206px; width: 49px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="営業所コード" data-original-name="営業所コード" control-source="営業所コード" th:field="*{営業所コード}" style="background-color: #ffffff" value="" tabindex="4"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 913px; top: 206px; width: 72px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="社員名" data-original-name="社員名" control-source="社員名" th:field="*{社員名}" style="background-color: #ffffff" value="" tabindex="5"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 987px; top: 206px; width: 66px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="社員コード" data-original-name="社員コード" control-source="社員コード" th:field="*{社員コード}" style="background-color: #ffffff" value="" tabindex="6"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 600px; top: 331px; width: 255px; height: 49px; ">
+                <button type="button" class="access-btn" id="btn明細入力" data-original-name="btn明細入力" style="color: #008080 !important; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 25pt; font-weight: 700" tabindex="7">明細書入力</button>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 259px; top: 493px; width: 53px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <select class="access-select" id="変更作成日・元号" data-original-name="変更作成日・元号" control-source="変更作成日・元号" th:field="*{変更作成日・元号}" data-row-source="Q_元号" style="background-color: #ffffff;" tabindex="8" >
+                  <option value=""></option>
+                </select>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 314px; top: 493px; width: 23px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="変更作成日・年" data-original-name="変更作成日・年" control-source="変更作成日・年" th:field="*{変更作成日・年}" style="background-color: #ffffff" value="" tabindex="9"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 366px; top: 493px; width: 23px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="変更作成日・月" data-original-name="変更作成日・月" control-source="変更作成日・月" th:field="*{変更作成日・月}" style="background-color: #ffffff" value="" tabindex="10"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 418px; top: 493px; width: 23px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="変更作成日・日" data-original-name="変更作成日・日" control-source="変更作成日・日" th:field="*{変更作成日・日}" style="background-color: #ffffff" value="" tabindex="11"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 259px; top: 518px; width: 35px; height: 18px; color: #0000ff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="作成日・元号" data-original-name="作成日・元号" control-source="作成日・元号" th:field="*{作成日・元号}" style="background-color: #ffffff" value="" tabindex="12" disabled readonly />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 314px; top: 518px; width: 23px; height: 18px; color: #0000ff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="作成日・年" data-original-name="作成日・年" control-source="作成日・年" th:field="*{作成日・年}" style="background-color: #ffffff; text-align: right" value="" tabindex="13" disabled readonly />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 366px; top: 518px; width: 23px; height: 18px; color: #0000ff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="作成日・月" data-original-name="作成日・月" control-source="作成日・月" th:field="*{作成日・月}" style="background-color: #ffffff; text-align: right" value="" tabindex="14" disabled readonly />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 418px; top: 518px; width: 23px; height: 18px; color: #0000ff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 12pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="作成日・日" data-original-name="作成日・日" control-source="作成日・日" th:field="*{作成日・日}" style="background-color: #ffffff; text-align: right" value="" tabindex="15" disabled readonly />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 721px; top: 436px; width: 270px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="フリー欄" data-original-name="フリー欄" control-source="フリー欄" th:field="*{フリー欄}" style="background-color: #ffffff" value="" tabindex="16"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 720px; top: 486px; width: 17px; height: 18px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="送付区分" data-original-name="送付区分" control-source="送付区分" th:field="*{送付区分}" style="background-color: #ffffff" value="" tabindex="17"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 741px; top: 486px; width: 95px; height: 18px; color: #0000ff; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="送付先" data-original-name="送付先" control-source="送付先" th:field="*{送付先}" style="background-color: #ffffff" value="" tabindex="18" disabled readonly />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 1174px; top: 607px; width: 170px; height: 30px; ">
+                <button type="button" class="access-btn" id="コマンド639" data-original-name="コマンド639" style="color: #0000ff !important; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 16pt; font-weight: 700" tabindex="19">次のデータ</button>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 985px; top: 607px; width: 170px; height: 30px; ">
+                <button type="button" class="access-btn" id="コマンド711" data-original-name="コマンド711" style="color: #004080 !important; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 15pt; font-weight: 700" tabindex="20">２画面目へ</button>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 1174px; top: 569px; width: 170px; height: 30px; ">
+                <button type="button" class="access-btn" id="コマンド712" data-original-name="コマンド712" style="color: #004080 !important; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 15pt; font-weight: 700" tabindex="21">先頭画面へ</button>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 206px; top: 293px; width: 1px; height: 1px; color: #000000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 400; ">
+                <input type="text" class="access-input" id="備考" data-original-name="備考" control-source="備考" th:field="*{備考}" style="background-color: #ffffff; border: none !important; background-color: transparent !important; box-shadow: none !important;" value="" tabindex="22"   />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 696px; top: 507px; width: 179px; height: 19px; color: #ff0000; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="テキスト561" data-original-name="テキスト561" control-source="=IIf([送付区分] Is Null,&quot;送付区分を忘れずに！&quot;)"  style="background-color: #ffffff; border: none !important; background-color: transparent !important; box-shadow: none !important;" value="送付区分を忘れずに！" tabindex="23" disabled readonly />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 721px; top: 456px; width: 179px; height: 19px; color: #ff0000; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 11pt; font-weight: 700; ">
+                <input type="text" class="access-input" id="テキスト560" data-original-name="テキスト560" control-source="=IIf([フリー欄] Is Null,&quot;フリー欄を忘れずに！&quot;)"  style="background-color: #ffffff; border: none !important; background-color: transparent !important; box-shadow: none !important;" value="フリー欄を忘れずに！" tabindex="24" disabled readonly />
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 639px; top: 486px; width: 77px; height: 18px; background-color: #800080; color: #ffffff; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル693" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>送付区分</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 128px; top: 137px; width: 76px; height: 32px; background-color: transparent; color: #ff0000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 10pt; font-weight: 700; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル684" style="display: flex; align-items: flex-start; justify-content: flex-start; text-align: left; overflow: visible; white-space: nowrap; line-height: 1.15; "><span>カタカナも<br>全角で入力</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 126px; top: 518px; width: 130px; height: 18px; background-color: #0000ff; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル655" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>証券作成日表示</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 127px; top: 493px; width: 129px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル648" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>証券作成日訂正</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 340px; top: 518px; width: 23px; height: 18px; background-color: #0000ff; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル650" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; "><span>年</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 326px; top: 285px; width: 120px; height: 15px; background-color: transparent; color: #ff0000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 700; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル671" style="display: flex; align-items: center; justify-content: flex-start; text-align: left; overflow: visible; white-space: nowrap; "><span>必ずｸﾘｯｸしてください</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 340px; top: 493px; width: 23px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル643" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; "><span>年</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 442px; top: 493px; width: 23px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル647" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; "><span>日</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 393px; top: 518px; width: 23px; height: 18px; background-color: #0000ff; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル652" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; "><span>月</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 442px; top: 518px; width: 23px; height: 18px; background-color: #0000ff; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル654" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; "><span>日</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 648px; top: 206px; width: 66px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル741" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>営業所</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 843px; top: 206px; width: 66px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル744" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>社員</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 637px; top: 436px; width: 80px; height: 18px; background-color: #800080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル663" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>フリー欄</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 126px; top: 116px; width: 76px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル660" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>備  考</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 468px; top: 491px; width: 109px; height: 15px; background-color: transparent; color: #ff0000; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 9pt; font-weight: 700; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル657" style="display: flex; align-items: center; justify-content: flex-start; text-align: left; overflow: visible; white-space: nowrap; "><span>←作成日訂正はここ</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 393px; top: 493px; width: 23px; height: 18px; background-color: #004080; color: #ffffff; font-family: 'ＭＳ ゴシック', sans-serif; font-size: 11pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル645" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; "><span>月</span></label>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 1060px; top: 198px; width: 76px; height: 30px; background-color: transparent; color: #ff0000; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 8pt; font-weight: 700; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル1186" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; line-height: 1.15; "><span>全角３・<br>半角８</span></label>
+              </div>
+                  </div>
+                </div>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 1174px; top: 10px; width: 170px; height: 30px; ">
+                <button type="button" class="access-btn" id="メニューに戻る１" data-original-name="メニューに戻る１" style="color: #004080 !important; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 15pt; font-weight: 700" tabindex="1">メニューに戻る</button>
+              </div>
+              <div class="access-absolute-item" style="position: absolute; left: 568px; top: 51px; width: 230px; height: 18px; background-color: #000000; color: #ffffff; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 11pt; font-weight: 700; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル35" style="display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; white-space: nowrap; "><span>平成２９年２月１日以降</span></label>
+              </div>
+    </div>
+  </form>
+  <!-- Bootstrap JS CDN for seamless Tab page switching -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Interactive tab switching via navigation buttons (1画面目へ, 2画面目へ, 3画面目へ)
+    document.addEventListener("DOMContentLoaded", function() {
+        const buttons = document.querySelectorAll(".access-btn, button");
+        buttons.forEach(btn => {
+            const txt = btn.textContent.trim();
+            if (txt.includes("1画面目へ") || txt.includes("1ページ目へ")) {
+                btn.addEventListener("click", function(e) {
+                    e.preventDefault();
+                    const tabEl = document.querySelector('[data-bs-target^="#page_"][data-bs-target*="816"]') || document.querySelector('.nav-link:nth-child(1)');
+                    if (tabEl) {
+                        const tab = new bootstrap.Tab(tabEl);
+                        tab.show();
+                    }
+                });
+            } else if (txt.includes("2画面目へ") || txt.includes("2ページ目へ")) {
+                btn.addEventListener("click", function(e) {
+                    e.preventDefault();
+                    const tabEl = document.querySelector('[data-bs-target^="#page_"][data-bs-target*="817"]') || document.querySelector('.nav-link:nth-child(2)');
+                    if (tabEl) {
+                        const tab = new bootstrap.Tab(tabEl);
+                        tab.show();
+                    }
+                });
+            } else if (txt.includes("3画面目へ") || txt.includes("3ページ目へ")) {
+                btn.addEventListener("click", function(e) {
+                    e.preventDefault();
+                    const tabEl = document.querySelector('[data-bs-target^="#page_"][data-bs-target*="818"]') || document.querySelector('.nav-link:nth-child(3)');
+                    if (tabEl) {
+                        const tab = new bootstrap.Tab(tabEl);
+                        tab.show();
+                    }
+                });
+            }
+        });
+    });
+  </script>
+</body>
+</html>

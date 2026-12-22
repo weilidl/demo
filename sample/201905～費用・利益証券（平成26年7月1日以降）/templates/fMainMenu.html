@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title id="page-title">新PC証券システム - メインメニュー</title>
+  <link href="../../static/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../../static/css/layout-common.css" rel="stylesheet">
+  <link href="../../static/css/access-form.css" rel="stylesheet">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-header">新PC証券システム</div>
+    <div class="menu-group">
+      <div class="group-title" style="display: flex; align-items: center; gap: 8px; padding: 10px 10px 6px 16px;">
+        <span style="white-space: nowrap; flex-shrink: 0;">帳票選択</span>
+        <div style="position: relative; flex: 1; min-width: 0; display: flex; align-items: center;">
+          <input type="text" id="sidebarMenuSearchInput" placeholder="絞り込み..." autocomplete="off" style="width: 100%; height: 28px; padding: 0 24px 0 8px; font-size: 12.5px; font-weight: normal; color: #1e293b; background-color: #ffffff; border: 1px solid #126fdf; border-radius: 4px; outline: none; box-sizing: border-box;" />
+          <button type="button" id="sidebarMenuClearBtn" title="検索条件をクリア" style="position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; padding: 0; border: none; background: transparent; color: #64748b; font-size: 14px; line-height: 1; cursor: pointer; display: none; align-items: center; justify-content: center;">×</button>
+        </div>
+      </div>
+      <button class="accordion-toggle fav-toggle open" onclick="toggleMenu(this)">
+        <span>⭐ お気に入り</span><span class="arrow">⋮</span>
+      </button>
+      <ul class="submenu open" id="favList"></ul>
+      <div id="dynamicBusinessMenu"></div>
+    </div>
+    <div class="menu-group">
+      <div class="group-title">システムメンテナンス</div>
+      <button class="accordion-toggle" onclick="toggleMenu(this)">
+        <span>設定・管理</span><span class="arrow">⋮</span>
+      </button>
+      <ul class="submenu">
+        <li><a class="nav-item" onclick="navigateAdminFromSidebar('user-management', 'ユーザー管理')"><span>ユーザー管理</span></a></li>
+        <li><a class="nav-item" onclick="navigateAdminFromSidebar('master-maintenance', 'マスタ保守')"><span>マスタ保守</span></a></li>
+      </ul>
+    </div>
+  </aside>
+  <div id="contextMenu">
+    <button id="btnFavToggle" onclick="handleFavToggle()"></button>
+  </div>
+  <div class="main-wrapper" id="main-split-wrapper">
+    <div class="main-content-panel">
+      <header class="main-header">
+        <h2 id="mainHeaderTitle">メインメニュー</h2>
+        <div class="dropdown">
+          <button class="user-menu-btn dropdown-toggle" type="button" id="userMenuButton" data-bs-toggle="dropdown" aria-expanded="false">👤 損保 太郎 さん</button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item logout-link" href="#" onclick="handleLogout(event)">🚪 ログアウト</a></li>
+          </ul>
+        </div>
+      </header>
+      <div class="input-pane" id="input-pane" style="background-color: #f0f0f0;">
+        <div class="access-form-wrapper" id="input-scale-wrapper" style="position: relative;">
+          <form id="fMainMenuForm" class="h-100">
+            
+            <div style=" position: relative; width: 100%; height: 491px; background-color: #e3dbe6;">
+              
+              <div class="access-absolute-item" style="position: absolute; left: 491px; top: 7px; width: 416px; height: 97px; z-index: 17; display: block;  line-height: 1.1; justify-content: center; text-align: center; background-color: #004080; color: #ffffff; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 35pt; font-weight: 600; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル0" style="display: block; align-items: flex-start; justify-content: center; text-align: center; white-space: normal; word-break: break-all; overflow: hidden; "><span>費用・利益証券<br>（汎用証券）</span></label>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 529px; top: 116px; width: 303px; height: 53px; z-index: 18; line-height: 1.1; text-align: left; background-color: #f0f0f0; color: #0000a0; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 32pt; font-weight: 700; word-break: break-all; ">
+                <button type="button" class="access-btn shadow-sm" id="cmd1" data-original-name="コマンド1" tabindex="2">データ入力</button>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 529px; top: 190px; width: 303px; height: 53px; z-index: 19; line-height: 1.1; text-align: left; background-color: #f0f0f0; color: #008000; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 32pt; font-weight: 700; word-break: break-all; ">
+                <button type="button" class="access-btn shadow-sm" id="cmd2" data-original-name="コマンド2" tabindex="3">データ訂正</button>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 529px; top: 265px; width: 303px; height: 53px; z-index: 20; line-height: 1.1; text-align: left; background-color: #f0f0f0; color: #800040; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 32pt; font-weight: 700; word-break: break-all; ">
+                <button type="button" class="access-btn shadow-sm" id="cmd3" data-original-name="コマンド3" tabindex="4">印刷処理</button>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 529px; top: 340px; width: 303px; height: 53px; z-index: 21; line-height: 1.1; text-align: left; background-color: #f0f0f0; color: #ff0000; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 32pt; font-weight: 700; word-break: break-all; ">
+                <button type="button" class="access-btn shadow-sm" id="cmd4" data-original-name="コマンド4" tabindex="5">削除処理</button>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 529px; top: 415px; width: 303px; height: 53px; z-index: 22; line-height: 1.1; text-align: left; background-color: #f0f0f0; color: #408080; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 32pt; font-weight: 700; word-break: break-all; ">
+                <button type="button" class="access-btn shadow-sm" id="cmd5" data-original-name="コマンド5">終　　了</button>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 363px; top: 112px; width: 129px; height: 30px; z-index: 23; line-height: 1.1; text-align: left; color: #0080ff; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 20pt; font-weight: 700; word-break: break-all; ">
+                <input type="text" class="access-input" id="nmReg" data-original-name="氏名登録" control-source="nmReg" th:field="*{nmReg}" style="border: none; background-color: #ffffff;"  tabindex="1" disabled readonly />
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 205px; top: 112px; width: 154px; height: 30px; z-index: 24; display: block;  line-height: 1.1; justify-content: center; text-align: center; background-color: #0080ff; color: #ffffff; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 20pt; font-weight: 700; white-space: nowrap; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル17" style="display: block; align-items: center; justify-content: center; text-align: center; white-space: nowrap; overflow: hidden; "><span>イニシャル</span></label>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 235px; top: 156px; width: 217px; height: 34px; z-index: 25; display: block;  line-height: 1.1; justify-content: center; text-align: center; background-color: transparent; color: #ff0000; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 25pt; font-weight: 800; white-space: nowrap; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル28" style="display: block; align-items: center; justify-content: center; text-align: center; white-space: nowrap; overflow: hidden; "><span>ＳＣ不要</span></label>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 196px; top: 325px; width: 303px; height: 133px; z-index: 26; display: block;  line-height: 1.1; justify-content: flex-start; text-align: left; background-color: transparent; color: #6f3198; font-family: 'HGP創英角ﾎﾟｯﾌﾟ体', sans-serif; font-size: 20pt; font-weight: 700; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル33" style="display: block; align-items: flex-start; justify-content: flex-start; text-align: left; white-space: normal; word-break: break-all; overflow: hidden; "><span>・海外非常事態費用証券<br>・医療業務妨害費用証券<br>　も使用する。</span></label>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 857px; top: 226px; width: 367px; height: 103px; z-index: 27; display: block;  line-height: 1.1; justify-content: flex-start; text-align: left; background-color: transparent; color: #3333ff; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 18pt; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル34" style="display: block; align-items: flex-start; justify-content: flex-start; text-align: left; white-space: normal; word-break: break-all; overflow: hidden; "><span>２画面目　免責金額を「円」単位から「千円」単位に変更<br>（申込書どおりに変更）<br>★券面訂正時の単位に注意</span></label>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 215px; top: 216px; width: 276px; height: 102px; z-index: 28; display: block;  line-height: 1.1; justify-content: center; text-align: center; background-color: #000000; color: #ffffff; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 20pt; font-weight: 700; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル20" style="display: block; align-items: flex-start; justify-content: center; text-align: center; white-space: normal; word-break: break-all; overflow: hidden; "><span>平成２６年７月１日<br>以降始期</span></label>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 869px; top: 113px; width: 276px; height: 102px; z-index: 29; display: block;  line-height: 1.1; justify-content: center; text-align: center; background-color: #000000; color: #ffffff; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 20pt; font-weight: 700; word-break: break-all; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル36" style="display: block; align-items: flex-start; justify-content: center; text-align: center; white-space: normal; word-break: break-all; overflow: hidden; "><span>２０１４年７月１日<br>以降始期</span></label>
+              </div>
+              
+              <div class="access-absolute-item" style="position: absolute; left: 37px; top: 75px; width: 152px; height: 28px; z-index: 30; display: block;  line-height: 1.1; justify-content: center; text-align: center; background-color: transparent; color: #ed1c24; font-family: 'HG丸ｺﾞｼｯｸM-PRO', sans-serif; font-size: 20pt; font-weight: 700; white-space: nowrap; ">
+                <label class="access-label m-0 w-100 h-100" data-original-name="ラベル37" style="display: block; align-items: center; justify-content: center; text-align: center; white-space: nowrap; overflow: hidden; "><span>新元号対応</span></label>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../static/js/fMainMenu.js"></script>
+  <script src="../static/js/access-macro.js"></script>
+  <script src="../static/js/master-table.js"></script>
+  <script src="../static/js/testdata.js"></script>
+  <script src="../../static/js/bootstrap.bundle.min.js"></script>
+  <script src="../../static/js/access-common.js"></script>
+  <script src="../../static/js/layout-common.js"></script>
+  <script>
+    // ★画面固有のピンポイント連動依存マップ（計算式評価のみ）
+    const dependencies = {
+    };
+
+    const formulas = {
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,1374 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:v="http://schemas.microsoft.com/visio/2003/SVGExtensions/" width="11.6929in" height="8.26772in" viewBox="0 0 841.89 595.276" xml:space="preserve" color-interpolation-filters="sRGB" class="st22">
+	
+
+	<style type="text/css">
+	
+		.st1 {fill:#b3b3b3;stroke:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.72}
+		.st2 {fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.72}
+		.st3 {stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.24}
+		.st4 {stroke:#000000;stroke-dasharray:0,0.72;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.44}
+		.st5 {fill:none;stroke:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.72}
+		.st6 {fill:#000000;font-family:ＭＳ 明朝;font-size:0.833336em}
+		.st7 {fill:#000000;font-family:ＭＳ 明朝;font-size:0.75em}
+		.st8 {fill:#000000;font-family:ＭＳ 明朝;font-size:0.666664em}
+		.st9 {fill:#000000;font-family:ＭＳ 明朝;font-size:1.00001em}
+		.st10 {font-size:1em}
+		.st11 {font-size:0.499989em}
+		.st12 {fill:#000000;font-family:ＭＳ 明朝;font-size:0.541672em}
+		.st13 {fill:#000000;font-family:ＭＳ 明朝;font-size:0.499992em}
+		.st14 {fill:#000000;font-family:ＭＳ 明朝;font-size:0.583328em}
+		.st15 {fill:#000000;font-family:ＭＳ 明朝;font-size:0.450005em}
+		.st16 {font-size:0.624987em}
+		.st17 {fill:none;stroke:#000000;stroke-dasharray:0,0.72;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.44}
+		.st18 {fill:#000000;font-family:ＭＳ 明朝;font-size:0.416656em}
+		.st19 {fill:#000000;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.24}
+		.st20 {fill:#000000;font-family:ＭＳ 明朝;font-size:1.08334em;font-weight:bold}
+		.st21 {stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.72}
+		.st22 {fill:none;fill-rule:evenodd;font-size:12px;overflow:visible;stroke-linecap:square;stroke-miterlimit:3}
+	
+	</style>
+
+	<g>
+		<title>ページ - 1</title>
+		
+		<g id="shape188-1" transform="translate(399.685,-172.913)">
+			<title>処理.64</title>
+			
+			<rect x="0" y="581.102" width="113.386" height="14.1732" class="st1"/>
+		</g>
+		<g id="shape177-3" transform="translate(428.031,-53.8583)">
+			<title>処理.6</title>
+			
+			<rect x="0" y="566.929" width="85.0394" height="28.3465" class="st1"/>
+		</g>
+		<g id="shape130-5" transform="translate(464.882,-398.268)">
+			<title>処理.8</title>
+			
+			<rect x="0" y="544.252" width="8.50394" height="51.0236" class="st1"/>
+		</g>
+		<g id="shape129-7" transform="translate(442.205,-398.268)">
+			<title>処理.142</title>
+			
+			<rect x="0" y="544.252" width="29.7638" height="51.0236" rx="5.66929" ry="5.66929" class="st1"/>
+		</g>
+		<g id="shape118-9" transform="translate(453.543,-470.551)">
+			<title>処理.7</title>
+			
+			<rect x="0" y="549.921" width="8.50394" height="45.3543" class="st1"/>
+		</g>
+		<g id="shape117-11" transform="translate(442.205,-470.551)">
+			<title>処理.140</title>
+			
+			<rect x="0" y="549.921" width="18.4252" height="45.3543" rx="5.66929" ry="5.66929" class="st1"/>
+		</g>
+		<g id="shape95-13" transform="translate(53.8583,-192.756)">
+			<title>処理.11</title>
+			
+			<rect x="0" y="413.858" width="22.6772" height="181.417" class="st1"/>
+		</g>
+		<g id="shape96-15" transform="translate(68.0315,-187.087)">
+			<title>処理.96</title>
+			
+			<rect x="0" y="589.606" width="8.50394" height="5.66929" class="st1"/>
+		</g>
+		<g id="shape94-17" transform="translate(53.8583,-187.087)">
+			<title>処理.52</title>
+			
+			<rect x="0" y="578.268" width="19.8425" height="17.0079" rx="5.66929" ry="5.66929" class="st1"/>
+		</g>
+		<g id="shape92-19" transform="translate(53.8583,-425.197)">
+			<title>処理.13</title>
+			
+			<rect x="0" y="481.89" width="17.0079" height="113.386" rx="5.66929" ry="5.66929" class="st1"/>
+		</g>
+		<g id="shape93-21" transform="translate(65.1969,-425.197)">
+			<title>処理.12</title>
+			
+			<rect x="0" y="481.89" width="11.3386" height="113.386" class="st1"/>
+		</g>
+		<g id="shape2-23" transform="translate(53.8583,-425.197)">
+			<title>処理.2</title>
+			
+			<rect x="0" y="481.89" width="260.787" height="113.386" rx="4.25197" ry="4.25197" class="st2"/>
+		</g>
+		<g id="shape4-25" transform="translate(53.8583,-187.087)">
+			<title>処理.4</title>
+			
+			<rect x="0" y="374.173" width="311.811" height="221.102" rx="4.25197" ry="4.25197" class="st2"/>
+		</g>
+		<g id="shape7-27" transform="translate(671.811,221.102) rotate(90)">
+			<title>シート.7</title>
+			<path d="M0 595.28 L289.13 595.28" class="st3"/>
+		</g>
+		<g id="shape8-30" transform="translate(-481.89,408.189) rotate(-90)">
+			<title>シート.8</title>
+			<path d="M0 595.28 L221.1 595.28" class="st3"/>
+		</g>
+		<g id="shape9-33" transform="translate(53.8583,-374.173)">
+			<title>シート.9</title>
+			<path d="M0 595.28 L311.81 595.28" class="st3"/>
+		</g>
+		<g id="shape10-36" transform="translate(76.5354,-345.827)">
+			<title>シート.10</title>
+			<path d="M0 595.28 L289.13 595.28" class="st3"/>
+		</g>
+		<g id="shape11-39" transform="translate(76.5354,-317.48)">
+			<title>シート.11</title>
+			<path d="M0 595.28 L289.13 595.28" class="st3"/>
+		</g>
+		<g id="shape12-42" transform="translate(76.5354,-289.134)">
+			<title>シート.12</title>
+			<path d="M0 595.28 L289.13 595.28" class="st3"/>
+		</g>
+		<g id="shape13-45" transform="translate(53.8583,-85.0394)">
+			<title>処理.3</title>
+			
+			<rect x="0" y="493.228" width="311.811" height="102.047" rx="4.25197" ry="4.25197" class="st2"/>
+		</g>
+		<g id="shape15-47" transform="translate(76.5354,-262.205)">
+			<title>シート.15</title>
+			<path d="M0 595.28 L138.9 595.28" class="st3"/>
+		</g>
+		<g id="shape16-50" transform="translate(76.5354,-235.276)">
+			<title>シート.16</title>
+			<path d="M0 595.28 L289.13 595.28" class="st3"/>
+		</g>
+		<g id="shape17-53" transform="translate(365.669,979.37) rotate(180)">
+			<title>シート.17</title>
+			<path d="M0 595.28 L252.28 595.28" class="st3"/>
+		</g>
+		<g id="shape18-56" transform="translate(249.449,-262.205)">
+			<title>シート.18</title>
+			<path d="M0 595.28 L116.22 595.28" class="st3"/>
+		</g>
+		<g id="shape19-59" transform="translate(-379.843,360) rotate(-90)">
+			<title>シート.19</title>
+			<path d="M0 595.28 L53.86 595.28" class="st3"/>
+		</g>
+		<g id="shape20-62" transform="translate(-345.827,360) rotate(-90)">
+			<title>シート.20</title>
+			<path d="M0 595.28 L53.86 595.28" class="st3"/>
+		</g>
+		<g id="shape21-65" transform="translate(-340.157,277.795) rotate(-90)">
+			<title>シート.21</title>
+			<path d="M0 595.28 L28.35 595.28" class="st3"/>
+		</g>
+		<g id="shape22-68" transform="translate(-328.819,277.795) rotate(-90)">
+			<title>シート.22</title>
+			<path d="M0 595.28 L28.35 595.28" class="st3"/>
+		</g>
+		<g id="shape23-71" transform="translate(76.5354,-155.906)">
+			<title>シート.23</title>
+			<path d="M0 595.28 L289.13 595.28" class="st3"/>
+		</g>
+		<g id="shape24-74" transform="translate(76.5354,-124.724)">
+			<title>シート.24</title>
+			<path d="M0 595.28 L289.13 595.28" class="st3"/>
+		</g>
+		<g id="shape25-77" transform="translate(113.386,-104.882)">
+			<title>シート.25</title>
+			<path d="M0 595.28 L252.28 595.28" class="st3"/>
+		</g>
+		<g id="shape26-80" transform="translate(-481.89,510.236) rotate(-90)">
+			<title>シート.26</title>
+			<path d="M0 595.28 L39.69 595.28" class="st3"/>
+		</g>
+		<g id="shape27-83" transform="translate(-357.165,510.236) rotate(-90)">
+			<title>シート.27</title>
+			<path d="M0 595.28 L39.69 595.28" class="st3"/>
+		</g>
+		<g id="shape28-86" transform="translate(53.8583,-53.8583)">
+			<title>処理.16</title>
+			
+			<rect x="0" y="564.094" width="311.811" height="31.1811" rx="4.25197" ry="4.25197" class="st2"/>
+		</g>
+		<g id="shape29-88" transform="translate(-357.165,541.417) rotate(-90)">
+			<title>シート.29</title>
+			<path d="M0 595.28 L31.18 595.28" class="st3"/>
+		</g>
+		<g id="shape30-91" transform="translate(-518.74,170.079) rotate(-90)">
+			<title>シート.30</title>
+			<path d="M0 595.28 L113.39 595.28" class="st3"/>
+		</g>
+		<g id="shape31-94" transform="translate(-260.787,470.551) rotate(-90)">
+			<title>シート.31</title>
+			<path d="M0 595.28 L62.36 595.28" class="st3"/>
+		</g>
+		<g id="shape32-97" transform="translate(-297.638,470.551) rotate(-90)">
+			<title>シート.32</title>
+			<path d="M0 595.28 L62.36 595.28" class="st3"/>
+		</g>
+		<g id="shape33-100" transform="translate(-334.488,470.551) rotate(-90)">
+			<title>シート.33</title>
+			<path d="M0 595.28 L62.36 595.28" class="st3"/>
+		</g>
+		<g id="shape34-103" transform="translate(-371.339,439.37) rotate(-90)">
+			<title>シート.34</title>
+			<path d="M0 595.28 L31.18 595.28" class="st3"/>
+		</g>
+		<g id="shape35-106" transform="translate(-408.189,439.37) rotate(-90)">
+			<title>シート.35</title>
+			<path d="M0 595.28 L31.18 595.28" class="st3"/>
+		</g>
+		<g id="shape36-109" transform="translate(-445.039,439.37) rotate(-90)">
+			<title>シート.36</title>
+			<path d="M0 595.28 L31.18 595.28" class="st3"/>
+		</g>
+		<g id="shape37-112" transform="translate(-481.89,439.37) rotate(-90)">
+			<title>シート.37</title>
+			<path d="M0 595.28 L31.18 595.28" class="st3"/>
+		</g>
+		<g id="shape38-115" transform="translate(-481.89,470.551) rotate(-90)">
+			<title>シート.38</title>
+			<path d="M0 595.28 L31.18 595.28" class="st4"/>
+		</g>
+		<g id="shape39-118" transform="translate(-425.197,470.551) rotate(-90)">
+			<title>シート.39</title>
+			<path d="M0 595.28 L31.18 595.28" class="st3"/>
+		</g>
+		<g id="shape42-121" transform="translate(442.205,-470.551)">
+			<title>処理.42</title>
+			
+			<rect x="0" y="549.921" width="184.252" height="45.3543" rx="4.25197" ry="4.25197" class="st2"/>
+		</g>
+		<g id="shape45-123" transform="translate(-133.228,124.724) rotate(-90)">
+			<title>シート.45</title>
+			<path d="M0 595.28 L45.35 595.28" class="st3"/>
+		</g>
+		<g id="shape46-126" transform="translate(-121.89,197.008) rotate(-90)">
+			<title>シート.46</title>
+			<path d="M0 595.28 L51.02 595.28" class="st3"/>
+		</g>
+		<g id="shape49-129" transform="translate(365.669,-187.087)">
+			<title>処理.49</title>
+			
+			<rect x="0" y="405.354" width="260.787" height="189.921" rx="4.25197" ry="4.25197" class="st2"/>
+		</g>
+		<g id="shape51-131" transform="translate(365.669,-53.8583)">
+			<title>処理.51</title>
+			
+			<rect x="0" y="462.047" width="260.787" height="133.228" rx="4.25197" ry="4.25197" class="st2"/>
+		</g>
+		<g id="shape52-133" transform="translate(-195.591,541.417) rotate(-90)">
+			<title>シート.52</title>
+			<path d="M0 595.28 L323.15 595.28" class="st3"/>
+		</g>
+		<g id="shape53-136" transform="translate(365.669,-328.819)">
+			<title>シート.53</title>
+			<path d="M0 595.28 L260.79 595.28" class="st3"/>
+		</g>
+		<g id="shape54-139" transform="translate(365.669,-300.472)">
+			<title>シート.54</title>
+			<path d="M0 595.28 L260.79 595.28" class="st3"/>
+		</g>
+		<g id="shape55-142" transform="translate(365.669,-274.961)">
+			<title>シート.55</title>
+			<path d="M0 595.28 L260.79 595.28" class="st3"/>
+		</g>
+		<g id="shape56-145" transform="translate(399.685,-249.449)">
+			<title>シート.56</title>
+			<path d="M0 595.28 L226.77 595.28" class="st3"/>
+		</g>
+		<g id="shape57-148" transform="translate(365.669,-223.937)">
+			<title>シート.57</title>
+			<path d="M0 595.28 L260.79 595.28" class="st3"/>
+		</g>
+		<g id="shape58-151" transform="translate(-82.2047,371.339) rotate(-90)">
+			<title>シート.58</title>
+			<path d="M0 595.28 L51.02 595.28" class="st3"/>
+		</g>
+		<g id="shape59-154" transform="translate(-39.685,371.339) rotate(-90)">
+			<title>シート.59</title>
+			<path d="M0 595.28 L25.51 595.28" class="st3"/>
+		</g>
+		<g id="shape60-157" transform="translate(365.669,-172.913)">
+			<title>シート.60</title>
+			<path d="M0 595.28 L260.79 595.28" class="st3"/>
+		</g>
+		<g id="shape61-160" transform="translate(365.669,-150.236)">
+			<title>シート.61</title>
+			<path d="M0 595.28 L260.79 595.28" class="st3"/>
+		</g>
+		<g id="shape62-163" transform="translate(365.669,-127.559)">
+			<title>シート.62</title>
+			<path d="M0 595.28 L260.79 595.28" class="st3"/>
+		</g>
+		<g id="shape63-166" transform="translate(365.669,-104.882)">
+			<title>シート.63</title>
+			<path d="M0 595.28 L260.79 595.28" class="st3"/>
+		</g>
+		<g id="shape64-169" transform="translate(365.669,-82.2047)">
+			<title>シート.64</title>
+			<path d="M0 595.28 L260.79 595.28" class="st3"/>
+		</g>
+		<g id="shape65-172" transform="translate(-82.2047,541.417) rotate(-90)">
+			<title>シート.65</title>
+			<path d="M0 595.28 L133.23 595.28" class="st3"/>
+		</g>
+		<g id="shape66-175" transform="translate(-167.244,541.417) rotate(-90)">
+			<title>シート.66</title>
+			<path d="M0 595.28 L28.35 595.28" class="st3"/>
+		</g>
+		<g id="shape67-178" transform="translate(474.803,-525.827)">
+			<title>シート.67</title>
+			<path d="M0 595.28 L137.48 595.28" class="st3"/>
+		</g>
+		<g id="shape68-181" transform="translate(111.969,-389.906) scale(-1,1)">
+			<title>処理.10</title>
+			<desc>被保険者</desc>
+			
+			
+			
+			<rect x="0" y="579.685" width="56.6929" height="15.5906" class="st5"/>
+			<text x="-5.469em -4.046em -2.623em -1.2em" y="590.48" transform="scale(-1,1)" class="st6">被保険者</text>		</g>
+		<g id="shape70-184" transform="translate(111.969,-375.591) scale(-1,1)">
+			<title>処理.58</title>
+			<desc>氏名</desc>
+			
+			
+			
+			<rect x="0" y="581.102" width="56.6929" height="14.1732" class="st5"/>
+			<text x="-5.469em -1.2em" y="591.19" transform="scale(-1,1)" class="st6">氏名</text>		</g>
+		<g id="shape71-187" transform="translate(110.551,-348.661) scale(-1,1)">
+			<title>処理.60</title>
+			<desc>馬名</desc>
+			
+			
+			
+			<rect x="0" y="572.598" width="31.1811" height="22.6772" class="st5"/>
+			<text x="-3.242em -1.222em" y="586.64" transform="scale(-1,1)" class="st7">馬名</text>		</g>
+		<g id="shape72-190" transform="translate(110.551,-320.315) scale(-1,1)">
+			<title>処理.61</title>
+			<desc>種類</desc>
+			
+			
+			
+			<rect x="0" y="572.598" width="31.1811" height="22.6772" class="st5"/>
+			<text x="-3.242em -1.222em" y="586.64" transform="scale(-1,1)" class="st7">種類</text>		</g>
+		<g id="shape73-193" transform="translate(113.386,-291.969) scale(-1,1)">
+			<title>処理.62</title>
+			<desc>生年月日</desc>
+			
+			
+			
+			<rect x="0" y="572.598" width="36.8504" height="22.6772" class="st5"/>
+			<text x="-34.43" y="586.34" transform="scale(-1,1)" class="st8">生年月日</text>		</g>
+		<g id="shape74-196" transform="translate(110.551,-262.205) scale(-1,1)">
+			<title>処理.63</title>
+			<desc>産地</desc>
+			
+			
+			
+			<rect x="0" y="568.346" width="31.1811" height="26.9291" class="st5"/>
+			<text x="-3.242em -1.222em" y="584.51" transform="scale(-1,1)" class="st7">産地</text>		</g>
+		<g id="shape75-199" transform="translate(110.551,-235.276) scale(-1,1)">
+			<title>処理.65</title>
+			<desc>毛色</desc>
+			
+			
+			
+			<rect x="0" y="568.346" width="31.1811" height="26.9291" class="st5"/>
+			<text x="-3.242em -1.222em" y="584.51" transform="scale(-1,1)" class="st7">毛色</text>		</g>
+		<g id="shape76-202" transform="translate(110.551,-200.551) scale(-1,1)">
+			<title>処理.67</title>
+			<desc>血統</desc>
+			
+			
+			
+			<rect x="0" y="575.433" width="31.1811" height="19.8425" class="st5"/>
+			<text x="-3.242em -1.222em" y="588.05" transform="scale(-1,1)" class="st7">血統</text>		</g>
+		<g id="shape77-205" transform="translate(131.528,-214.016) scale(-1,1)">
+			<title>処理.90</title>
+			<desc>父</desc>
+			
+			
+			
+			<rect x="0" y="576.85" width="17.0079" height="18.4252" class="st5"/>
+			<text x="-1.445em" y="588.76" transform="scale(-1,1)" class="st7">父</text>		</g>
+		<g id="shape78-208" transform="translate(131.528,-189.921) scale(-1,1)">
+			<title>処理.93</title>
+			<desc>母</desc>
+			
+			
+			
+			<rect x="0" y="576.85" width="17.0079" height="18.4252" class="st5"/>
+			<text x="-1.445em" y="588.76" transform="scale(-1,1)" class="st7">母</text>		</g>
+		<g id="shape79-211" transform="translate(75.8268,-187.087) scale(-1,1)">
+			<title>処理.59</title>
+			<desc>被　　 保　　 険　　馬</desc>
+			
+			
+			
+			<rect x="0" y="408.189" width="21.2598" height="187.087" class="st5"/>
+			<text x="-16.63" y="440.53" transform="scale(-1,1)" class="st9">被　<tspan x="-16.63" dy="1.2em" class="st10">　</tspan><tspan x="-16.63" dy="1.2em" class="st10">　</tspan> <tspan x="-16.63" dy="1.2em" class="st10">保　</tspan><tspan x="-16.63" dy="1.2em" class="st10">　</tspan><tspan x="-16.63" dy="1.2em" class="st10">　</tspan> <tspan x="-16.63" dy="1.2em" class="st10">険 </tspan><tspan x="-16.63" dy="1.2em" class="st10">　　</tspan><tspan x="-16.63" dy="1.2em" class="st10">　</tspan><tspan x="-16.63" dy="1.2em" class="st10">馬</tspan></text>		</g>
+		<g id="shape80-223" transform="translate(75.8268,-86.4567) scale(-1,1)">
+			<title>処理.134</title>
+			<desc>特　約　条　項</desc>
+			
+			
+			
+			<rect x="0" y="496.063" width="21.2598" height="99.2126" class="st5"/>
+			<text x="-16.63" y="516.87" transform="scale(-1,1)" class="st9">特<tspan x="-13.63" dy="1.5em" class="st11">　</tspan><tspan x="-16.63" dy="1.05em" class="st10">約</tspan><tspan x="-13.63" dy="1.5em" class="st11">　</tspan><tspan x="-16.63" dy="1.05em" class="st10">条</tspan><tspan x="-13.63" dy="1.5em" class="st11">　</tspan><tspan x="-16.63" dy="1.05em" class="st10">項</tspan></text>		</g>
+		<g id="shape82-232" transform="translate(76.5354,-527.244)">
+			<title>処理.82</title>
+			<desc>郵便番号</desc>
+			
+			
+			
+			<rect x="0" y="585.354" width="32.5984" height="9.92126" class="st5"/>
+			<text x="2" y="592.27" class="st12">郵便番号</text>		</g>
+		<g id="shape84-235" transform="translate(76.5354,-507.402)">
+			<title>処理.84</title>
+			<desc>住所</desc>
+			
+			
+			
+			<rect x="0" y="581.102" width="24.0945" height="14.1732" class="st5"/>
+			<text x="0.25em 1.762em" y="590.59" class="st8">住所</text>		</g>
+		<g id="shape86-238" transform="translate(76.5354,-464.882)">
+			<title>処理.86</title>
+			<desc>氏名</desc>
+			
+			
+			
+			<rect x="0" y="581.102" width="24.0945" height="14.1732" class="st5"/>
+			<text x="0.25em 1.762em" y="590.59" class="st8">氏名</text>		</g>
+		<g id="shape88-241" transform="translate(283.465,-440.22)">
+			<title>処理.88</title>
+			<desc>様</desc>
+			
+			
+			
+			<rect x="0" y="581.953" width="15.5906" height="13.3228" class="st5"/>
+			<text x="0.167em" y="592.21" class="st9">様</text>		</g>
+		<g id="shape91-244" transform="translate(75.8268,-425.197) scale(-1,1)">
+			<title>処理.242</title>
+			<desc>保　険　契　約　者</desc>
+			
+			
+			
+			<rect x="0" y="481.89" width="21.2598" height="113.386" class="st5"/>
+			<text x="-16.63" y="498.98" transform="scale(-1,1)" class="st9">保<tspan x="-13.63" dy="1.5em" class="st11">　</tspan><tspan x="-16.63" dy="1.05em" class="st10">険</tspan><tspan x="-13.63" dy="1.5em" class="st11">　</tspan><tspan x="-16.63" dy="1.05em" class="st10">契</tspan><tspan x="-13.63" dy="1.5em" class="st11">　</tspan><tspan x="-16.63" dy="1.05em" class="st10">約</tspan><tspan x="-13.63" dy="1.5em" class="st11">　</tspan><tspan x="-16.63" dy="1.05em" class="st10">者</tspan></text>		</g>
+		<g id="shape97-255" transform="translate(113.386,-399.685)">
+			<title>処理.57</title>
+			<desc>(記入がない場合は契約者に同じ)</desc>
+			
+			
+			
+			<rect x="0" y="588.189" width="116.22" height="7.08661" class="st5"/>
+			<text x="2" y="593.53" class="st13">(記入がない場合は契約者に同じ)</text>		</g>
+		<g id="shape100-258" transform="translate(53.8583,-541.417)">
+			<title>処理.100</title>
+			<desc>契約日</desc>
+			
+			
+			
+			<rect x="0" y="585.354" width="28.3465" height="9.92126" class="st5"/>
+			<text x="2" y="592.71" class="st8">契約日</text>		</g>
+		<g id="shape101-261" transform="translate(82.2047,-541.417)">
+			<title>処理.101</title>
+			<desc>　　　　年　　月　　日</desc>
+			
+			
+			
+			<rect x="0" y="585.354" width="115.937" height="9.92126" class="st5"/>
+			<text x="5.447em" y="592.71" class="st8">年　<tspan x="&#10;&#9;&#9;&#9;&#9;&#9;&#9;&#9;6.746em 8.045em" dy="0em" class="st10">　　</tspan><tspan x="9.345em" dy="0em" class="st10">月　</tspan><tspan x="10.644em 11.943em" dy="0em" class="st10">　　</tspan><tspan x="13.242em" dy="0em" class="st10">日</tspan></text>		</g>
+		<g id="shape104-268" transform="translate(474.094,-525.827)">
+			<title>処理.23</title>
+			<desc>証券番号</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="38.2677" height="8.50394" class="st5"/>
+			<text x="3.13" y="593.42" class="st8">証券番号</text>		</g>
+		<g id="shape105-271" transform="translate(600.945,-525.827)">
+			<title>処理.15</title>
+			<desc>号</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="11.3386" height="8.50394" class="st5"/>
+			<text x="2" y="593.42" class="st8">号</text>		</g>
+		<g id="shape108-274" transform="translate(470.551,-515.906)">
+			<title>処理.108</title>
+			<desc>整理番号</desc>
+			
+			
+			
+			<rect x="0" y="585.354" width="35.4331" height="9.92126" class="st5"/>
+			<text x="2.72" y="592.12" class="st13">（整理番号</text>		</g>
+		<g id="shape109-277" transform="translate(600.945,-515.906)">
+			<title>処理.109</title>
+			
+			
+			
+			<rect x="0" y="585.354" width="7.08661" height="9.92126" class="st5"/>
+			<text x="2" y="592.12" class="st13">）</text>		</g>
+		<g id="shape110-280" transform="translate(462.047,-504.567)">
+			<title>処理.74</title>
+			<desc>年 　 月 　日</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="104.882" height="8.50394" class="st5"/>
+			<text x="44.44" y="593.42" class="st8">年 　 月 　日</text>		</g>
+		<g id="shape111-283" transform="translate(462.047,-490.394)">
+			<title>処理.211</title>
+			<desc>年 　 月 　日</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="104.882" height="8.50394" class="st5"/>
+			<text x="44.44" y="593.42" class="st8">年 　 月 　日</text>		</g>
+		<g id="shape112-286" transform="translate(592.441,-504.567)">
+			<title>処理.20</title>
+			<desc>時から</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="31.1811" height="8.50394" class="st5"/>
+			<text x="3.59" y="593.42" class="st8">時から</text>		</g>
+		<g id="shape113-289" transform="translate(592.441,-490.394)">
+			<title>処理.21</title>
+			<desc>時まで</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="31.1811" height="8.50394" class="st5"/>
+			<text x="3.59" y="593.42" class="st8">時まで</text>		</g>
+		<g id="shape114-292" transform="translate(588.189,-470.551)">
+			<title>処理.22</title>
+			<desc>間</desc>
+			
+			
+			
+			<rect x="0" y="583.937" width="12.7559" height="11.3386" class="st5"/>
+			<text x="2.38" y="592.01" class="st8">間</text>		</g>
+		<g id="shape115-295" transform="translate(440.787,-498.898)">
+			<title>処理.79</title>
+			<desc>保険</desc>
+			
+			
+			
+			<rect x="0" y="581.102" width="22.6772" height="14.1732" class="st5"/>
+			<text x="0.222em 1.297em" y="590.89" class="st7">保険</text>		</g>
+		<g id="shape116-298" transform="translate(440.787,-473.386)">
+			<title>処理.17</title>
+			<desc>期間</desc>
+			
+			
+			
+			<rect x="0" y="581.102" width="22.6772" height="14.1732" class="st5"/>
+			<text x="0.222em 1.297em" y="590.89" class="st7">期間</text>		</g>
+		<g id="shape122-301" transform="translate(572.598,-424.488)">
+			<title>処理.122</title>
+			<desc>( 　　 )</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="56.6929" height="8.50394" class="st5"/>
+			<text x="4.35" y="593.42" class="st8">(　　　　 )</text>		</g>
+		<g id="shape124-304" transform="translate(572.598,-398.976)">
+			<title>処理.124</title>
+			<desc>(　　 )</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="56.6929" height="8.50394" class="st5"/>
+			<text x="4.35" y="593.42" class="st8">(　　　　 )</text>		</g>
+		<g id="shape125-307" transform="translate(442.205,-436.535)">
+			<title>処理.29</title>
+			<desc>代理店</desc>
+			
+			
+			
+			<rect x="0" y="585.354" width="31.1811" height="9.92126" class="st5"/>
+			<text x="0.286em 1.727em 3.169em" y="592.41" class="st14">代理店</text>		</g>
+		<g id="shape126-310" transform="translate(442.205,-426.614)">
+			<title>処理.30</title>
+			<desc>/仲立人</desc>
+			
+			
+			
+			<rect x="0" y="585.354" width="31.1811" height="9.92126" class="st5"/>
+			<text x="0.286em" y="592.41" class="st14">/<tspan x="0.913em&#10;&#9;&#9;&#9;&#9;&#9;&#9;&#9; 2.041em 3.169em" dy="0em" class="st10">仲立人</tspan></text>		</g>
+		<g id="shape127-314" transform="translate(442.205,-411.024)">
+			<title>処理.71</title>
+			<desc>当社</desc>
+			
+			
+			
+			<rect x="0" y="585.354" width="31.1811" height="9.92126" class="st5"/>
+			<text x="0.286em 3.169em" y="592.41" class="st14">当社</text>		</g>
+		<g id="shape128-317" transform="translate(442.205,-401.102)">
+			<title>処理.72</title>
+			<desc>営業店</desc>
+			
+			
+			
+			<rect x="0" y="585.354" width="31.1811" height="9.92126" class="st5"/>
+			<text x="0.286em 1.727em 3.169em" y="592.41" class="st14">営業店</text>		</g>
+		<g id="shape131-320" transform="translate(399.685,-345.827) scale(-1,1)">
+			<title>処理.200</title>
+			<desc>特徴</desc>
+			
+			
+			
+			<rect x="0" y="581.102" width="34.0157" height="14.1732" class="st5"/>
+			<text x="-3.557em -1.222em" y="590.89" transform="scale(-1,1)" class="st7">特徴</text>		</g>
+		<g id="shape132-323" transform="translate(399.685,-314.646) scale(-1,1)">
+			<title>処理.198</title>
+			<desc>使用</desc>
+			
+			
+			
+			<rect x="0" y="583.937" width="34.0157" height="11.3386" class="st5"/>
+			<text x="-3.557em -1.222em" y="592.31" transform="scale(-1,1)" class="st7">使用</text>		</g>
+		<g id="shape133-326" transform="translate(399.685,-303.307) scale(-1,1)">
+			<title>処理.199</title>
+			<desc>目的</desc>
+			
+			
+			
+			<rect x="0" y="583.937" width="34.0157" height="11.3386" class="st5"/>
+			<text x="-3.557em -1.222em" y="592.31" transform="scale(-1,1)" class="st7">目的</text>		</g>
+		<g id="shape134-329" transform="translate(405.354,-282.047) scale(-1,1)">
+			<title>処理.195</title>
+			<desc>出走条件</desc>
+			
+			
+			
+			<rect x="0" y="583.937" width="45.3543" height="11.3386" class="st5"/>
+			<text x="-38.68" y="592.01" transform="scale(-1,1)" class="st8">出走条件</text>		</g>
+		<g id="shape135-332" transform="translate(399.685,-243.78) scale(-1,1)">
+			<title>処理.185</title>
+			<desc>評価</desc>
+			
+			
+			
+			<rect x="0" y="583.937" width="34.0157" height="11.3386" class="st5"/>
+			<text x="-3.557em -1.222em" y="592.31" transform="scale(-1,1)" class="st7">評価</text>		</g>
+		<g id="shape136-335" transform="translate(399.685,-187.087) scale(-1,1)">
+			<title>処理.183</title>
+			<desc>主たる 飼養 管理</desc>
+			
+			
+			
+			<rect x="0" y="558.425" width="34.0157" height="36.8504" class="st5"/>
+			<text x="-3.557em" y="568.75" transform="scale(-1,1)" class="st7">主<tspan x="-2.39em -1.222em" dy="0em" class="st10">たる</tspan><tspan x="-3.557em -1.222em" dy="1.2em" class="st10">飼養</tspan><tspan x="-3.557em -1.222em" dy="1.2em" class="st10">管理</tspan></text>		</g>
+		<g id="shape137-341" transform="translate(399.685,-174.331) scale(-1,1)">
+			<title>処理.147</title>
+			<desc>区分</desc>
+			
+			
+			
+			<rect x="0" y="583.937" width="34.0157" height="11.3386" class="st5"/>
+			<text x="-3.557em -1.222em" y="592.31" transform="scale(-1,1)" class="st7">区分</text>		</g>
+		<g id="shape138-344" transform="translate(399.685,-155.197) scale(-1,1)">
+			<title>処理.145</title>
+			<desc>基本</desc>
+			
+			
+			
+			<rect x="0" y="583.937" width="34.0157" height="11.3386" class="st5"/>
+			<text x="-4.574em -1.286em" y="591.71" transform="scale(-1,1)" class="st14">基本</text>		</g>
+		<g id="shape141-347" transform="translate(401.102,-85.0394) scale(-1,1)">
+			<title>処理.144</title>
+			<desc>授胎能力 障害拡張担保</desc>
+			
+			
+			
+			<rect x="0" y="578.268" width="36.8504" height="17.0079" class="st5"/>
+			<text x="-6.454em -4.759em -3.065em -1.37em" y="585.15" transform="scale(-1,1)" class="st15">授胎能力<tspan x="-6.454em -5.437em -4.42em -3.404em -2.387em -1.37em" dy="1.2em" class="st10">障害拡張担保</tspan></text>		</g>
+		<g id="shape142-351" transform="translate(399.685,-58.1102) scale(-1,1)">
+			<title>処理.138</title>
+			<desc>保険料 区分</desc>
+			
+			
+			
+			<rect x="0" y="575.433" width="34.0157" height="19.8425" class="st5"/>
+			<text x="-4.574em -2.93em -1.286em" y="583.25" transform="scale(-1,1)" class="st14">保険料<tspan x="-4.574em -1.286em" dy="1.2em" class="st10">区分</tspan></text>		</g>
+		<g id="shape143-355" transform="translate(243.071,-321.732) scale(-1,1)">
+			<title>処理.70</title>
+			<desc>種</desc>
+			
+			
+			
+			<rect x="0" y="576.85" width="15.5906" height="18.4252" class="st5"/>
+			<text x="-1.366em" y="588.76" transform="scale(-1,1)" class="st7">種</text>		</g>
+		<g id="shape144-358" transform="translate(266.457,-317.48) scale(-1,1)">
+			<title>処理.73</title>
+			<desc>性　別</desc>
+			
+			
+			
+			<rect x="0" y="566.929" width="11.3386" height="28.3465" class="st5"/>
+			<text x="-9.34" y="575.7" transform="scale(-1,1)" class="st8">性<tspan x="-8.17" dy="1.38em" class="st16">　　</tspan><tspan x="-9.34" dy="1.087em" class="st10">別</tspan></text>		</g>
+		<g id="shape145-363" transform="translate(272.906,-326.693)">
+			<title>シート.145</title>
+			<path d="M0 590.67 A4.6063 4.6063 0 0 1 9.21 590.67 A4.6063 4.6063 0 0 1 0 590.67 Z" class="st17"/>
+		</g>
+		<g id="shape146-365" transform="translate(293.386,-327.402) scale(-1,1)">
+			<title>処理.80</title>
+			<desc>牡</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="8.50394" height="8.50394" class="st5"/>
+			<text x="-0.929em" y="593.12" transform="scale(-1,1)" class="st14">牡</text>		</g>
+		<g id="shape147-368" transform="translate(300.189,-326.693)">
+			<title>シート.147</title>
+			<path d="M0 590.67 A4.6063 4.6063 0 0 1 9.21 590.67 A4.6063 4.6063 0 0 1 0 590.67 Z" class="st17"/>
+		</g>
+		<g id="shape148-370" transform="translate(321.732,-327.402) scale(-1,1)">
+			<title>処理.81</title>
+			<desc>牝</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="8.50394" height="8.50394" class="st5"/>
+			<text x="-0.929em" y="593.12" transform="scale(-1,1)" class="st14">牝</text>		</g>
+		<g id="shape149-373" transform="translate(328.535,-326.693)">
+			<title>シート.149</title>
+			<path d="M0 590.67 A4.6063 4.6063 0 0 1 9.21 590.67 A4.6063 4.6063 0 0 1 0 590.67 Z" class="st17"/>
+		</g>
+		<g id="shape150-375" transform="translate(260.079,-293.74) scale(-1,1)">
+			<title>処理.85</title>
+			<desc>年 　月 　日</desc>
+			
+			
+			
+			<rect x="0" y="576.142" width="89.2913" height="19.1339" class="st5"/>
+			<text x="-9.699em" y="588.41" transform="scale(-1,1)" class="st7">年<tspan x="-8.551em -7.904em -7.256em" dy="0em" class="st10">   </tspan><tspan x="-6.608em" dy="0em" class="st10">　</tspan><tspan x="-5.461em" dy="0em" class="st10">月</tspan><tspan x="-4.313em -3.665em -3.018em" dy="0em" class="st10">   </tspan><tspan x="-2.37em" dy="0em" class="st10">　</tspan><tspan x="-1.222em" dy="0em" class="st10">日</tspan></text>		</g>
+		<g id="shape151-384" transform="translate(352.205,-293.386) scale(-1,1)">
+			<title>処理.151</title>
+			<desc>生まれ 　　 歳</desc>
+			
+			
+			
+			<rect x="0" y="575.433" width="97.7953" height="19.8425" class="st5"/>
+			<text x="-83" y="588.05" transform="scale(-1,1)" class="st7">生まれ　　　　　　歳</text>		</g>
+		<g id="shape152-387" transform="translate(248.031,-252.283) scale(-1,1)">
+			<title>処理.152</title>
+			<desc>登録</desc>
+			
+			
+			
+			<rect x="0" y="578.268" width="31.1811" height="17.0079" class="st5"/>
+			<text x="-3.242em -1.222em" y="589.47" transform="scale(-1,1)" class="st7">登録</text>		</g>
+		<g id="shape153-390" transform="translate(274.961,-279.213) scale(-1,1)">
+			<title>処理.87</title>
+			<desc>登録日</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="25.5118" height="8.50394" class="st5"/>
+			<text x="-23.26" y="593.12" transform="scale(-1,1)" class="st14">登録日</text>		</g>
+		<g id="shape155-393" transform="translate(355.039,-263.622) scale(-1,1)">
+			<title>処理.89</title>
+			<desc>年 　 月 　日</desc>
+			
+			
+			
+			<rect x="0" y="581.102" width="60.9449" height="14.1732" class="st5"/>
+			<text x="-58.47" y="590.29" transform="scale(-1,1)" class="st14">年　　月　　日</text>		</g>
+		<g id="shape156-396" transform="translate(121.89,-75.8268) scale(-1,1)">
+			<title>処理.137</title>
+			<desc>その他証券記載事項</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="68.0315" height="8.50394" class="st5"/>
+			<text x="-65.52" y="593.12" transform="scale(-1,1)" class="st14">その他証券記載事項</text>		</g>
+		<g id="shape157-399" transform="translate(263.055,-75.8268) scale(-1,1)">
+			<title>処理.132</title>
+			<desc>備考</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="24.378" height="8.50394" class="st5"/>
+			<text x="-3.197em -1.286em" y="593.12" transform="scale(-1,1)" class="st14">備考</text>		</g>
+		<g id="shape158-402" transform="translate(110.551,-109.134) scale(-1,1)">
+			<title>処理.158</title>
+			<desc>流死産</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="31.1811" height="8.50394" class="st5"/>
+			<text x="-4.169em -2.727em -1.286em" y="593.12" transform="scale(-1,1)" class="st14">流死産</text>		</g>
+		<g id="shape159-405" transform="translate(110.551,-100.63) scale(-1,1)">
+			<title>処理.125</title>
+			<desc>損害</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="31.1811" height="8.50394" class="st5"/>
+			<text x="-4.169em -1.286em" y="593.12" transform="scale(-1,1)" class="st14">損害</text>		</g>
+		<g id="shape160-408" transform="translate(110.551,-92.126) scale(-1,1)">
+			<title>処理.126</title>
+			<desc>担保</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="31.1811" height="8.50394" class="st5"/>
+			<text x="-4.169em -1.286em" y="593.12" transform="scale(-1,1)" class="st14">担保</text>		</g>
+		<g id="shape161-411" transform="translate(154.488,-116.22) scale(-1,1)">
+			<title>処理.127</title>
+			<desc>受胎種牡馬名</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="41.1024" height="8.50394" class="st5"/>
+			<text x="-39.1" y="592.82" transform="scale(-1,1)" class="st13">受胎種牡馬名</text>		</g>
+		<g id="shape162-414" transform="translate(136.063,-96.378) scale(-1,1)">
+			<title>処理.128</title>
+			<desc>種付料</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="22.6772" height="8.50394" class="st5"/>
+			<text x="-20.68" y="592.82" transform="scale(-1,1)" class="st13">種付料</text>		</g>
+		<g id="shape163-417" transform="translate(277.795,-116.22) scale(-1,1)">
+			<title>処理.130</title>
+			<desc>最終種付日</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="39.685" height="8.50394" class="st5"/>
+			<text x="-6.281em -5.044em -3.807em -2.57em -1.333em" y="592.82" transform="scale(-1,1)" class="st13">最終種付日</text>		</g>
+		<g id="shape164-420" transform="translate(277.795,-96.378) scale(-1,1)">
+			<title>処理.131</title>
+			<desc>分娩予定日</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="39.685" height="8.50394" class="st5"/>
+			<text x="-6.281em -5.044em -3.807em -2.57em -1.333em" y="592.82" transform="scale(-1,1)" class="st13">分娩予定日</text>		</g>
+		<g id="shape165-423" transform="translate(236.693,-94.9606) scale(-1,1)">
+			<title>処理.129</title>
+			<desc>円</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="11.3386" height="8.50394" class="st5"/>
+			<text x="-9.34" y="593.72" transform="scale(-1,1)" class="st7">円</text>		</g>
+		<g id="shape166-426" transform="translate(351.496,-104.882) scale(-1,1)">
+			<title>処理.133</title>
+			<desc>年　　 月 　　日</desc>
+			
+			
+			
+			<rect x="0" y="583.937" width="68.0315" height="11.3386" class="st5"/>
+			<text x="-64.02" y="591.41" transform="scale(-1,1)" class="st13">年　　月　　日</text>		</g>
+		<g id="shape167-429" transform="translate(351.496,-85.0394) scale(-1,1)">
+			<title>処理.136</title>
+			<desc>年　　月　　日</desc>
+			
+			
+			
+			<rect x="0" y="583.937" width="68.0315" height="11.3386" class="st5"/>
+			<text x="-64.02" y="591.41" transform="scale(-1,1)" class="st13">年　　月　　日</text>		</g>
+		<g id="shape169-432" transform="translate(411.024,-38.2677)">
+			<title>処理.169</title>
+			<desc>保険証券作成日</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="70.8661" height="8.50394" class="st5"/>
+			<text x="2" y="593.72" class="st7">保険証券作成日</text>		</g>
+		<g id="shape171-435" transform="translate(493.228,-38.2677)">
+			<title>処理.171</title>
+			<desc>　　　　年　　月　　日</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="111.969" height="8.50394" class="st5"/>
+			<text x="38" y="593.72" class="st7">年　　月　　日</text>		</g>
+		<g id="shape172-438" transform="translate(430.866,-56.6929)">
+			<title>処理.47</title>
+			<desc>合計保険料</desc>
+			
+			
+			
+			<rect x="0" y="572.598" width="79.3701" height="22.6772" class="st5"/>
+			<text x="0.2em 1.834em 3.469em 5.103em 6.737em" y="586.94" class="st6">合計保険料</text>		</g>
+		<g id="shape173-441" transform="translate(401.102,-70.5118)">
+			<title>シート.173</title>
+			<path d="M0 590.67 A4.6063 4.6063 0 0 1 9.21 590.67 A4.6063 4.6063 0 0 1 0 590.67 Z" class="st17"/>
+		</g>
+		<g id="shape174-443" transform="translate(401.102,-56.6929)">
+			<title>シート.174</title>
+			<path d="M0 590.67 A4.6063 4.6063 0 0 1 9.21 590.67 A4.6063 4.6063 0 0 1 0 590.67 Z" class="st17"/>
+		</g>
+		<g id="shape175-445" transform="translate(428.031,-70.8661) scale(-1,1)">
+			<title>処理.139</title>
+			<desc>確定</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="18.4252" height="8.50394" class="st5"/>
+			<text x="-16.21" y="593.12" transform="scale(-1,1)" class="st14">確定</text>		</g>
+		<g id="shape176-448" transform="translate(428.031,-56.6929) scale(-1,1)">
+			<title>処理.143</title>
+			<desc>暫定</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="18.4252" height="8.50394" class="st5"/>
+			<text x="-16.21" y="593.12" transform="scale(-1,1)" class="st14">暫定</text>		</g>
+		<g id="shape178-451" transform="translate(625.89,-70.8661) scale(-1,1)">
+			<title>処理.182</title>
+			<desc>円</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="11.3386" height="8.50394" class="st5"/>
+			<text x="-9.34" y="593.42" transform="scale(-1,1)" class="st8">円</text>		</g>
+		<g id="shape179-454" transform="translate(625.89,-161.575) scale(-1,1)">
+			<title>処理.179</title>
+			<desc>円</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="11.3386" height="8.50394" class="st5"/>
+			<text x="-9.34" y="593.42" transform="scale(-1,1)" class="st8">円</text>		</g>
+		<g id="shape180-457" transform="translate(625.89,-138.898) scale(-1,1)">
+			<title>処理.180</title>
+			<desc>円</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="11.3386" height="8.50394" class="st5"/>
+			<text x="-9.34" y="593.42" transform="scale(-1,1)" class="st8">円</text>		</g>
+		<g id="shape181-460" transform="translate(625.89,-116.22) scale(-1,1)">
+			<title>処理.153</title>
+			<desc>円</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="11.3386" height="8.50394" class="st5"/>
+			<text x="-9.34" y="593.42" transform="scale(-1,1)" class="st8">円</text>		</g>
+		<g id="shape182-463" transform="translate(625.89,-93.5433) scale(-1,1)">
+			<title>処理.182</title>
+			<desc>円</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="11.3386" height="8.50394" class="st5"/>
+			<text x="-9.34" y="593.42" transform="scale(-1,1)" class="st8">円</text>		</g>
+		<g id="shape183-466" transform="translate(512.787,-161.575) scale(-1,1)">
+			<title>処理.150</title>
+			<desc>円</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="11.3386" height="8.50394" class="st5"/>
+			<text x="-9.34" y="593.42" transform="scale(-1,1)" class="st8">円</text>		</g>
+		<g id="shape184-469" transform="translate(512.787,-138.898) scale(-1,1)">
+			<title>処理.149</title>
+			<desc>円</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="11.3386" height="8.50394" class="st5"/>
+			<text x="-9.34" y="593.42" transform="scale(-1,1)" class="st8">円</text>		</g>
+		<g id="shape185-472" transform="translate(512.787,-116.22) scale(-1,1)">
+			<title>処理.148</title>
+			<desc>円</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="11.3386" height="8.50394" class="st5"/>
+			<text x="-9.34" y="593.42" transform="scale(-1,1)" class="st8">円</text>		</g>
+		<g id="shape186-475" transform="translate(620.787,-173.622) scale(-1,1)">
+			<title>処理.215</title>
+			<desc>内訳保険料</desc>
+			
+			
+			
+			<rect x="0" y="583.937" width="102.047" height="11.3386" class="st5"/>
+			<text x="-10.005em -7.804em -5.602em -3.401em -1.2em" y="592.61" transform="scale(-1,1)" class="st6">内訳保険料</text>		</g>
+		<g id="shape187-478" transform="translate(507.402,-173.622) scale(-1,1)">
+			<title>処理.214</title>
+			<desc>保険金額</desc>
+			
+			
+			
+			<rect x="0" y="583.937" width="102.047" height="11.3386" class="st5"/>
+			<text x="-10.005em -7.07em -4.135em -1.2em" y="592.61" transform="scale(-1,1)" class="st6">保険金額</text>		</g>
+		<g id="shape190-481" transform="translate(439.37,-239.528) scale(-1,1)">
+			<title>処理.190</title>
+			<desc>申告評価額</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="39.685" height="8.50394" class="st5"/>
+			<text x="-37.68" y="593.12" transform="scale(-1,1)" class="st14">申告評価額</text>		</g>
+		<g id="shape192-484" transform="translate(439.37,-265.039) scale(-1,1)">
+			<title>処理.192</title>
+			<desc>購入金額</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="39.685" height="8.50394" class="st5"/>
+			<text x="-37.68" y="593.12" transform="scale(-1,1)" class="st14">購入金額</text>		</g>
+		<g id="shape193-487" transform="translate(538.583,-265.039) scale(-1,1)">
+			<title>処理.188</title>
+			<desc>購入日</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="25.5118" height="8.50394" class="st5"/>
+			<text x="-23.51" y="593.12" transform="scale(-1,1)" class="st14">購入日</text>		</g>
+		<g id="shape194-490" transform="translate(555.591,-225.354) scale(-1,1)">
+			<title>処理.191</title>
+			<desc>現在の 健康状態</desc>
+			
+			
+			
+			<rect x="0" y="572.598" width="42.5197" height="22.6772" class="st5"/>
+			<text x="-5.065em -3.157em" y="581.54" transform="scale(-1,1)" class="st8">現在<tspan x="-1.25em" dy="0em" class="st10">の</tspan><tspan x="-5.065em -3.793em -2.522em -1.25em" dy="1.2em" class="st10">健康状態</tspan></text>		</g>
+		<g id="shape195-495" transform="translate(626.457,-252.283) scale(-1,1)">
+			<title>処理.194</title>
+			<desc>年　 　月 　　日</desc>
+			
+			
+			
+			<rect x="0" y="585.354" width="70.8661" height="9.92126" class="st5"/>
+			<text x="-65" y="592.41" transform="scale(-1,1)" class="st14">年　　月　　日</text>		</g>
+		<g id="shape196-498" transform="translate(512.787,-263.622) scale(-1,1)">
+			<title>処理.157</title>
+			<desc>円</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="11.3386" height="8.50394" class="st5"/>
+			<text x="-9.34" y="593.42" transform="scale(-1,1)" class="st8">円</text>		</g>
+		<g id="shape197-501" transform="translate(512.787,-238.11) scale(-1,1)">
+			<title>処理.156</title>
+			<desc>円</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="11.3386" height="8.50394" class="st5"/>
+			<text x="-9.34" y="593.42" transform="scale(-1,1)" class="st8">円</text>		</g>
+		<g id="shape198-504" transform="translate(439.631,-310.394) scale(-1,1)">
+			<title>処理.198</title>
+			<desc>種牡馬</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="25.7726" height="8.50394" class="st5"/>
+			<text x="-23.39" y="593.12" transform="scale(-1,1)" class="st14">種牡馬</text>		</g>
+		<g id="shape199-507" transform="translate(471.969,-314.646) scale(-1,1)">
+			<title>処理.199</title>
+			<desc>繁殖</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="19.8425" height="8.50394" class="st5"/>
+			<text x="-16.92" y="593.12" transform="scale(-1,1)" class="st14">繁殖</text>		</g>
+		<g id="shape200-510" transform="translate(471.969,-306.142) scale(-1,1)">
+			<title>処理.200</title>
+			<desc>牝馬</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="19.8425" height="8.50394" class="st5"/>
+			<text x="-16.92" y="593.12" transform="scale(-1,1)" class="st14">牝馬</text>		</g>
+		<g id="shape201-513" transform="translate(513.071,-310.394) scale(-1,1)">
+			<title>処理.201</title>
+			<desc>育成馬</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="25.5118" height="8.50394" class="st5"/>
+			<text x="-23.26" y="593.12" transform="scale(-1,1)" class="st14">育成馬</text>		</g>
+		<g id="shape202-516" transform="translate(547.087,-314.646) scale(-1,1)">
+			<title>処理.202</title>
+			<desc>中央</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="18.4252" height="8.50394" class="st5"/>
+			<text x="-16.21" y="593.12" transform="scale(-1,1)" class="st14">中央</text>		</g>
+		<g id="shape203-519" transform="translate(547.087,-306.142) scale(-1,1)">
+			<title>処理.203</title>
+			<desc>競馬</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="18.4252" height="8.50394" class="st5"/>
+			<text x="-16.21" y="593.12" transform="scale(-1,1)" class="st14">競馬</text>		</g>
+		<g id="shape204-522" transform="translate(582.52,-314.646) scale(-1,1)">
+			<title>処理.175</title>
+			<desc>地方</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="19.8425" height="8.50394" class="st5"/>
+			<text x="-16.92" y="593.12" transform="scale(-1,1)" class="st14">地方</text>		</g>
+		<g id="shape205-525" transform="translate(582.52,-306.142) scale(-1,1)">
+			<title>処理.176</title>
+			<desc>競馬</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="19.8425" height="8.50394" class="st5"/>
+			<text x="-16.92" y="593.12" transform="scale(-1,1)" class="st14">競馬</text>		</g>
+		<g id="shape206-528" transform="translate(622.205,-310.394) scale(-1,1)">
+			<title>処理.177</title>
+			<desc>その他</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="25.7953" height="8.50394" class="st5"/>
+			<text x="-23.4" y="593.12" transform="scale(-1,1)" class="st14">その他</text>		</g>
+		<g id="shape207-531" transform="translate(445.039,-283.465) scale(-1,1)">
+			<title>処理.212</title>
+			<desc>平地</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="29.4094" height="8.50394" class="st5"/>
+			<text x="-3.916em -1.286em" y="593.12" transform="scale(-1,1)" class="st14">平地</text>		</g>
+		<g id="shape208-534" transform="translate(496.063,-283.465) scale(-1,1)">
+			<title>処理.213</title>
+			<desc>障害</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="29.7638" height="8.50394" class="st5"/>
+			<text x="-3.966em -1.286em" y="593.12" transform="scale(-1,1)" class="st14">障害</text>		</g>
+		<g id="shape209-537" transform="translate(405.354,-310.073)">
+			<title>シート.209</title>
+			<path d="M0 590.74 A4.6063 4.53543 0 0 1 9.21 590.74 A4.6063 4.53543 0 0 1 -0 590.74 Z" class="st17"/>
+		</g>
+		<g id="shape210-539" transform="translate(443.268,-310.073)">
+			<title>シート.210</title>
+			<path d="M0 590.74 A4.6063 4.53543 0 0 1 9.21 590.74 A4.6063 4.53543 0 0 1 -0 590.74 Z" class="st17"/>
+		</g>
+		<g id="shape211-541" transform="translate(478.701,-310.073)">
+			<title>シート.211</title>
+			<path d="M0 590.74 A4.6063 4.53543 0 0 1 9.21 590.74 A4.6063 4.53543 0 0 1 0 590.74 Z" class="st17"/>
+		</g>
+		<g id="shape212-543" transform="translate(520.087,-310.073)">
+			<title>シート.212</title>
+			<path d="M0 590.74 A4.6063 4.53543 0 0 1 9.21 590.74 A4.6063 4.53543 0 0 1 0 590.74 Z" class="st17"/>
+		</g>
+		<g id="shape213-545" transform="translate(554.457,-310.073)">
+			<title>シート.213</title>
+			<path d="M0 590.74 A4.6063 4.53543 0 0 1 9.21 590.74 A4.6063 4.53543 0 0 1 0 590.74 Z" class="st17"/>
+		</g>
+		<g id="shape214-547" transform="translate(405.354,-283.428)">
+			<title>シート.214</title>
+			<path d="M0 590.74 A4.6063 4.53543 0 1 1 9.21 590.74 A4.6063 4.53543 0 1 1 0 590.74 Z" class="st17"/>
+		</g>
+		<g id="shape215-549" transform="translate(587.835,-310.073)">
+			<title>シート.215</title>
+			<path d="M0 590.74 A4.6063 4.53543 0 0 1 9.21 590.74 A4.6063 4.53543 0 0 1 -0 590.74 Z" class="st17"/>
+		</g>
+		<g id="shape216-551" transform="translate(456.378,-283.428)">
+			<title>シート.216</title>
+			<path d="M0 590.74 A4.6063 4.53543 0 0 1 9.21 590.74 A4.6063 4.53543 0 0 1 0 590.74 Z" class="st17"/>
+		</g>
+		<g id="shape217-553" transform="translate(114.52,-171.496) scale(-1,1)">
+			<title>処理.217</title>
+			<desc>火災・落雷担保</desc>
+			
+			
+			
+			<rect x="0" y="581.102" width="39.1181" height="14.1732" class="st5"/>
+			<text x="-6.186em -4.973em" y="586.39" transform="scale(-1,1)" class="st13">火災<tspan x="-3.76em" dy="0em" class="st10">・</tspan><tspan x="-2.547em -1.333em" dy="0em" class="st10">落雷</tspan><tspan x="-6.186em -1.333em" dy="1.2em" class="st10">担保</tspan></text>		</g>
+		<g id="shape218-559" transform="translate(151.654,-171.496) scale(-1,1)">
+			<title>処理.218</title>
+			<desc>法定伝染病担保</desc>
+			
+			
+			
+			<rect x="0" y="581.102" width="39.685" height="14.1732" class="st5"/>
+			<text x="-6.281em -5.044em -3.807em -2.57em -1.333em" y="586.39" transform="scale(-1,1)" class="st13">法定伝染病<tspan x="-6.281em -1.333em" dy="1.2em" class="st10">担保</tspan></text>		</g>
+		<g id="shape219-563" transform="translate(187.795,-178.583) scale(-1,1)">
+			<title>処理.102</title>
+			<desc>水災担保</desc>
+			
+			
+			
+			<rect x="0" y="588.189" width="38.2677" height="7.08661" class="st5"/>
+			<text x="-6.045em -4.474em -2.904em -1.333em" y="593.53" transform="scale(-1,1)" class="st13">水災担保</text>		</g>
+		<g id="shape221-566" transform="translate(261.496,-171.496) scale(-1,1)">
+			<title>処理.106</title>
+			<desc>競走能力 喪失担保</desc>
+			
+			
+			
+			<rect x="0" y="581.102" width="38.2677" height="14.1732" class="st5"/>
+			<text x="-6.045em -4.474em -2.904em -1.333em" y="586.39" transform="scale(-1,1)" class="st13">競走能力<tspan x="-6.045em -4.474em -2.904em -1.333em" dy="1.2em" class="st10">喪失担保</tspan></text>		</g>
+		<g id="shape222-570" transform="translate(298.346,-171.496) scale(-1,1)">
+			<title>処理.222</title>
+			<desc>種牡馬機能喪失担保</desc>
+			
+			
+			
+			<rect x="0" y="581.102" width="38.2677" height="14.1732" class="st5"/>
+			<text x="-6.045em -4.867em -3.689em -2.511em -1.333em" y="586.39" transform="scale(-1,1)" class="st13">種牡馬機能<tspan x="-6.045em -4.474em -2.904em -1.333em" dy="1.2em" class="st10">喪失担保</tspan></text>		</g>
+		<g id="shape223-574" transform="translate(335.197,-167.953) scale(-1,1)">
+			<title>処理.110</title>
+			<desc>種牡馬授胎 能力障害 拡張担保</desc>
+			
+			
+			
+			<rect x="0" y="576.85" width="38.2677" height="18.4252" class="st5"/>
+			<text x="-7.254em -5.79em -4.327em -2.863em -1.4em" y="581.56" transform="scale(-1,1)" class="st18">種牡馬授胎<tspan x="-7.254em -5.302em -3.351em -1.4em" dy="1.2em" class="st10">能力障害</tspan><tspan x="-7.254em -5.302em -3.351em -1.4em" dy="1.2em" class="st10">拡張担保</tspan></text>		</g>
+		<g id="shape224-579" transform="translate(114.094,-147.402) scale(-1,1)">
+			<title>処理.114</title>
+			<desc>包括契約</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="38.2677" height="8.50394" class="st5"/>
+			<text x="-6.045em -4.474em -2.904em -1.333em" y="592.82" transform="scale(-1,1)" class="st13">包括契約</text>		</g>
+		<g id="shape225-582" transform="translate(143.15,-147.402) scale(-1,1)">
+			<title>処理.115</title>
+			<desc>通知日</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="28.3465" height="8.50394" class="st5"/>
+			<text x="-4.391em -2.862em -1.333em" y="592.82" transform="scale(-1,1)" class="st13">通知日</text>		</g>
+		<g id="shape226-585" transform="translate(172.913,-124.724) scale(-1,1)">
+			<title>処理.119</title>
+			<desc>毎月 　 日</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="48.189" height="8.50394" class="st5"/>
+			<text x="-45.09" y="592.82" transform="scale(-1,1)" class="st13">毎月　　　　日</text>		</g>
+		<g id="shape229-588" transform="translate(298.346,-140.315) scale(-1,1)">
+			<title>処理.229</title>
+			<desc>保険責任 終期取決</desc>
+			
+			
+			
+			<rect x="0" y="581.102" width="38.2677" height="14.1732" class="st5"/>
+			<text x="-6.045em -4.474em -2.904em -1.333em" y="586.39" transform="scale(-1,1)" class="st13">保険責任<tspan x="-6.045em -4.867em -3.689em -2.511em" dy="1.2em" class="st10">終期取決</tspan><tspan x="-1.333em" dy="0em" class="st10">Ａ</tspan></text>		</g>
+		<g id="shape231-593" transform="translate(335.197,-140.315) scale(-1,1)">
+			<title>処理.135</title>
+			<desc>保険責任 終期取決</desc>
+			
+			
+			
+			<rect x="0" y="581.102" width="38.2677" height="14.1732" class="st5"/>
+			<text x="-6.045em -4.474em -2.904em -1.333em" y="586.39" transform="scale(-1,1)" class="st13">保険責任<tspan x="-6.045em -4.867em -3.689em -2.511em" dy="1.2em" class="st10">終期取決</tspan><tspan x="-1.333em" dy="0em" class="st10">Ｂ</tspan></text>		</g>
+		<g id="shape232-598" transform="translate(90.3543,-159.449)">
+			<title>シート.232</title>
+			<path d="M0 590.67 A4.6063 4.6063 0 0 1 9.21 590.67 A4.6063 4.6063 0 0 1 0 590.67 Z" class="st17"/>
+		</g>
+		<g id="shape233-600" transform="translate(127.205,-159.449)">
+			<title>シート.233</title>
+			<path d="M0 590.67 A4.6063 4.6063 0 0 1 9.21 590.67 A4.6063 4.6063 0 0 1 0 590.67 Z" class="st17"/>
+		</g>
+		<g id="shape234-602" transform="translate(164.055,-159.449)">
+			<title>シート.234</title>
+			<path d="M0 590.67 A4.6063 4.6063 0 0 1 9.21 590.67 A4.6063 4.6063 0 0 1 0 590.67 Z" class="st17"/>
+		</g>
+		<g id="shape235-604" transform="translate(200.906,-159.449)">
+			<title>シート.235</title>
+			<path d="M0 590.67 A4.6063 4.6063 0 0 1 9.21 590.67 A4.6063 4.6063 0 0 1 0 590.67 Z" class="st17"/>
+		</g>
+		<g id="shape236-606" transform="translate(237.756,-159.449)">
+			<title>シート.236</title>
+			<path d="M0 590.67 A4.6063 4.6063 0 0 1 9.21 590.67 A4.6063 4.6063 0 0 1 0 590.67 Z" class="st17"/>
+		</g>
+		<g id="shape237-608" transform="translate(274.606,-159.449)">
+			<title>シート.237</title>
+			<path d="M0 590.67 A4.6063 4.6063 0 0 1 9.21 590.67 A4.6063 4.6063 0 0 1 0 590.67 Z" class="st17"/>
+		</g>
+		<g id="shape238-610" transform="translate(311.457,-159.449)">
+			<title>シート.238</title>
+			<path d="M0 590.67 A4.6063 4.6063 0 0 1 9.21 590.67 A4.6063 4.6063 0 0 1 0 590.67 Z" class="st17"/>
+		</g>
+		<g id="shape239-612" transform="translate(345.472,-159.449)">
+			<title>シート.239</title>
+			<path d="M0 590.67 A4.6063 4.6063 0 0 1 9.21 590.67 A4.6063 4.6063 0 0 1 0 590.67 Z" class="st17"/>
+		</g>
+		<g id="shape240-614" transform="translate(345.472,-128.268)">
+			<title>シート.240</title>
+			<path d="M0 590.67 A4.6063 4.6063 0 0 1 9.21 590.67 A4.6063 4.6063 0 0 1 0 590.67 Z" class="st17"/>
+		</g>
+		<g id="shape241-616" transform="translate(311.457,-128.268)">
+			<title>シート.241</title>
+			<path d="M0 590.67 A4.6063 4.6063 0 0 1 9.21 590.67 A4.6063 4.6063 0 0 1 0 590.67 Z" class="st17"/>
+		</g>
+		<g id="shape242-618" transform="translate(274.606,-128.268)">
+			<title>シート.242</title>
+			<path d="M0 590.67 A4.6063 4.6063 0 0 1 9.21 590.67 A4.6063 4.6063 0 0 1 0 590.67 Z" class="st17"/>
+		</g>
+		<g id="shape244-620" transform="translate(90.3543,-128.268)">
+			<title>シート.244</title>
+			<path d="M0 590.67 A4.6063 4.6063 0 0 1 9.21 590.67 A4.6063 4.6063 0 0 1 0 590.67 Z" class="st17"/>
+		</g>
+		<g id="shape245-622" transform="translate(118.749,-136.877) scale(-1,1)">
+			<title>45度角の矢印</title>
+			<path d="M0 592.16 L3.12 589.04 L3.12 591.1 L8.5 591.1 L8.5 593.22 L3.12 593.22 L3.12 595.28 L0 592.16 Z" class="st19"/>
+		</g>
+		<g id="shape247-624" transform="translate(273.543,-543.543)">
+			<title>処理.247</title>
+			<desc>保険の種類</desc>
+			
+			
+			
+			<rect x="0" y="585.354" width="45.3543" height="9.92126" class="st5"/>
+			<text x="2" y="592.71" class="st8">保険の種類</text>		</g>
+		<g id="shape248-627" transform="translate(325.984,-539.291)">
+			<title>処理.248</title>
+			<desc>競走馬保険</desc>
+			
+			
+			
+			<rect x="0" y="581.102" width="70.8661" height="14.1732" class="st5"/>
+			<text x="2" y="592.09" class="st20">競走馬保険</text>		</g>
+		<g id="shape47-630" transform="translate(442.205,-423.78)">
+			<title>シート.47</title>
+			<path d="M0 595.28 L184.25 595.28" class="st21"/>
+		</g>
+		<g id="shape44-633" transform="translate(442.205,-398.268)">
+			<title>処理.44</title>
+			
+			<rect x="0" y="544.252" width="184.252" height="51.0236" rx="4.25197" ry="4.25197" class="st2"/>
+		</g>
+		<g id="shape252-635" transform="translate(225.071,-171.496) scale(-1,1)">
+			<title>処理.252</title>
+			<desc>流死産損害担保</desc>
+			
+			
+			
+			<rect x="0" y="581.102" width="39.1181" height="14.1732" class="st5"/>
+			<text x="-6.186em -4.973em -3.76em -2.547em -1.333em" y="586.39" transform="scale(-1,1)" class="st13">流死産損害<tspan x="-6.186em -1.333em" dy="1.2em" class="st10">担保</tspan></text>		</g>
+		<g id="shape253-639" transform="translate(477.638,-396.142)">
+			<title>処理.253</title>
+			<desc>☎</desc>
+			
+			
+			
+			<rect x="0" y="581.102" width="14.1732" height="14.1732" class="st5"/>
+			<text x="2.09" y="591.19" class="st6">☎</text>		</g>
+		<g id="shape254-642" transform="translate(477.638,-421.654)">
+			<title>処理.254</title>
+			<desc>☎</desc>
+			
+			
+			
+			<rect x="0" y="581.102" width="14.1732" height="14.1732" class="st5"/>
+			<text x="2.09" y="591.19" class="st6">☎</text>		</g>
+		<g id="shape255-645" transform="translate(310.394,-252.992) scale(-1,1)">
+			<title>処理.255</title>
+			<desc>登録の種類・番号</desc>
+			
+			
+			
+			<rect x="0" y="586.772" width="60.9449" height="8.50394" class="st5"/>
+			<text x="-58.94" y="593.77" transform="scale(-1,1)" class="st14">登録の種類・番号</text>		</g>
+	</g>
+</svg>
